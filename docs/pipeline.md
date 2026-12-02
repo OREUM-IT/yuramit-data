@@ -121,14 +121,14 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 '신규' 로 바뀌면 그 행에 `placeId` 핀을 단다(3행).
 
 새 행의 `decidedAt` 은 `--date`(없으면 오늘, KST)다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
-커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트가 같고, manifest `generatedAt` 만 다르다):
+커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트까지 같다. manifest `generatedAt` 은 입력이 같으면 앞 값을 그대로 둔다):
 
 ```bash
 git checkout 262ad91 -- places data/mapping/cities.json   # 흡수 전 입력으로(도구는 지금 것)
 python -m pipeline.place_tools.android --android <yuramit-android 클론> --ref 1a77e1f \
     --date 2026-12-03 --apply
 make places
-git diff --stat HEAD -- places data   # places.manifest.json(generatedAt) 한 줄뿐
+git diff --stat HEAD -- places data   # 아무것도 나오지 않는다
 git reset -q && git checkout -- places data   # 되돌리기
 ```
 
