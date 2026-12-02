@@ -45,6 +45,7 @@ jobs:
           done
 
       - name: API 기동 검증
+        # ci.yml 의 'API 기동 검증' 과 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다.
         run: |
           # httpx2 는 런타임이 아니라 TestClient 가 쓴다. 그래서 requirements-api.txt
           # 에는 넣지 않고 여기서만 설치한다 — 배포 이미지를 무겁게 만들 이유가 없다.
