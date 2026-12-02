@@ -77,20 +77,36 @@ class FreshCloneTest(unittest.TestCase):
 
 
 class MainTest(unittest.TestCase):
-    """원본이 있을 때의 두 갈래 — 하나도 안 맞으면 멈추고, 맞으면 같은 꼴로 쓴다."""
+    """원본이 있을 때의 갈래 — 하나도 안 맞으면 멈추고, 커밋본보다 줄어드는 지역이
+    있으면 멈추고(--allow-shrink 면 쓴다), 줄지 않으면 같은 꼴로 쓴다."""
 
     PLACES = [{"id": "gj1", "nameKo": "불국사", "region": "경주"},
-              {"id": "gj2", "nameKo": "석굴암", "region": "경주"}]
+              {"id": "gj2", "nameKo": "석굴암", "region": "경주"},
+              {"id": "bs1", "nameKo": "해운대", "region": "부산"}]
+    GYEONGJU = [{"관광지명": "경주석굴암", "분류": "역사유적지", "순위": "2"},
+                {"관광지명": "경주불국사경내", "분류": "역사유적지", "순위": "5"},
+                {"관광지명": "불국사", "분류": "역사유적지", "순위": "9"},
+                {"관광지명": "경주호텔", "분류": "호텔", "순위": "1"}]
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp)
         self.dst = os.path.join(self.tmp, "popularity.json")
+
+    def _committed(self, text):
         with open(self.dst, "w", encoding="utf-8") as f:
-            f.write("기존 파일")
+            f.write(text)
+        self.before = text
+
+    def _committed_ranks(self, ranks):
+        self._committed(json.dumps({"source": "x", "count": len(ranks), "ranks": ranks},
+                                   ensure_ascii=False, indent=1))
 
     def _patch(self, rows):
-        by = {"경주": self.PLACES}
+        """경주 원본만 받아 둔 상태. 부산 원본은 없다."""
+        by = {}
+        for p in self.PLACES:
+            by.setdefault(p["region"], []).append(p)
         for target, value in (("DERIVED", self.tmp),
                               ("datalab_regions", lambda: [("경주", "경주시")]),
                               ("datalab_rows", lambda region_raw, suffix: rows),
@@ -100,28 +116,79 @@ class MainTest(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def test_stops_when_nothing_matches(self):
-        self._patch([{"관광지명": "없는곳", "분류": "역사유적지", "순위": "1"}])
+    def _main_stops(self, argv=()):
         with mock.patch("sys.stdout"), self.assertRaises(SystemExit) as cm:
-            popularity.main()
+            popularity.main(list(argv))
         self.assertNotIn(cm.exception.code, (0, None))
         with open(self.dst, encoding="utf-8") as f:
-            self.assertEqual(f.read(), "기존 파일")
+            self.assertEqual(f.read(), self.before, "popularity.json 이 바뀌었다")
+        self.assertEqual(os.listdir(self.tmp), ["popularity.json"], "임시 파일이 남았다")
+        return str(cm.exception.code)
 
-    def test_writes_ranks_in_committed_format(self):
-        self._patch([{"관광지명": "경주석굴암", "분류": "역사유적지", "순위": "2"},
-                     {"관광지명": "경주불국사경내", "분류": "역사유적지", "순위": "5"},
-                     {"관광지명": "불국사", "분류": "역사유적지", "순위": "9"},
-                     {"관광지명": "경주호텔", "분류": "호텔", "순위": "1"}])
+    def _main_writes(self, argv=()):
         with mock.patch("sys.stdout"):
-            popularity.main()
+            popularity.main(list(argv))
         with open(self.dst, encoding="utf-8") as f:
             text = f.read()
+        self.assertEqual(os.listdir(self.tmp), ["popularity.json"])
+        return text
+
+    def test_stops_when_nothing_matches(self):
+        self._committed_ranks({})
+        self._patch([{"관광지명": "없는곳", "분류": "역사유적지", "순위": "1"}])
+        self._main_stops()
+
+    def test_writes_ranks_in_committed_format(self):
+        self._committed_ranks({"gj2": 3})   # 경주 1곳 → 2곳. 줄지 않는다
+        self._patch(self.GYEONGJU)
+        text = self._main_writes()
         want = {"source": f"한국관광 데이터랩 {popularity.SRC}", "count": 2,
                 "ranks": {"gj2": 2, "gj1": 5}}
         # 커밋된 파일과 같은 꼴(indent=1, 한글 그대로, 끝 개행 없음)이어야 diff 가 안 생긴다
         self.assertEqual(text, json.dumps(want, ensure_ascii=False, indent=1))
-        self.assertEqual(os.listdir(self.tmp), ["popularity.json"])
+
+    def test_writes_when_no_committed_file(self):
+        # 처음 만드는 경우. 비교할 것이 없으니 쓴다
+        self._patch(self.GYEONGJU)
+        self.assertEqual(json.loads(self._main_writes())["count"], 2)
+
+    def test_stops_when_some_regions_have_no_source(self):
+        # 부산 순위가 있는데 경주 원본만 받아 두고 돌린 경우. 예전에는 부산 배지가
+        # 조용히 사라졌다(실제로는 173곳 → 경주 28곳)
+        self._committed_ranks({"gj2": 2, "gj1": 5, "bs1": 1})
+        self._patch(self.GYEONGJU)
+        msg = self._main_stops()
+        self.assertIn("부산", msg)
+        self.assertIn("원본 없음", msg)
+        self.assertIn("--allow-shrink", msg)
+
+    def test_allow_shrink_writes_anyway(self):
+        self._committed_ranks({"gj2": 2, "gj1": 5, "bs1": 1})
+        self._patch(self.GYEONGJU)
+        ranks = json.loads(self._main_writes(["--allow-shrink"]))["ranks"]
+        self.assertEqual(ranks, {"gj2": 2, "gj1": 5})
+
+    def test_stops_when_committed_file_is_unreadable(self):
+        self._committed("기존 파일")
+        self._patch(self.GYEONGJU)
+        self.assertIn("--allow-shrink", self._main_stops())
+
+
+class ShrunkRegionsTest(unittest.TestCase):
+    BY = {"경주": [{"id": "gj1"}, {"id": "gj2"}], "부산": [{"id": "bs1"}]}
+
+    def test_same_count_with_different_places_is_not_shrink(self):
+        # 새로 받은 순위에서 장소가 바뀌기만 한 것은 막지 않는다
+        self.assertEqual(popularity.shrunk_regions({"gj1": 1}, {"gj2": 1}, self.BY), [])
+
+    def test_counts_each_region(self):
+        before = {"gj1": 1, "gj2": 2, "bs1": 1}
+        self.assertEqual(popularity.shrunk_regions(before, {"gj1": 1, "bs1": 3}, self.BY),
+                         [("경주", 2, 1)])
+
+    def test_id_missing_from_app_counts_as_shrink(self):
+        self.assertEqual(popularity.shrunk_regions({"gone": 1}, {"gj1": 1}, self.BY),
+                         [("?", 1, 0)])
 
 
 if __name__ == "__main__":
