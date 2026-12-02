@@ -18,6 +18,7 @@ review/bed0775-13.csv, web-layout.json, seed.json}, data/mapping/cities.json
 
 시작값을 다시 뜨면(동결이 깨졌을 때 `make place-seed WEB=<sha>`) 그 뒤에 사람이 고친
 places/ 내용은 덮인다. 그래서 places/master.csv 가 이미 있으면 --force 없이는 멈춘다.
+예외로 places/manual/*.csv 에 사람이 고정한 placeId 핀은 (region, ko) 로 옮겨 붙인다(carry_pins).
 """
 import argparse
 import csv
@@ -121,6 +122,51 @@ def manual_rows(web, ref):
     return out, files
 
 
+def carry_pins(name, raw, manual_dir=pm.MANUAL):
+    """웹 수기 표 raw(바이트)에 지금 places/manual/<name> 의 placeId 핀을 옮겨 붙인 바이트.
+
+    웹 표에는 placeId 열이 없어서, 시작값을 다시 뜨면 사람이 고정한 행(보물 표 7행 등)이
+    사라지고 place-add 가 새 id 를 낸다. 그래서 (region, ko) 로 핀을 찾아 placeId 열을 끝에
+    붙인다. 핀이 없으면 웹 바이트 그대로다. 웹 표가 이미 placeId 열을 가지면 웹 값을 쓴다.
+    옮기지 못한 핀(웹 표에서 그 행이 사라짐)이 있거나 웹 표를 같은 바이트로 다시 쓸 수 없으면 멈춘다.
+    """
+    path = os.path.join(manual_dir, name)
+    if not os.path.exists(path):
+        return raw
+    old = pm.read_csv_rows(path)
+    pins = {}
+    for r in old:
+        pid = (r.get("placeId") or "").strip()
+        if pid:
+            pins.setdefault(((r.get("region") or "").strip(), (r.get("ko") or "").strip()),
+                            []).append(pid)
+    if not pins:
+        return raw
+    text = raw.decode("utf-8")
+    bom = "\ufeff" if text.startswith("\ufeff") else ""
+    eol = "\r\n" if "\r\n" in text.split("\n", 1)[0] + "\n" else "\n"
+    rows = list(csv.reader(io.StringIO(text[len(bom):], newline="")))
+    if "placeId" in rows[0]:
+        return raw
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=eol).writerows(rows)
+    if bom + buf.getvalue() != text:
+        sys.exit(f"{name}: 웹 표를 같은 바이트로 다시 쓸 수 없어 placeId 핀 {sum(map(len, pins.values()))}개를 "
+                 "옮기지 못합니다. 웹 표에 placeId 열을 먼저 더하세요")
+    ri, ki = rows[0].index("region"), rows[0].index("ko")
+    out = [rows[0] + ["placeId"]]
+    for r in rows[1:]:
+        key = (r[ri].strip(), r[ki].strip()) if len(r) > max(ri, ki) else None
+        got = pins.get(key)
+        out.append(r + [got.pop(0) if got else ""])
+    lost = [f"{k[0]}|{k[1]}={v}" for k, vs in pins.items() for v in vs]
+    if lost:
+        sys.exit(f"{name}: placeId 핀 {len(lost)}개를 옮길 행이 웹 표에 없습니다: {', '.join(lost[:5])}")
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator=eol).writerows(out)
+    return (bom + buf.getvalue()).encode("utf-8")
+
+
 def ledger_digest(master):
     """원장 행 목록의 id 순서·order 해시. seed.json 'ledger' 와 테스트가 같은 식을 쓴다."""
     return {"count": len(master),
@@ -195,6 +241,8 @@ def main(argv=None):
     cur = {p["id"]: p for p in base + added}
     web_pos = {p["id"]: k for k, p in enumerate(base + added)}
     csv_rows, manual_files = manual_rows(a.web, web_sha)
+    # 사람이 places/manual/ 표에 고정한 placeId 핀을 옮겨 붙인다(쓰기 전에, 잃으면 멈춘다)
+    manual_out = {name: carry_pins(name, raw) for name, raw in manual_files.items()}
     cities_en = {k: v.get("en", "") for k, v in regions["cities"].items()}
 
     # 마지막으로 배포된 상세·signgu·영어 이름표(합치거나 뺀 id)
@@ -423,7 +471,7 @@ def main(argv=None):
               "owner": "place" if by.get(p["id"], {}).get("status") == "active" else "theme"}
              for slug, lst in course.items() for k, p in enumerate(lst)]
     pm.write_csv(os.path.join(pm.LISTS, "theme.csv"), ("slug", "seq", "id", "owner"), theme)
-    for name, raw in manual_files.items():
+    for name, raw in manual_out.items():
         pm.atomic_write(os.path.join(pm.MANUAL, name), raw)
     pm.write_csv(os.path.join(pm.REVIEW, "bed0775-13.csv"),
                  ("id", "ko", "webLat", "webLng", "dataLat", "dataLng", "distanceM", "status",

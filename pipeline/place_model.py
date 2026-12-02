@@ -224,23 +224,27 @@ def json_number(v):
     raise TypeError(f"숫자가 아닙니다: {v!r}")
 
 
-def _check_numbers(o):
+def _js_numbers(o):
+    """JSON.stringify 와 같은 숫자가 나오게 값을 맞춘 사본.
+
+    json.dumps 는 정수값 float 를 37.0 으로 쓰지만 JS 는 37 로 쓴다. 그래서 정수값 float 는
+    int 로 바꾼다(`place-fix --set '{"lat": 37.0, …}'` 가 웹 바이트를 조용히 바꾸지 않게).
+    표기가 갈리는 수(1e-7 등)는 json_number 가 막는다.
+    """
     if isinstance(o, dict):
-        for v in o.values():
-            _check_numbers(v)
-    elif isinstance(o, list):
-        for v in o:
-            _check_numbers(v)
-    elif isinstance(o, float):
+        return {k: _js_numbers(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_js_numbers(v) for v in o]
+    if isinstance(o, float):
         json_number(o)
+        if o == int(o):
+            return int(o)
+    return o
 
 
 def js_json(obj):
     """JSON.stringify(obj, null, 2) + '\\n' 과 같은 문자열."""
-    _check_numbers(obj)
-    s = json.dumps(obj, ensure_ascii=False, indent=2)
-    # json.dumps 는 정수값 float 를 35.0 으로 쓴다. 웹 값에는 없지만 막아 둔다
-    return s + "\n"
+    return json.dumps(_js_numbers(obj), ensure_ascii=False, indent=2) + "\n"
 
 
 def _width(s):
@@ -253,7 +257,7 @@ def pretty_json(obj):
     웹 regions.json 은 `npm run format` 을 거쳐 원시값 배열을 한 줄에 쓴다
     (["제주", "서귀포"]). 객체는 언제나 펼친다(원본이 JSON.stringify 로 펼쳐져 있다).
     """
-    _check_numbers(obj)
+    obj = _js_numbers(obj)
 
     def enc(v):
         return json.dumps(v, ensure_ascii=False)

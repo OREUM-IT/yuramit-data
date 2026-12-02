@@ -63,7 +63,7 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
 | 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
-| 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다) |
+| 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
 - **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
 - 뺀 장소는 묘비 행(`status=removed`, 사유·날짜)으로 남긴다. 되살리기는

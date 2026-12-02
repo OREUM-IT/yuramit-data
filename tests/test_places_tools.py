@@ -23,6 +23,12 @@ class SerializeTest(unittest.TestCase):
         self.assertEqual(pm.json_number(129.0), "129")
         with self.assertRaises(ValueError):
             pm.json_number(1e-7)
+        # 정수값 float 는 JS JSON.stringify 처럼 정수로 쓴다(37.0 → 37)
+        self.assertEqual(pm.js_json({"a": 37.0, "b": [2.0, 1.5]}),
+                         '{\n  "a": 37,\n  "b": [\n    2,\n    1.5\n  ]\n}\n')
+        self.assertEqual(pm.pretty_json({"a": 37.0}), '{\n  "a": 37\n}\n')
+        with self.assertRaises(ValueError):
+            pm.js_json({"a": 1e-7})
 
     def test_rewrite_csv_keeps_bom_and_line_endings(self):
         """도구가 다시 쓰는 표(lists·allow)는 같은 행이면 같은 바이트다(CRLF·BOM 그대로)."""
@@ -277,6 +283,39 @@ class AddToolTest(unittest.TestCase):
         seed_tables = pm.read_json(pm.SEED)["counts"]["manualFiles"]
         self.assertGreaterEqual(len(os.listdir(pm.MANUAL)), seed_tables)
         self.assertEqual(new, [])
+
+
+class SeedPinTest(unittest.TestCase):
+    """시작값을 다시 떠도(place-seed) 수기 표의 placeId 핀이 사라지지 않는다."""
+
+    def web_like(self, name):
+        """places/manual/<name> 에서 placeId 열을 뺀 바이트(웹 표 꼴)."""
+        import csv
+        import io
+        rows = list(csv.reader(io.StringIO(
+            pm.read_bytes(os.path.join(pm.MANUAL, name)).decode("utf-8"), newline="")))
+        k = rows[0].index("placeId")
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator="\n").writerows([r[:k] + r[k + 1:] for r in rows])
+        return buf.getvalue().encode("utf-8")
+
+    def test_pins_are_carried_back(self):
+        name = "treasure-places.csv"
+        raw = self.web_like(name)
+        self.assertNotIn(b"placeId", raw)
+        self.assertEqual(seed.carry_pins(name, raw), pm.read_bytes(os.path.join(pm.MANUAL, name)))
+        # 핀이 없는 표는 웹 바이트 그대로
+        other = next(n for n in sorted(os.listdir(pm.MANUAL)) if n != name)
+        b = pm.read_bytes(os.path.join(pm.MANUAL, other))
+        self.assertEqual(seed.carry_pins(other, b), b)
+
+    def test_lost_pin_stops(self):
+        name = "treasure-places.csv"
+        raw = self.web_like(name).decode("utf-8").splitlines(True)
+        pinned = {r["ko"] for r in pm.read_csv_rows(os.path.join(pm.MANUAL, name)) if r["placeId"]}
+        cut = "".join(l for l in raw if not any(f",{ko}," in l for ko in pinned)).encode("utf-8")
+        with self.assertRaises(SystemExit):
+            seed.carry_pins(name, cut)
 
 
 class LedgerToolTest(unittest.TestCase):
