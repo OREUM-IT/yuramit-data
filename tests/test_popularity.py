@@ -110,7 +110,7 @@ class MainTest(unittest.TestCase):
         for target, value in (("DERIVED", self.tmp),
                               ("datalab_regions", lambda: [("경주", "경주시")]),
                               ("datalab_rows", lambda region_raw, suffix: rows),
-                              ("extract", lambda: self.PLACES),
+                              ("load_places", lambda: self.PLACES),
                               ("app_places_by_region", lambda: by)):
             p = mock.patch.object(popularity, target, value)
             p.start()

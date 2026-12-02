@@ -7,10 +7,12 @@
 있어야 한다. 그 정보는 `Tour Planner.dc.html`(전체 장소 목록)이 아니라 코스별
 `.dc.html` 5개에 따로 들어 있다.
 
-  Tour Planner.dc.html   지역별 전체 장소 — id 가 gj1·js1…  (places.py 가 읽는다)
-  Jeju K-Drama Route     그 코스의 순서    — id 가 jd1·jd2…  (여기서 읽는다)
+  장소 정본(places/)       전체 장소 — data/derived/places.json (make places)
+  Jeju K-Drama Route     그 코스의 순서 — 장소 id 는 정본과 같은 체계(jd1·jd2…)
 
-id 체계가 서로 달라서 같은 장소도 id 가 다르다. 이름·좌표로 이어 붙인다.
+코스 파일의 id 는 정본 id 와 같다(72곳 모두 coursePlaceId == placeId). 그래서 id 로
+바로 잇는다. 합친 id 는 별칭(place-aliases.json)을 풀어 남긴 장소로 잇는다.
+예전에는 id 체계가 다르다고 보고 이름·좌표로 맞췄다.
 
 산출: data/derived/courses.json
 """
@@ -19,7 +21,7 @@ import os
 import re
 import sys
 
-from .common import APP_REPO, DERIVED, NFC, norm_name
+from .common import APP_REPO, DERIVED, NFC, load_place_aliases, load_places
 
 # (파일명, 코스 표시 이름). 파일명이 곧 앱의 화면 단위다.
 COURSE_FILES = [
@@ -103,33 +105,23 @@ def parse_course(path):
     return out
 
 
-def link_to_master(course_places, master):
-    """코스 장소를 장소 마스터의 id 로 이어 붙인다.
+def link_to_master(course_places, master, aliases=None):
+    """코스 장소를 장소 정본 id 로 잇는다. master 는 active 행이다(load_places()).
 
-    코스 파일과 장소 마스터는 id 체계가 다르다(jd1 vs js1). 이름을 정규화해
-    맞추고, 같은 이름이 여러 지역에 있을 수 있으니 좌표가 5km 안인지 본다.
-    같은 장소가 마스터에 두 번 있을 수 있어(장릉·영월 장릉) 가장 가까운 것을 고른다.
+    코스 파일 id 가 곧 정본 id 다. 합친 id 는 aliases 로 남긴 장소를 찾는다.
+    정본에 없으면 placeId 가 None 으로 남고 개수에서 빠진다(출력으로 알 수 있다).
     """
-    idx = {}
-    for m in master:
-        idx.setdefault(norm_name(m["nameKo"]), []).append(m)
-
+    by = {m["id"]: m for m in master}
+    aliases = aliases or {}
     linked = 0
     for p in course_places:
         p["placeId"] = None
         p["region"] = None
-        best, best_km = None, 5.0
-        for m in idx.get(norm_name(p["nameKo"]), []):
-            if p["lat"] is None or m["lat"] is None:
-                continue
-            km = (((p["lng"] - m["lng"]) * 88.9) ** 2
-                  + ((p["lat"] - m["lat"]) * 111.0) ** 2) ** .5
-            if km <= best_km:
-                best, best_km = m, km
+        best = by.get(aliases.get(p["coursePlaceId"], p["coursePlaceId"]))
         if best:
             p["placeId"] = best["id"]
             p["region"] = best["region"]
-            # 마스터 쪽 교정 카테고리를 그대로 쓴다. 코스 파일의 cat 은 원본이다
+            # 정본의 교정 카테고리를 그대로 쓴다. 코스 파일의 cat 은 원본이다
             p["catFinal"] = best.get("catFinal") or best["catApp"]
             p["catFinalKo"] = best.get("catFinalKo")
             linked += 1
@@ -142,8 +134,9 @@ def main():
     master_path = os.path.join(DERIVED, "places.json")
     if not os.path.exists(master_path):
         sys.exit("data/derived/places.json 이 없습니다. "
-                 "먼저 `python -m pipeline.places` 를 돌려 주세요.")
-    master = json.load(open(master_path, encoding="utf-8"))["places"]
+                 "먼저 `make places` 를 돌려 주세요.")
+    master = load_places()                  # active 만
+    aliases = load_place_aliases()
 
     courses, total, total_linked = [], 0, 0
     for fname, title in COURSE_FILES:
@@ -155,7 +148,7 @@ def main():
         if len(places) < MIN_PER_COURSE:
             sys.exit(f"{fname}: 장소를 {len(places)}곳만 찾았습니다. "
                      f"코스 파일 포맷이 바뀐 것 같습니다.")
-        linked = link_to_master(places, master)
+        linked = link_to_master(places, master, aliases)
         regions = sorted({p["region"] for p in places if p["region"]})
         courses.append({
             "courseId": fname.replace(" ", "-").lower(),

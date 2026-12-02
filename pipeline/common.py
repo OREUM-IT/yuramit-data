@@ -5,6 +5,7 @@ datalab.py 와 verify.py 가 같은 로직을 각자 들고 있어서 한쪽만 
 어긋났다. 지역명 변환처럼 규칙이 미묘한 것은 특히 위험해서 여기로 모았다.
 """
 import csv
+import json
 import os
 import re
 import unicodedata
@@ -17,7 +18,8 @@ CACHE = os.path.join(ROOT, "data", "cache")
 REPORTS = os.path.join(ROOT, "reports")
 MAPPING = os.path.join(ROOT, "data", "mapping", "regions.csv")
 
-# 앱 레포 경로. verify.py 와 places.py 가 .dc.html 을 읽어야 한다.
+# PoC 앱 레포 경로. courses.py(코스 원천)와 legacy places.py 가 .dc.html 을 읽는다.
+# 장소 정본(places/)은 이 경로를 쓰지 않는다.
 APP_REPO = os.environ.get("APP_REPO") or os.path.join(
     os.path.dirname(ROOT), "Tour-Navigator-App")
 APP_HTML = os.path.join(APP_REPO, "Tour Planner.dc.html")
@@ -39,9 +41,10 @@ def load_region_map():
     prefix, exact = {}, {}
     if not os.path.exists(MAPPING):
         return prefix, exact
-    for r in csv.DictReader(open(MAPPING, encoding="utf-8-sig")):
-        key, val = NFC(r["datalab"]).strip(), NFC(r["locKo"]).strip()
-        (prefix if NFC(r.get("match", "")).strip() == "prefix" else exact)[key] = val
+    with open(MAPPING, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            key, val = NFC(r["datalab"]).strip(), NFC(r["locKo"]).strip()
+            (prefix if NFC(r.get("match", "")).strip() == "prefix" else exact)[key] = val
     return prefix, exact
 
 
@@ -65,6 +68,35 @@ def norm_region(name, table):
     return re.sub(r"(특별자치)?[시군구도]$", "", core) or core
 
 
+# ── 장소 정본 읽기 ────────────────────────────────────────────────────────
+def load_places(active_only=True, statuses=None, path=None):
+    """data/derived/places.json 의 장소 행. **기본은 active 만** 돌려준다.
+
+    places.json v2(schemaVersion 2)는 원장의 모든 행(active·merged·removed)을 담는다.
+    내부 리더(staytime·region_prefixes·courses·API)가 합치거나 뺀 장소까지 읽으면
+    같은 곳을 두 번 세거나 없는 곳을 보여 준다. 그래서 언제나 이 함수로 읽는다.
+
+    statuses 를 주면 그 상태만(예: 이름 매칭은 ("active", "merged")).
+    v1 파일(status 필드 없음)은 모두 active 로 본다.
+    """
+    with open(path or os.path.join(DERIVED, "places.json"), encoding="utf-8") as f:
+        rows = json.load(f)["places"]
+    if statuses is None:
+        statuses = ("active",) if active_only else None
+    if statuses is None:
+        return rows
+    return [p for p in rows if p.get("status", "active") in statuses]
+
+
+def load_place_aliases(path=None):
+    """합친 id → 남긴 id (data/derived/place-aliases.json). 없으면 {}."""
+    path = path or os.path.join(DERIVED, "place-aliases.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 # ── 장소명 ────────────────────────────────────────────────────────────────
 # 데이터랩은 지역명을 앞에 붙여 표기한다('경주불국사경내'). 앱은 안 붙인다.
 # 목록을 코드에 박아두면 새 지역을 추가할 때마다 손대야 하고, 잊으면 매칭률만
@@ -74,14 +106,12 @@ _REGION_PREFIX = None
 
 
 def region_prefixes():
-    """접두사로 떼어낼 지역명. places.json 이 있으면 거기서, 없으면 기본값."""
+    """접두사로 떼어낼 지역명. places.json 이 있으면 거기서(active 만), 없으면 기본값."""
     global _REGION_PREFIX
     if _REGION_PREFIX is None:
-        path = os.path.join(DERIVED, "places.json")
         names = set(_FALLBACK_PREFIX)
-        if os.path.exists(path):
-            import json
-            for p in json.load(open(path, encoding="utf-8"))["places"]:
+        if os.path.exists(os.path.join(DERIVED, "places.json")):
+            for p in load_places():
                 r = NFC(p.get("region") or "")
                 if len(r) >= 2 and "(" not in r:   # '고성(강원)' 같은 표기는 뺀다
                     names.add(r)
@@ -176,7 +206,8 @@ def pick(files, suffix):
 
 
 def read_csv(path):
-    return list(csv.DictReader(open(path, encoding="utf-8-sig")))
+    with open(path, encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
 
 
 def datalab_rows(region_raw, suffix):

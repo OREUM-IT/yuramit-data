@@ -22,7 +22,7 @@ import os
 import sys
 from collections import defaultdict
 
-from .common import DERIVED, NFC, RAW, REPORTS, read_csv, spearman
+from .common import DERIVED, NFC, RAW, REPORTS, load_places, read_csv, spearman
 
 # 순위상관을 낼 최소 표본. verify.py 와 같은 기준을 쓴다.
 MIN_PAIRS = 5
@@ -189,14 +189,28 @@ def merge_subdistricts(profile):
     return out
 
 
+def app_places_by_region(places):
+    """앱 장소를 지역별로 묶는다. 체류시간이 없는 장소는 평균에서 뺀다.
+
+    places 는 load_places() (active 만) 결과여야 한다. 합친 장소를 같이 넣으면 같은
+    곳을 두 번 센다.
+    """
+    by_region = defaultdict(list)
+    for p in places:
+        if p["region"] and p["stayMin"]:
+            by_region[p["region"]].append(p)
+    return by_region
+
+
 def main():
     if not os.path.isdir(RAW):
         sys.exit(f"{RAW} 가 없습니다. 데이터랩 다운로드 폴더를 먼저 넣어 주세요.")
     places_path = os.path.join(DERIVED, "places.json")
     if not os.path.exists(places_path):
         sys.exit("data/derived/places.json 이 없습니다. "
-                 "먼저 `python -m pipeline.places` 를 돌려 주세요.")
-    places = json.load(open(places_path, encoding="utf-8"))["places"]
+                 "먼저 `make places` 를 돌려 주세요.")
+    # active 만 센다. v2 places.json 에는 합치거나 뺀 장소 행도 있다
+    places = load_places()
 
     profile = load_stay_profile()
     national, regional = load_trend()
@@ -204,11 +218,7 @@ def main():
     if not profile and not load_national_stay():
         sys.exit("체류시간 CSV가 없습니다. 데이터랩 '방문자 체류특성' 탭을 받아 주세요.")
 
-    # 앱 장소를 지역별로 묶는다. 체류시간이 없는 장소는 평균에서 뺀다.
-    by_region = defaultdict(list)
-    for p in places:
-        if p["region"] and p["stayMin"]:
-            by_region[p["region"]].append(p)
+    by_region = app_places_by_region(places)
 
     latest_year = max((y for d in national.values() for y in d), default=None)
 

@@ -29,29 +29,15 @@ jobs:
         # 파이프라인과 테스트는 표준 라이브러리만 쓴다. 그래서 아무것도 설치하기 전에 돌린다.
         run: python -m unittest -v
 
+      - name: 장소 정본 산출물이 입력과 같은지 확인
+        # places/ 를 고치고 `make places` 를 안 돌렸거나 산출물을 커밋하지 않았으면 여기서 막는다.
+        # CI 환경변수가 있으면 place_build 는 작업 트리가 더러울 때 빌드를 거부한다.
+        run: python -m pipeline.place_build --check
+
       - name: API 기동 검증
-        # cd.yml 의 'API 기동 검증' 과 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다.
+        # ci.yml 과 cd.yml 이 같은 스크립트(tests/smoke_api.py)를 돈다. 검사를 더할 때는 그 파일만 고친다.
         run: |
           # httpx2 는 런타임이 아니라 TestClient 가 쓴다. 그래서 requirements-api.txt
           # 에는 넣지 않고 여기서만 설치한다 — 배포 이미지를 무겁게 만들 이유가 없다.
           pip install -q -r requirements-api.txt httpx2
-          python - <<'PY'
-          from fastapi.testclient import TestClient
-          from api.main import app
-          with TestClient(app) as c:
-              assert c.get("/health").json()["status"] == "ok"
-              assert c.get("/v1/tfi").status_code == 200
-              assert c.get("/v1/places").json()["count"] > 3000
-              assert c.get("/v1/courses").json()["count"] == 5
-              it = c.post("/v1/itinerary",
-                          json={"courseId": "jeju-k-drama-route", "days": 2})
-              assert it.json()["placed"] > 0
-              # 순서 최적화는 기본보다 나빠지면 안 된다 (원래 순서로 되돌린다)
-              base = c.post("/v1/itinerary",
-                            json={"courseId": "rescene-route", "days": 3}).json()
-              opt = c.post("/v1/itinerary",
-                           json={"courseId": "rescene-route", "days": 3,
-                                 "optimizeOrder": True}).json()
-              assert opt["placed"] >= base["placed"]
-          print("기동 검증 통과")
-          PY
+          python -m tests.smoke_api

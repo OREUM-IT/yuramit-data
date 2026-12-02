@@ -5,13 +5,23 @@
 
 스키마를 바꿀 때는 이 문서를 먼저 고치고 백엔드 담당과 합의한 뒤 코드를 고친다.
 
-## places.json — 장소 마스터
+## places.json — 장소 정본 (v2)
 
-앱의 `.dc.html` 에 하드코딩된 장소 3,109곳을 추출한 것(2026-09-29 앱에서 맥도날드 9곳 삭제 뒤). 백엔드는 DB에 적재하지 않고 `GET /v1/places` 응답을 `/api/v1/places` 로 중계한다.
+`make places`(pipeline/place_build.py)가 장소 정본 입력(`places/`)에서 만든다. **v2 는 id 원장의
+모든 행을 담는다**: 지금 장소(active 4,855)와 같은 곳으로 합친 id(merged 90), 뺀 장소(removed 42),
+합계 4,987행. 합치거나 뺀 행은 마지막으로 배포된 자기 값을 그대로 보관한다.
+`count` 는 **active 수**다. 백엔드는 DB에 적재하지 않고 `GET /v1/places` 응답을 `/api/v1/places` 로
+중계한다 — **`/v1/places` 는 active 만 돌려준다.**
+
+v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 둔다. 값은 웹 화면에 쓰이던 값
+(이름·좌표·체류·운영시간·배지·지정구역·설명·출처)을 시작값으로 썼고, 웹에 없는 계약 전용 필드
+(`block`·`order`·`listNo`·`regionEn`·`catApp`·`youtubeId`)만 v1 값을 이어받았다. 빈 선택
+문자열은 `null` 이다(v1 의 `youtubeId` 는 `""` 와 `null` 이 섞여 있었다).
 
 ```json
 {
-  "count": 3109,
+  "schemaVersion": 2,
+  "count": 4855,
   "places": [
     {
       "id": "gj2",
@@ -45,7 +55,28 @@
       "zone": null,
       "cityTour": false,
       "related": false,
-      "inactive": false
+      "inactive": false,
+      "status": "active",
+      "aliasOf": null,
+      "removedReason": null,
+      "removedAt": null,
+      "displayNo": 2,
+      "macro": "daegyeong",
+      "pickCity": "경주",
+      "open": 540,
+      "close": 1080,
+      "auto": true,
+      "yt": true,
+      "signgu": "47130",
+      "nameZh": "Jjoksaem 44号新罗公主墓",
+      "nameJa": "チョクセム44号 新羅公主墓",
+      "nameEnSource": "official",
+      "contentId": null,
+      "coordSource": null,
+      "coordPrecision": null,
+      "badgeSource": null,
+      "firstSeen": "2026-09-27",
+      "origin": {"kind": "poc", "file": "Tour Planner.dc.html", "row": null, "commit": "f44eb97"}
     }
   ]
 }
@@ -56,27 +87,67 @@
 | `id` | string | 앱이 쓰는 장소 ID. **기본키로 쓸 것** |
 | `block` | string | 앱 DATA의 소속 블록 (`gyeongju`·`jeju`·`nation` 등) |
 | `order` | int | **고정 정렬 키.** 0부터. 언어와 무관하게 언제나 같은 순서 |
-| `listNo` | int \| null | 앱 목록에 붙는 번호. 목록외 장소는 `null` (72곳만 값이 있다) |
+| `listNo` | int \| null | PoC 앱 목록 번호(계약 값). 목록외·추가 장소는 `null`. 웹 화면 번호는 `displayNo` |
 | `nameKo` / `nameEn` | string | 장소명 |
-| `region` / `regionEn` | string \| null | 시군 단위 지역명. 124종 |
+| `region` / `regionEn` | string \| null | 시군 단위 지역명(웹 `locKo`). active 159종 |
 | `catApp` | string | 앱 HTML의 **원본** 값. 손으로 넣은 값이라 신뢰도가 낮다 |
 | `catFinal` | string | **백엔드는 이 값을 쓴다.** 교정이 있으면 교정본 |
 | `catFinalKo` | string | `catFinal` 의 한글명. 앱 화면 표기와 맞춘 이름 |
-| `catSource` | string | `app`(원본 유지) 또는 `tourapi`(교정됨) |
+| `catSource` | string | `app`(원본 유지) · `tourapi`(교정됨) · `manual`(수기 추가 장소) · `fix`(고침) |
 | `lat` / `lng` | number | WGS84 좌표 |
 | `stayMin` | int \| null | 권장 체류시간(분) |
 | `hours` | string \| null | 운영시간. 자유 형식 문자열이라 파싱하지 말 것 |
 | `youtubeId` | string \| null | 연결된 영상 ID. 없으면 영상 없는 장소 |
 | `sourceKo` / `sourceEn` | string \| null | 좌표 근거 |
-| `descKo` / `descEn` | string \| null | 장소 상세 설명. 한국어는 전부, 영어는 1,107곳만 |
+| `descKo` / `descEn` | string \| null | 장소 상세 설명. 한국어는 전부, 영어는 일부만 |
 | `imageUrl` / `imageCredit` | string \| null | 대표 사진과 출처. 183곳만 있다 |
-| `kakaoUrl` | string \| null | 카카오맵 장소 페이지. 1,938곳 |
-| `popRank` | int \| null | **데이터랩 인기관광지 순위(1~100). 배지용.** 173곳만 값이 있다 |
-| `k100` / `unesco` / `barrierFree` | bool | 배지 — 한국관광 100선 99곳 · 유네스코 69곳 · 열린관광지 99곳 |
-| `zone` | string \| null | 관광특구·관광단지·지정관광지 문구. 210곳 |
-| `cityTour` | bool | 시티투어 경유지로 들어온 장소. 429곳 |
-| `related` | bool | 한국관광공사 연관 관광지에서 들어온 장소. 1,509곳 |
-| `inactive` | bool | 앱이 목록에서 내려둔 장소(3,034곳). 추천 순서에서 뒤로 민다 |
+| `kakaoUrl` | string \| null | 카카오맵 장소 페이지. active 1,931곳 |
+| `popRank` | int \| null | **데이터랩 인기관광지 순위(1~100). 배지용.** active 173곳만 값이 있다. 합친 id 의 순위는 남긴 장소에 최솟값으로 붙는다 |
+| `k100` / `unesco` / `barrierFree` | bool | 배지 — active 기준 한국관광 100선 153곳 · 유네스코 95곳 · 열린관광지 203곳 |
+| `zone` | string \| null | 관광특구·관광단지·지정관광지 문구(웹 `vz`). active 203곳 |
+| `cityTour` | bool | 시티투어 경유지로 들어온 장소. active 428곳 |
+| `related` | bool | 한국관광공사 연관 관광지에서 들어온 장소. active 1,504곳 |
+| `inactive` | bool | 앱이 목록에서 내려둔 장소(`off`). 추천 순서에서 뒤로 민다 |
+
+v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 필드는 버린다 — 5단계):
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `status` | string | `active` · `merged` · `removed`. **목록·일정에는 active 만 쓴다** |
+| `aliasOf` | string \| null | merged 행이 가리키는 남긴 장소(active). 연쇄는 펴서 저장한다 |
+| `removedReason` / `removedAt` | string \| null | removed 행의 묘비(사유·날짜) |
+| `displayNo` | int \| null | 웹 목록 번호(`n`). 계약 필드 `listNo` 와 29곳이 다르다 |
+| `macro` / `pickCity` | string | 권역 key·도시 고르기 도시(웹 값). pickCity 는 `region` 과 같다(허용목록 제외) |
+| `open` / `close` | int \| null | 운영 시작·끝(분). 웹이 `hours` 에서 파싱한 값 |
+| `auto` | bool | 자동 코스 후보. 규칙으로 다시 만들 수 없는 저장값이다 |
+| `yt` | bool | 영상 장소 표식 |
+| `signgu` | string | 5자리 시군구 코드 또는 `""` |
+| `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다) |
+| `nameEnSource` | string | `official`(원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역) |
+| `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
+| `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도 |
+| `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
+| `firstSeen` | string | 원장에 처음 들어간 날(웹 이력, 한국 시각) |
+| `origin` | object | `{kind: poc\|manual\|web-history, file, row, commit}` 장소가 들어온 곳 |
+
+### place-aliases.json · places.manifest.json
+
+- `place-aliases.json`: `{drop: keep}` (90쌍, drop 순). 웹 `place-aliases.json` 과 같은 바이트
+- `places.manifest.json`: `inputsSha`(입력 파일 sha256 을 경로 순으로 합쳐 다시 sha256 — 빌드의
+  정체성), `inputs`, `files{path: {sha256, rows}}`, `seed`(시작값 커밋), `counts`,
+  `externalSources`, `generatedAt`. 소비자는 받은 태그·커밋과 이 값으로 `DATA_VERSION.json` 을 쓴다
+
+### web/* · analytics/* — 소비자 형식 투영
+
+| 파일 | 웹·analytics 자리 | 비고 |
+|---|---|---|
+| `web/planner/{places,added-places,place-details,signgu,place-aliases,place-ledger,place-tombstones}.json` | `src/features/planner/data/` | 통째로 같은 바이트 |
+| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴) |
+| `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
+| `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
+| `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, English·中文·日本語=공식 이름만 |
+| `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의
 
@@ -89,20 +160,19 @@
 - 교정 규모: 재분류를 돌린 시점의 1,171곳 중 918곳 TourAPI 매칭 · 287곳이 변경 대상 · 그중
   **173곳만 반영**했다. 나머지는 신뢰도가 낮거나 계통 오류(숙박시설
   오매칭·먹자골목)가 있어 보류했다 — `reports/reclassify.md` 참고
-- **앱이 3,118곳으로 늘면서(맥도날드 9곳 삭제 뒤 3,109곳) `catSource` 는 `app` 94%
-  (2,936곳) · `tourapi` 6%(173곳) 가 됐다.** 재분류 뒤에 들어온 1,938곳은 아직
-  TourAPI 로 조회하지 않았다. 일일 호출 한도가 1,000회라 하루에 다 못 돌린다.
-  이 장소들은 앱이 적어 둔 분류를 그대로 쓴다
+- **active 4,855곳의 `catSource` 는 `app` 2,861곳 · `manual` 1,824곳 · `tourapi` 170곳이다**
+  (교정 173곳 중 3곳은 합치거나 뺀 장소). 재분류 뒤에 들어온 장소는 아직 TourAPI 로 조회하지
+  않았다. 일일 호출 한도가 1,000회라 하루에 다 못 돌린다. 적어 둔 분류를 그대로 쓴다
 - **`order` 로 정렬한다.** 이름순으로 다시 정렬하면 한국어와 영어에서 순서가
   갈린다(`Intl.Collator` 가 언어별로 다르게 비교한다). 화면 순서를 언어와
   무관하게 맞추려면 `order` 오름차순을 쓰고, 목록 번호를 보여줘야 하면
   `listNo` 를 쓴다
 - **`popRank` 로 정렬하지 말 것.** 데이터랩을 받아 둔 6개 지역에만 있어서
-  3,109곳 중 173곳(5.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
+  active 4,855곳 중 173곳(3.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
   한 덩어리로 뒤에 밀려, 사실상 "데이터랩에 있나 없나"로 목록이 갈린다.
   **화면에는 `데이터랩 인기 3위` 같은 배지로 붙인다.** 지역 CSV 를 더 받으면
   한 지역당 18~44곳씩 는다
-- **전체 응답이 약 3MB 다.** `GET /v1/places` 는 `region` 으로 거르거나
+- **전체 응답이 약 6MB 다**(active 4,855곳). `GET /v1/places` 는 `region` 으로 거르거나
   `offset`·`limit` 으로 나눠 받는다. `count` 는 거른 뒤의 전체 수이고
   `places` 는 그중 잘라 보낸 조각이다
 - **`stayMin` 은 추정값이다.** 고유값이 21개뿐이고 99.9%가 10분 배수라,
@@ -232,7 +302,7 @@
 ## courses.json — 영상 IP 코스와 순서
 
 앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터. 코스별
-`.dc.html` 5개에서 뽑는다 — 장소 마스터(`Tour Planner.dc.html`)에는 **순서가 없다.**
+`.dc.html` 5개에서 뽑는다 — 장소 정본(`places.json`)에는 **순서가 없다.**
 
 ```json
 {
@@ -262,7 +332,7 @@
 | `regions` | 그 코스가 지나는 지역. 여러 곳일 수 있다(RESCENE 은 7곳) |
 | `stayMinSum` | 코스 전체 체류시간 합(분). 이동시간은 포함하지 않는다 |
 | `places[].seq` | **코스 안에서의 순번.** 이 순서대로 걷는다 |
-| `places[].placeId` | 장소 마스터(`places.json`)의 `id` |
+| `places[].placeId` | 장소 정본(`places.json`)의 active `id`. 코스 파일 id 가 곧 정본 id 다(72곳 모두 `coursePlaceId == placeId`). 합친 id 는 남긴 장소로 잇는다 |
 | `places[].catFinal` | 마스터의 교정 카테고리를 그대로 쓴다 |
 | `places[].videoTitle` · `sceneKo` | 영상 제목과 장면. **코스 파일에만 있다** |
 
@@ -354,6 +424,11 @@ region = 0.1 × (가중 TFI − 0.5)          범위 ±0.05
 | `moveMin` · `waitMin` | 앞 장소에서의 이동, 개장까지 기다린 시간 |
 | `closesBefore` | 폐장 후까지 머무는 일정인가. **막지는 않고 알리기만 한다** |
 | `reordered` | `optimizeOrder` 가 실제로 순서를 바꿨는가. 원래가 더 짧으면 `false` |
+| `resolvedIds` | `placeIds` 로 준 합친 옛 id → 남긴 id (예: `{"nax701": "kdx26"}`). 없으면 `{}` |
+
+**원장에 있는 id 는 404 를 받지 않는다.** 합친 id(merged)는 남긴 장소로 풀어 200, 뺀 장소
+(removed)가 하나라도 있으면 **410** 과 `detail.removed[]`(`id`·`nameKo`·`reason`·`removedAt`)를
+준다. 원장에 없는 id 만 404 다. 백엔드는 4xx 를 하나로 바꾸므로 410 을 그대로 넘기는 일은 5단계다.
 
 ### 계산 근거
 

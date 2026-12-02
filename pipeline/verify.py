@@ -4,15 +4,14 @@
     python -m pipeline.verify
 
 새 지역 CSV를 받을 때마다 돌리면 매칭률이 어떻게 변하는지 바로 보인다.
-앱의 .dc.html 을 읽으므로, 앱 레포가 옆에 없으면 APP_REPO 환경변수로 경로를 준다.
+장소는 장소 정본(data/derived/places.json, `make places`)에서 읽는다. PoC HTML 은 읽지 않는다.
 """
 import os
 import sys
 from collections import defaultdict
 
-from .common import (NFC, RAW, datalab_rows, find_match, load_region_map,
+from .common import (NFC, RAW, datalab_rows, find_match, load_places, load_region_map,
                      norm_name, norm_region, spearman)
-from .places import extract
 
 # 데이터랩 '인기관광지'는 통신·카드 기반 방문지라 관광지가 아닌 것이 섞여 있다.
 # 모수를 3단으로 나눠서 매칭률을 정직하게 보고한다.
@@ -34,11 +33,12 @@ def app_places_by_region():
     지역명이 한글(`locKo`)이라, 영문 키로는 영원히 0곳이 나왔다. 전용 블록이
     있는 6곳 말고는 지역을 아무리 추가해도 조용히 "데이터 부족"으로 넘어갔다.
 
-    이제 places.py 의 추출을 그대로 쓴다. 파싱이 한 곳으로 모이고, 전용 블록과
-    nation 을 구분할 필요도 없어진다.
+    이제 장소 정본(data/derived/places.json)을 읽는다. 이름 매칭에는 active 와 merged
+    를 함께 쓴다 — 데이터랩이 옛 이름(합친 쪽 이름)으로 적은 곳도 잡히고, 그 순위는
+    place_build 가 별칭을 풀어 남긴 장소에 붙인다. 뺀 장소(removed)는 쓰지 않는다.
     """
     by = defaultdict(list)
-    for p in extract():
+    for p in load_places(statuses=("active", "merged")):
         if p["region"]:
             by[p["region"]].append(p)
     return by

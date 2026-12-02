@@ -9,3 +9,7 @@ docs/
 pipeline/
 recommend/src/
 recommend/data/raw/
+# 장소 정본의 웹·analytics 투영은 API 가 읽지 않는다(소비자가 태그로 받아 간다)
+data/derived/web/
+data/derived/analytics/
+places/

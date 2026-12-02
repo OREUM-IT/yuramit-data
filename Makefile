@@ -8,13 +8,44 @@ endif
 
 PY ?= python3
 
-.PHONY: all places popularity datalab staytime verify tourapi clean
+.PHONY: all places place-check place-audit place-ledger place-seed place-add place-merge \
+        place-fix data-version legacy-extract popularity datalab staytime verify tourapi clean
 
 # tourapi 는 API 키와 호출 한도가 필요해서 all 에 넣지 않는다. 따로 돌린다.
 # popularity 는 places 보다 먼저 돈다 — places 가 그 결과를 popRank 로 붙인다.
+# PoC HTML 추출(legacy-extract)은 all 에 없다. 장소는 places/ 정본에서 만든다.
 all: popularity places courses datalab staytime verify
 
-places:   ## 앱 HTML → 장소 마스터
+places:   ## 장소 정본(places/) → places.json v2 · 웹 · analytics 투영 (한 명령)
+	$(PY) -m pipeline.place_build
+
+place-check: ## 커밋된 산출물이 places/ 입력과 같은지만 본다(CI 와 같다)
+	$(PY) -m pipeline.place_build --check
+
+place-audit: ## 불변식·병합 후보 점검. WEB=<웹 클론> REF=<커밋> 이면 웹 파일과 바이트 대조
+	$(PY) -m pipeline.place_tools.audit $(if $(WEB),--web $(WEB) --ref $(or $(REF),HEAD)) \
+	  $(if $(ANALYTICS),--analytics $(ANALYTICS))
+
+place-ledger: ## 웹 전체 이력으로 원장 대조. WEB=<전체 이력 클론> REF=<커밋>
+	$(PY) -m pipeline.place_tools.ledger --web $(WEB) --ref $(or $(REF),HEAD)
+
+place-seed: ## 시작값 다시 뜨기(동결이 깨졌을 때만). WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>
+	$(PY) -m pipeline.place_tools.seed --web $(WEB) --ref $(REF) $(if $(POC),--poc $(POC)) --force
+
+place-add: ## 수기 장소 표 더하기. CSV=<표> (APPLY=1 이면 쓴다)
+	$(PY) -m pipeline.place_tools.add $(CSV) $(if $(APPLY),--apply)
+
+place-merge: ## 같은 장소 합치기. KEEP=<id> DROP=<id> REASON="…"
+	$(PY) -m pipeline.place_tools.merge --keep $(KEEP) --drop $(DROP) --reason "$(REASON)"
+
+place-fix: ## 고침 한 줄. ID= FIELD= SET='{json}' SOURCE= EVIDENCE= (STATUS=accepted 기본 pending)
+	$(PY) -m pipeline.place_tools.fix --id $(ID) --field $(FIELD) --set '$(SET)' \
+	  --source "$(SOURCE)" --evidence "$(EVIDENCE)" --status $(or $(STATUS),pending)
+
+data-version: ## 소비자 DATA_VERSION.json 출력. CONSUMER=web|analytics TAG=places-vYYYY.MM.DD
+	$(PY) -m pipeline.place_tools.data_version --consumer $(CONSUMER) --tag $(TAG)
+
+legacy-extract: ## (legacy) PoC HTML → data/cache/poc-places.json. 정본에는 쓰지 않는다
 	$(PY) -m pipeline.places
 
 popularity: ## 데이터랩 인기관광지 순위 → 장소 배지 (정렬 키 아님)

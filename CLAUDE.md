@@ -7,6 +7,7 @@
 | 지금 하려는 일 | 먼저 읽을 문서 |
 |---|---|
 | 파이프라인 스크립트 추가·수정 | `docs/pipeline.md` |
+| 장소 추가·합치기·좌표 고침(`places/`) | `docs/pipeline.md` '장소 정본 다루기' |
 | 산출 JSON 스키마 변경 | `docs/contract.md` |
 | 데이터랩 CSV 새 탭 쓰기 | `docs/datalab.md` |
 | 추천 계산(군집·테마 적합도) 수정 | `recommend/CLAUDE.md` |
@@ -71,7 +72,12 @@
 ## 커밋 전
 
 `python -m unittest` 가 통과하는지 확인한다. PR CI(`.github/workflows/ci.yml`)가
-같은 테스트와 API 기동 검증을 돌린다.
+같은 테스트, 장소 산출물 확인, API 기동 검증을 돌린다.
+
+`places/` 를 고쳤으면 `make places` 로 산출물(`data/derived/places.json`·`web/*`·`analytics/*`·
+manifest)을 다시 만들고 같이 커밋한다(`make place-check` 로 확인). 장소 id 는 저장된 값이다 —
+다시 계산하거나 기존 id 를 바꾸지 않고, 원장 행을 지우지 않는다(합치기는 `place-merge`,
+빼기는 묘비 행).
 
 파이프라인을 고쳤으면 `make all` 이 끝까지 도는지 확인한다. `make all` 은 데이터랩
 원본(`data/datalab_raw/`)이 있어야 끝까지 돈다. 원본이 없거나 일부 지역만 있으면

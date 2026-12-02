@@ -5,18 +5,19 @@
 
 산출물은 이미지에 구워져 그대로 배포된다(docs/deploy.md). 빈 popularity.json 이나
 서로 다른 시점의 places.json·popularity.json 이 커밋되면 PR 에서 막는다.
+places.json 은 v2(장소 정본 빌드 산출물)다 — 자세한 검사는 tests/test_places_*.py.
 """
 import json
 import os
 import unittest
 
-from pipeline.places import MIN_EXPECTED
+from pipeline.place_build import MIN_EXPECTED
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DERIVED = os.path.join(ROOT, "data", "derived")
 # .github/workflows/cd.yml '산출물이 커밋돼 있는지 확인' 과 같은 목록
 REQUIRED = ("places.json", "datalab.json", "staytime.json", "courses.json",
-            "popularity.json")
+            "popularity.json", "place-aliases.json", "places.manifest.json")
 
 
 def load(name):
@@ -37,8 +38,11 @@ class DerivedTest(unittest.TestCase):
             self.assertTrue(os.path.isfile(path) and os.path.getsize(path) > 0, name)
 
     def test_places_count_and_keys(self):
-        self.assertEqual(self.places["count"], len(self.places["places"]))
-        self.assertGreaterEqual(len(self.ids), MIN_EXPECTED)
+        # v2: count 는 active 수, places 는 원장 전 행(active·merged·removed)
+        active = [p for p in self.places["places"] if p["status"] == "active"]
+        self.assertEqual(self.places["schemaVersion"], 2)
+        self.assertEqual(self.places["count"], len(active))
+        self.assertGreaterEqual(len(active), MIN_EXPECTED)
         self.assertEqual(len(set(self.ids)), len(self.ids), "id 가 겹친다")
         orders = [p["order"] for p in self.places["places"]]
         self.assertEqual(len(set(orders)), len(orders), "order 가 겹친다")
@@ -53,15 +57,22 @@ class DerivedTest(unittest.TestCase):
             self.assertGreaterEqual(rank, 1, pid)
 
     def test_pop_rank_matches_popularity(self):
+        """active 는 별칭을 풀어 최솟값(합친 id 의 순위가 남긴 장소로), 나머지는 자기 순위."""
         ranks = self.pop["ranks"]
         self.assertEqual(sorted(set(ranks) - set(self.ids)), [],
                          "popularity.json 에만 있는 id")
+        alias = {p["id"]: p["aliasOf"] for p in self.places["places"] if p["status"] == "merged"}
+        best = {}
+        for pid, rank in ranks.items():
+            k = alias.get(pid, pid)
+            best[k] = min(rank, best.get(k, rank))
         wrong = [p["id"] for p in self.places["places"]
-                 if p.get("popRank") != ranks.get(p["id"])]
+                 if p.get("popRank") != (best.get(p["id"]) if p["status"] == "active"
+                                         else ranks.get(p["id"]))]
         self.assertEqual(wrong, [], "places.json popRank 가 popularity.json 과 다르다")
 
     def test_course_places_are_in_master(self):
-        ids = set(self.ids)
+        ids = {p["id"] for p in self.places["places"] if p["status"] == "active"}
         missing = [(c["courseId"], p["placeId"]) for c in load("courses.json")["courses"]
                    for p in c["places"] if p.get("placeId") not in ids]
         self.assertEqual(missing, [])

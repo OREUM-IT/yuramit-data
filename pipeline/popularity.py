@@ -6,7 +6,7 @@
 산출: data/derived/popularity.json  — {장소id: 순위}
 
 **이건 정렬 키가 아니라 배지용이다.** 데이터랩을 받아 둔 지역만 순위가 있어서
-앱 장소 3,109곳 중 173곳(5.6%)에만 값이 붙는다. 이걸로 목록을 정렬하면 나머지
+장소 정본 active 4,855곳 중 173곳(3.6%)에만 값이 붙는다. 이걸로 목록을 정렬하면 나머지
 94%가 "순위 없음" 하나로 뭉뚱그려져 뒤로 밀린다. 화면에 "데이터랩 인기 3위"
 같은 배지를 다는 데만 쓴다.
 
@@ -31,8 +31,7 @@ import os
 import sys
 from collections import Counter
 
-from .common import DERIVED, datalab_rows, find_match, norm_name
-from .places import extract
+from .common import DERIVED, datalab_rows, find_match, load_places, norm_name
 from .verify import NOT_TOURISM, OUT_OF_SCOPE, app_places_by_region, datalab_regions
 
 # 데이터랩 인기관광지 CSV. '_전체' 는 현지인·외지인을 합친 것이다.
@@ -95,7 +94,7 @@ def committed_ranks(dst):
 def shrunk_regions(before, after, by):
     """순위 붙은 장소 수가 줄어든 지역. [(지역, 전, 후), …] — 비어 있으면 줄지 않았다.
 
-    지역은 앱 장소에서 찾는다. 앱에 없는 id 는 '?' 로 센다(그 순위도 사라진다).
+    지역은 장소 정본(active·merged)에서 찾는다. 정본에 없는 id 는 '?' 로 센다(그 순위도 사라진다).
     같은 지역 안에서 장소가 바뀌기만 하고 수가 같으면 줄어든 것으로 보지 않는다.
     """
     region_of = {p["id"]: region for region, places in by.items() for p in places}
@@ -125,7 +124,7 @@ def main(argv=None):
                  "  원본은 커밋하지 않으므로(CLAUDE.md 1번) 새로 클론한 곳에는 없습니다."
                  " 받는 법: data/datalab_raw/README.md")
 
-    total = len(extract())
+    total = len(load_places())              # active 장소 수(비율 출력용)
     by = app_places_by_region()
     out, per_region = ranks(by)
     for region, n in sorted(per_region.items()):
@@ -141,7 +140,7 @@ def main(argv=None):
     if shrunk:
         def note(r):
             if r == "?":
-                return "  (앱 장소에 없는 id)"
+                return "  (장소 정본에 없는 id)"
             return "" if r in have else "  (원본 없음)"
         lines = [f"    {r:<6} {a:>3}곳 → {b:>3}곳{note(r)}" for r, a, b in shrunk]
         sys.exit("커밋된 popularity.json 보다 순위 붙은 장소가 줄어드는 지역이 있습니다.\n"
