@@ -1,7 +1,8 @@
 # 배포
 
 `develop` 에 푸시되면 GitHub Actions 가 이미지를 빌드해 GHCR 에 올리고, EC2 에서
-교체한다. `backend` 레포와 같은 방식이다 (`backend/.github/workflows/cd.yml`).
+교체한다. `yuramit-backend` 레포와 같은 방식이다 (`yuramit-backend/.github/workflows/cd.yml`).
+이미지 이름은 레포 경로를 소문자로 바꾼 `ghcr.io/oreum-it/yuramit-data:develop` 이다.
 
 ## 구성
 
@@ -35,7 +36,7 @@
 
 ### 아키텍처를 먼저 정한다
 
-`backend/docs/infra.md` 에는 `t4g.small(arm64)` 로 적혀 있다. **기존 두 인스턴스와
+`yuramit-backend/docs/infra.md` 에는 `t4g.small(arm64)` 로 적혀 있다. **기존 두 인스턴스와
 같은 계열로 맞춘다.** 이미지 빌드 플랫폼이 달라지면 컨테이너가 안 뜬다.
 
 | 인스턴스 타입 | 아키텍처 | GitHub Variable `TARGET_PLATFORM` |
@@ -102,6 +103,10 @@ exit    # 그룹 권한은 재로그인해야 적용된다
 docker compose version
 mkdir -p ~/data-server
 ```
+
+폴더 이름은 CD 의 `DEPLOY_DIR` 과 같아야 한다. 레포 이름이 `yuramit-data` 로 바뀌었어도
+`data-server` 를 그대로 쓴다 — 바꾸면 compose 프로젝트가 달라져 이미 떠 있는
+`data-server` 컨테이너와 이름이 겹친다.
 
 ---
 

@@ -1,6 +1,6 @@
-# data-server
+# yuramit-data
 
-Tour Navigator의 데이터 파이프라인. Python 3.9+, 외부 의존성 없음.
+유람잇(옛 이름 Tour Navigator)의 데이터 파이프라인. Python 3.9+, 외부 의존성 없음.
 
 ## 작업 전에 읽을 문서
 
@@ -51,7 +51,7 @@ Tour Navigator의 데이터 파이프라인. Python 3.9+, 외부 의존성 없�
 
 ## 브랜치와 커밋
 
-`backend` 레포의 `docs/git.md` 와 같은 규칙을 쓴다.
+`yuramit-backend` 레포의 `docs/git.md` 와 같은 규칙을 쓴다.
 
 - 주 브랜치는 `develop`(개발 기준)과 `main`(릴리스 기준) 2개
 - 작업은 `<타입>/<기능요약>` 브랜치에서 하고 PR로 머지한다.

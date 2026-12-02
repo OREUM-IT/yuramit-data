@@ -9,6 +9,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # EC2 쪽 폴더 이름. 레포 이름(yuramit-data)과 달라도 바꾸지 않는다 — 바꾸면 compose
+  # 프로젝트가 달라져 이미 떠 있는 data-server 컨테이너와 이름이 겹친다 (docs/deploy.md).
   DEPLOY_DIR: data-server
 
 jobs:

@@ -5,7 +5,7 @@
 ## 폴더 구성
 
 ```
-data-server/recommend/
+yuramit-data/recommend/
 ├── README.md
 ├── CLAUDE.md                  # Claude Code 작업·push 안내
 ├── run_all.py                 # 전체 계산 파이프라인
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-- `classify.py`가 앱의 `assets/tour-places.csv`와 `*.dc.html`을 읽습니다. **`data-server`와 `Tour-Navigator-App`이 같은 폴더에 나란히 있으면** 자동으로 찾고, 아니면 `APP_REPO=/경로/Tour-Navigator-App python run_all.py`.
+- `classify.py`가 앱의 `assets/tour-places.csv`와 `*.dc.html`을 읽습니다. **`yuramit-data`와 `Tour-Navigator-App`이 같은 폴더에 나란히 있으면** 자동으로 찾고, 아니면 `APP_REPO=/경로/Tour-Navigator-App python run_all.py`.
 - 외래관광객조사 원자료가 `data/raw/`에 있으면 외래객 단계까지 다시 계산하고, 없으면 기존 결과를 씁니다.
 - 현재 `data/derived/`의 결과는 위 명령으로 똑같이 재현됩니다(검증 완료).
 
@@ -66,7 +66,7 @@ python run_all.py
 - 2025 국민여행조사 보고서 통계편·분석편 (문화체육관광부·한국관광공사)
 - 2025년 외래관광객조사 원자료 — [관광지식정보시스템](https://know.tour.go.kr/stat/fReportsOfForeignerDis19Re.do)
 - 한국관광 데이터랩 — https://datalab.visitkorea.or.kr
-- 앱 장소 데이터 — 이 레포의 `assets/tour-places.csv`, 테마 화면 `*.dc.html`
+- 앱 장소 데이터 — 앱 레포(`Tour-Navigator-App`)의 `assets/tour-places.csv`, 테마 화면 `*.dc.html`
 
 ## 남은 일
 
