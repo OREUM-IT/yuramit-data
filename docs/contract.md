@@ -425,6 +425,7 @@ region = 0.1 × (가중 TFI − 0.5)          범위 ±0.05
 | `closesBefore` | 폐장 후까지 머무는 일정인가. **막지는 않고 알리기만 한다** |
 | `reordered` | `optimizeOrder` 가 실제로 순서를 바꿨는가. 원래가 더 짧으면 `false` |
 | `resolvedIds` | `placeIds` 로 준 합친 옛 id → 남긴 id (예: `{"nax701": "kdx26"}`). 없으면 `{}` |
+| `duplicateIds` | 별칭을 풀어 보니 앞의 장소와 같아 뺀 `placeIds` 값(준 순서). 같은 장소는 처음 나온 자리에 한 번만 들른다(웹 저장 계획과 같은 규칙). 없으면 `[]` |
 
 **원장에 있는 id 는 404 를 받지 않는다.** 합친 id(merged)는 남긴 장소로 풀어 200, 뺀 장소
 (removed)가 하나라도 있으면 **410** 과 `detail.removed[]`(`id`·`nameKo`·`reason`·`removedAt`)를

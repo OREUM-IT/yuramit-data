@@ -63,12 +63,18 @@ def _index_places(doc, aliases):
     rows = doc["places"]
     _store["places"] = {**doc, "places": [p for p in rows
                                           if p.get("status", "active") == "active"]}
-    _store["ledger"] = {p["id"]: p for p in rows}
+    ledger = {p["id"]: p for p in rows}
+    _store["ledger"] = ledger
     _store["aliases"] = aliases
-    bad = [d for d, k in aliases.items()
-           if _store["ledger"].get(k, {}).get("status", "active") != "active"]
+    # 별칭이 깨졌으면 기동에서 죽는다(요청 때 KeyError 500 이 나는 것보다 낫다).
+    # drop 은 원장의 merged 행, keep 은 원장의 active 행이어야 하고, merged 행은 모두 별칭이 있어야 한다
+    bad = [f"{d} → {k}" for d, k in aliases.items()
+           if ledger.get(d, {}).get("status") != "merged"
+           or k not in ledger or ledger[k].get("status", "active") != "active"]
+    bad += [f"{p['id']} → (별칭 없음)" for p in rows
+            if p.get("status") == "merged" and p["id"] not in aliases]
     if bad:
-        raise RuntimeError(f"별칭이 active 장소를 가리키지 않습니다: {bad[:5]}")
+        raise RuntimeError(f"별칭이 원장의 merged → active 가 아닙니다: {bad[:5]}")
 
 
 class PlaceGone(Exception):
@@ -90,7 +96,7 @@ def resolve_place(pid):
     if st == "active":
         return row, None
     if st == "merged":
-        keep = _store["aliases"].get(pid) or row.get("aliasOf")
+        keep = _store["aliases"][pid]           # 기동 때 모든 merged 에 별칭이 있음을 확인했다
         return _store["ledger"][keep], keep
     raise PlaceGone([row])
 
@@ -260,7 +266,7 @@ def itinerary(req: ItineraryRequest):
     if not req.courseId and not req.placeIds:
         raise HTTPException(400, "courseId 또는 placeIds 중 하나는 있어야 합니다.")
 
-    resolved = {}
+    resolved, duplicates = {}, []
     if req.courseId:
         hit = [c for c in _store["courses"]["courses"]
                if c["courseId"] == req.courseId]
@@ -268,7 +274,7 @@ def itinerary(req: ItineraryRequest):
             raise HTTPException(404, f"없는 코스입니다: {req.courseId}")
         items = list(hit[0]["places"])          # 이미 seq 순
     else:
-        items, missing, gone = [], [], []
+        items, missing, gone, seen = [], [], [], set()
         for i in req.placeIds:                  # 준 순서가 곧 동선
             try:
                 row, keep = resolve_place(i)
@@ -280,6 +286,12 @@ def itinerary(req: ItineraryRequest):
                 continue
             if keep:
                 resolved[i] = keep
+            # 풀린 id 로 같은 장소는 처음 나온 것만 둔다(웹 course-store 와 같은 규칙).
+            # 옛 id 와 남긴 id 를 함께 저장한 계획이 같은 곳을 두 번 들르지 않게 한다
+            if row["id"] in seen:
+                duplicates.append(i)
+                continue
+            seen.add(row["id"])
             items.append(row)
         if gone:
             # 원장에 있는 id 라 404 가 아니다. 뺀 까닭을 같이 준다(앱은 조용히 빼고 다시 부른다)
@@ -314,6 +326,8 @@ def itinerary(req: ItineraryRequest):
         "courseId": req.courseId,
         # 합친 옛 id → 남긴 id. placeIds 로 옛 id 를 준 경우에만 값이 있다
         "resolvedIds": resolved,
+        # 별칭을 풀어 보니 앞의 장소와 같아 뺀 placeIds 값(준 순서). 없으면 []
+        "duplicateIds": duplicates,
         "days": req.days, "mode": req.mode,
         "dayWindows": windows,
         # 순서를 실제로 바꿨는지. 원래 순서가 더 짧으면 켜도 False 다
