@@ -14,7 +14,6 @@ files 의 sha256 은 data/derived 의 투영 파일 해시다. 웹이 키 단위
 (설계 '소비자 고정' 불변식, 6·7단계 CI 가 쓴다).
 """
 import argparse
-import json
 import os
 import subprocess
 import sys

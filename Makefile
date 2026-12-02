@@ -13,8 +13,12 @@ PY ?= python3
 
 # tourapi 는 API 키와 호출 한도가 필요해서 all 에 넣지 않는다. 따로 돌린다.
 # popularity 는 places 보다 먼저 돈다 — places 가 그 결과를 popRank 로 붙인다.
+# popularity 는 장소 이름 매칭에 places.json(정본 빌드 산출물)을 읽으므로, 없으면 먼저 만든다.
 # PoC HTML 추출(legacy-extract)은 all 에 없다. 장소는 places/ 정본에서 만든다.
 all: popularity places courses datalab staytime verify
+
+data/derived/places.json:
+	$(PY) -m pipeline.place_build
 
 places:   ## 장소 정본(places/) → places.json v2 · 웹 · analytics 투영 (한 명령)
 	$(PY) -m pipeline.place_build
@@ -48,7 +52,7 @@ data-version: ## 소비자 DATA_VERSION.json 출력. CONSUMER=web|analytics TAG=
 legacy-extract: ## (legacy) PoC HTML → data/cache/poc-places.json. 정본에는 쓰지 않는다
 	$(PY) -m pipeline.places
 
-popularity: ## 데이터랩 인기관광지 순위 → 장소 배지 (정렬 키 아님)
+popularity: data/derived/places.json ## 데이터랩 인기관광지 순위 → 장소 배지 (정렬 키 아님)
 	$(PY) -m pipeline.popularity
 
 courses:  ## 코스 .dc.html → 순서가 있는 장소 목록
@@ -69,8 +73,10 @@ tourapi:  ## TourAPI 공식 분류로 장소 재분류 (TOURAPI_KEY 필요)
 clean:    ## 다시 만들 수 있는 산출물만 지운다
 	# categories.json 과 data/cache/ 는 지우지 않는다. TourAPI 호출 1,500여 회가
 	# 들어간 결과라 일일 한도 때문에 당일 재생성이 안 될 수 있다.
-	rm -f data/derived/places.json data/derived/datalab.json \
-	      data/derived/staytime.json
+	# 장소 정본 산출물(places.json · place-aliases.json · manifest · web/* · analytics/*)도
+	# 지우지 않는다. 한 벌로 맞물려 있어 하나만 지우면 서로 어긋나고, popularity 가
+	# places.json 을 읽는다. 다시 만들려면 `make places`(입력이 같으면 같은 바이트)를 돌린다.
+	rm -f data/derived/datalab.json data/derived/staytime.json
 	rm -rf __pycache__ pipeline/__pycache__
 
 clean-cache: ## TourAPI 캐시까지 지운다 (재조회에 호출 한도가 든다)

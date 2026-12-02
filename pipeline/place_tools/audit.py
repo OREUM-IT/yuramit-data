@@ -11,6 +11,7 @@
 
 --analytics 는 tour-places.csv 를 id·이름·좌표·지역 기준으로 비교한다(4단계 확인 (2)).
 English·中文·日本語·카테고리·권역 차이는 결정(공식 이름만, catFinal)에 따른 것이라 세기만 한다.
+행 순서 차이(rowOrder: 자리를 옮긴 행과 '원래 자리→투영 자리'. 투영은 웹 장소 순서다)도 세기만 한다.
 """
 import argparse
 import csv
@@ -45,6 +46,35 @@ def read_tour(path):
         return {r["id"]: r for r in csv.DictReader(f)}
 
 
+def row_order(mine, ref):
+    """행 순서 차이 요약. 두 목록에 같이 있는 id 중 순서를 지킨 가장 긴 줄(LIS) 밖의 행을
+    '자리를 옮긴 행' 으로 센다. 7단계에서 analytics 파일을 바꿀 때 diff 에 나올 행이다."""
+    pos = {i: k for k, i in enumerate(ref)}
+    seq = [(pos[i], k, i) for k, i in enumerate(mine) if i in pos]
+    tails, idx, prev = [], [], [None] * len(seq)
+    for n, (p, _, _) in enumerate(seq):           # 가장 긴 증가 부분열(patience)
+        lo, hi = 0, len(tails)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if tails[mid] < p:
+                lo = mid + 1
+            else:
+                hi = mid
+        if lo == len(tails):
+            tails.append(p)
+            idx.append(n)
+        else:
+            tails[lo], idx[lo] = p, n
+        prev[n] = idx[lo - 1] if lo else None
+    keep, n = set(), idx[-1] if idx else None
+    while n is not None:
+        keep.add(n)
+        n = prev[n]
+    moved = [(i, p, k) for n, (p, k, i) in enumerate(seq) if n not in keep]
+    return {"same": mine == ref, "moved": len(moved),
+            "rows": [f"{i}({p}→{k})" for i, p, k in moved[:20]]}
+
+
 def compare_analytics(files, folder):
     """tour-places.csv 대조 요약과 나머지 파일 바이트 대조."""
     mine = {r["id"]: r for r in csv.DictReader(io.StringIO(
@@ -70,8 +100,7 @@ def compare_analytics(files, folder):
                 examples.setdefault(col, (i, a[col][:40], b[col][:40]))
     out["columns"] = dict(sorted(diff.items()))
     out["examples"] = examples
-    order_same = list(mine) == list(ref)
-    out["rowOrderSame"] = order_same
+    out["rowOrder"] = row_order(list(mine), list(ref))
     for rel in ("analytics/place_aliases.csv", "analytics/place_signgu.json",
                 "analytics/place_tombstones.csv"):
         p = os.path.join(folder, os.path.basename(rel))
@@ -123,7 +152,8 @@ def main(argv=None):
         ids_ok = res["ids"]["same"]
         core = [c for c in ("이름(한국어)", "위도", "경도", "지역") if res["columns"].get(c)]
         print(f"  → id 집합 {'같음' if ids_ok else '다름'}, 이름·좌표·지역 차이 "
-              f"{sum(res['columns'].get(c, 0) for c in ('이름(한국어)', '위도', '경도', '지역'))}건")
+              f"{sum(res['columns'].get(c, 0) for c in ('이름(한국어)', '위도', '경도', '지역'))}건, "
+              f"자리를 옮긴 행 {res['rowOrder']['moved']}개(웹 장소 순서로 바뀜)")
         failed |= not ids_ok or bool(core)
     if failed:
         sys.exit(1)

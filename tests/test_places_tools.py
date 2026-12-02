@@ -236,16 +236,22 @@ class AddToolTest(unittest.TestCase):
     def test_order_of_rules(self):
         self.assertEqual(self.judge(ko="x", placeId="nax701"), ("기존(핀)", "kdx26"))
         self.assertEqual(self.judge(ko="x", placeId="nax40")[0], "오류")
+        self.assertEqual(self.judge(ko="x", placeId="nope1")[0], "오류")
         self.assertEqual(self.judge(region="대전", ko="효월드(뿌리공원)"), ("기존(id)", "ctmc9abb537"))
-        drop = next(r for r in self.rows if r["status"] == "merged" and r["id"].startswith("ctm"))
-        removed = next(r for r in self.rows if r["status"] == "removed"
-                       and r["id"].startswith("ctm"))
-        hit = [h for h in pm.read_csv_rows(f"{pm.MANUAL}/treasure-places.csv")
-               if pm.manual_id(h["region"].strip(), h["ko"].strip()) == removed["id"]]
-        if hit:
-            self.assertEqual(self.judge(region=hit[0]["region"], ko=hit[0]["ko"])[0],
-                             "뺀 장소(묘비)")
-        self.assertIsNotNone(drop)
+        # 계산한 id 가 합친 id 면 남긴 장소(별칭), 같은 도시·이름의 뺀 장소면 묘비. 가짜 행으로 본다
+        name = "판정 순서 시험 장소"
+        cid = pm.manual_id("경주", name)
+        keep = next(r for r in self.rows if r["id"] == "gjx1")
+        rows = copy.deepcopy(self.rows)
+        rows.append({**keep, "id": cid, "ko": name, "locKo": "경주", "status": "merged",
+                     "aliasOf": "gjx1"})
+        row = {"region": "경주", "ko": name, "lat": "35.0", "lng": "129.9", "nearOk": "1"}
+        judge = lambda r, rows: add.judge([r], rows, self.inp["cities"])[0][1:3]
+        self.assertEqual(judge(row, rows), ("기존(별칭)", "gjx1"))
+        rows[-1].update(status="removed", aliasOf=None)
+        self.assertEqual(judge(row, rows), ("뺀 장소(묘비)", cid))
+        # placeId 핀은 계산한 id 보다 먼저다
+        self.assertEqual(judge(dict(row, placeId="gjx5"), rows), ("기존(핀)", "gjx5"))
 
     def test_same_name_far_needs_review(self):
         p = next(r for r in self.rows if r["id"] == "gjx1")     # 불국사
