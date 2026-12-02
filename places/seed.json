@@ -1,0 +1,71 @@
+{
+  "note": "places/ 시작값을 뜬 기록. 이 파일은 seed.py 만 쓴다.",
+  "web": {
+    "repo": "OREUM-IT/yuramit-frontend",
+    "commit": "868ae228dbd00810be0908ccbe50b2943b77fd96",
+    "fullHistory": true,
+    "historyCommits": 61,
+    "files": {
+      "src/features/planner/data/places.json": "ee79512fde7257534870e32dd2f4792006e230e844674acb3a66a6f1106c6dbc",
+      "src/features/planner/data/added-places.json": "807c9ccf487d30453919fd708b5dd40431afc4a7c43d226681190f46442d33bc",
+      "src/features/planner/data/place-details.json": "ca8dc5eee1e9743235eeebc1b12f3bda4b48aed47ebdc37eef64f3cd36494501",
+      "src/features/planner/data/signgu.json": "022793e293fb0ed716c812e2aacd5991faa4a14ab4a92375eee54e4b9cad7aff",
+      "src/features/planner/data/place-aliases.json": "4856f8296ccdd62b8a1eb077c94d92dbc884d4a18e9f67d12eac40527f15e7fb",
+      "src/features/planner/data/place-ledger.json": "6362072d243837485d4913d43a0dea27b1d5540918dd8de1dd45361464fa609a",
+      "src/features/planner/data/place-tombstones.json": "99d2e58bb695e0ad374ff8bb3c938ca31e6366a771231626677a30a44ae3e888",
+      "src/features/planner/data/regions.json": "ced82c16fce9ff3ac0bef30c3b259232202a92b2cb0ceca3318926ac7b302b41",
+      "src/features/translations/data/place-names.en.json": "323f600ce8e3a0839bfa4448920b4f2f519edc00ef4b1e77e69c0749e1303ff9",
+      "src/features/names/data/zh.json": "044deaa1bd69cd50a16290d9cf33c1e7d5d27bd8a12241caf0c672376ce1235f",
+      "src/features/names/data/ja.json": "0133bf26320f390dedfbc7e460fe92c2ce92e2b9f0cb7247bb3173da68c91654",
+      "src/features/course/data/places.json": "5beec7cd22c711cf64c2e150e51eb8f1d21c12c474010ba9a8493063ebc514e3"
+    },
+    "projection": {
+      "web/planner/places.json": "ee79512fde7257534870e32dd2f4792006e230e844674acb3a66a6f1106c6dbc",
+      "web/planner/added-places.json": "807c9ccf487d30453919fd708b5dd40431afc4a7c43d226681190f46442d33bc",
+      "web/planner/place-details.json": "ca8dc5eee1e9743235eeebc1b12f3bda4b48aed47ebdc37eef64f3cd36494501",
+      "web/planner/signgu.json": "022793e293fb0ed716c812e2aacd5991faa4a14ab4a92375eee54e4b9cad7aff",
+      "web/planner/place-aliases.json": "4856f8296ccdd62b8a1eb077c94d92dbc884d4a18e9f67d12eac40527f15e7fb",
+      "web/planner/place-ledger.json": "6362072d243837485d4913d43a0dea27b1d5540918dd8de1dd45361464fa609a",
+      "web/planner/place-tombstones.json": "99d2e58bb695e0ad374ff8bb3c938ca31e6366a771231626677a30a44ae3e888",
+      "web/planner/regions.core.json": "4230ee1154f13bf40ba9da8e61560ad5e0b8f885ca4ec881b3bb40db5bec1c05",
+      "web/translations/place-names.en.json": "323f600ce8e3a0839bfa4448920b4f2f519edc00ef4b1e77e69c0749e1303ff9",
+      "web/names/zh.places.json": "2ee2c7e452dd7b698613107aced91be9ba68c92eb96cc720a4a0e701d2d82054",
+      "web/names/ja.places.json": "26380f8007584772a4ec3e26da683140dd4f8d8d6759cd466993a9a8f4a270c4",
+      "web/course/places.fields.json": "1698befd2ebdcadde43b65fdff42bc944753034a5dfebcbb43bab8130706e3e0"
+    }
+  },
+  "data": {
+    "contract": "38a55ba0dd07d70cec782d11f484f8453771abeb",
+    "mcdonalds": "ac9eb341cffb62e7ec87183cca42d00388d9551b",
+    "bed0775": "bed077590c882d30bf1714eba0deac0b62010289"
+  },
+  "poc": {
+    "repo": "TourLabOrganization/Tour-Navigator-App",
+    "commit": "f44eb97",
+    "compared": true
+  },
+  "counts": {
+    "total": 4987,
+    "active": 4855,
+    "merged": 90,
+    "removed": 42,
+    "fixes": {
+      "coord/history": 2,
+      "coord/pending": 12,
+      "coord/seeded": 364,
+      "name/history": 5,
+      "region/history": 7
+    },
+    "aliases": 90,
+    "manualFiles": 23,
+    "themeRows": 355
+  },
+  "checks": {
+    "origin manual": 1837,
+    "origin poc": 3118,
+    "origin web-history": 32,
+    "처음 좌표 = PoC f44eb97": 3118,
+    "처음 좌표 = 수기 표": 1831,
+    "처음 좌표 ≠ 수기 표(지금 표 값은 고친 뒤 값)": 6
+  }
+}

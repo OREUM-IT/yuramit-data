@@ -89,11 +89,14 @@ def pop_ranks():
     return json.load(open(path, encoding="utf-8"))["ranks"]
 
 
-def extract():
-    if not os.path.exists(APP_HTML):
-        sys.exit(f"앱 파일을 찾을 수 없습니다: {APP_HTML}\n"
+def extract(html=None):
+    """PoC HTML 에서 장소를 뽑는다. html 을 주면 그 파일을 읽는다(시작값 대조용)."""
+    path = html or APP_HTML
+    if not os.path.exists(path):
+        sys.exit(f"앱 파일을 찾을 수 없습니다: {path}\n"
                  f"APP_REPO 환경변수로 앱 레포 경로를 주세요.")
-    src = open(APP_HTML, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
 
     places = []
     for key, (region_ko, region_en, body) in _blocks(src).items():

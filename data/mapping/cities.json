@@ -1,0 +1,2345 @@
+{
+  "note": "유람잇 도시 등록부. 권역(regions)·도시(cities: en·lat·lng)·도시 이름(names)은 웹 regions.json · scripts/data/city-names.csv · manual-regions.json 에서 옮겼다. countOrder 는 웹 regions.json placeCounts 의 키 순서다(새 도시는 끝에 붙는다). 관문·출발지(hubs·origins)는 12단계까지 웹에 둔다.",
+  "regions": [
+    {
+      "key": "capital",
+      "ko": "수도권",
+      "en": "Seoul Metropolitan Area",
+      "cities": [
+        "서울",
+        "인천",
+        "수원",
+        "용인",
+        "고양",
+        "파주",
+        "남양주",
+        "양주",
+        "이천",
+        "포천",
+        "경기광주",
+        "양평",
+        "여주",
+        "가평",
+        "시흥",
+        "성남",
+        "부천",
+        "안산",
+        "안양",
+        "화성",
+        "평택",
+        "의정부",
+        "김포",
+        "광명",
+        "군포",
+        "하남",
+        "오산",
+        "안성",
+        "의왕",
+        "동두천",
+        "과천",
+        "구리",
+        "연천",
+        "백령도",
+        "연평도"
+      ]
+    },
+    {
+      "key": "gangwon",
+      "ko": "강원권",
+      "en": "Gangwon",
+      "cities": [
+        "강릉",
+        "속초",
+        "양양",
+        "춘천",
+        "원주",
+        "평창",
+        "삼척",
+        "인제",
+        "태백",
+        "고성(강원)",
+        "철원",
+        "정선",
+        "영월",
+        "동해",
+        "홍천",
+        "횡성",
+        "화천",
+        "양구"
+      ]
+    },
+    {
+      "key": "chungcheong",
+      "ko": "충청권",
+      "en": "Chungcheong",
+      "cities": [
+        "대전",
+        "세종",
+        "청주",
+        "천안",
+        "아산",
+        "공주",
+        "부여",
+        "논산",
+        "서천",
+        "보령",
+        "태안",
+        "당진",
+        "서산",
+        "홍성",
+        "예산",
+        "충주",
+        "제천",
+        "단양",
+        "보은",
+        "옥천",
+        "영동",
+        "증평",
+        "진천",
+        "괴산",
+        "음성",
+        "계룡",
+        "금산",
+        "청양"
+      ]
+    },
+    {
+      "key": "daegyeong",
+      "ko": "경북권",
+      "en": "Gyeongbuk",
+      "cities": [
+        "대구",
+        "경주",
+        "안동",
+        "포항",
+        "구미",
+        "영주",
+        "문경",
+        "울진",
+        "청송",
+        "영덕",
+        "고령",
+        "울릉",
+        "상주",
+        "김천",
+        "봉화",
+        "영천",
+        "경산",
+        "군위",
+        "의성",
+        "영양",
+        "청도",
+        "성주",
+        "칠곡",
+        "예천"
+      ]
+    },
+    {
+      "key": "dongnam",
+      "ko": "경남권",
+      "en": "Gyeongnam",
+      "cities": [
+        "부산",
+        "울산",
+        "창원",
+        "김해",
+        "양산",
+        "거제",
+        "통영",
+        "진주",
+        "남해",
+        "합천",
+        "함양",
+        "함안",
+        "창녕",
+        "고성",
+        "사천",
+        "밀양",
+        "거창",
+        "하동",
+        "산청",
+        "의령"
+      ]
+    },
+    {
+      "key": "honam",
+      "ko": "전라권",
+      "en": "Jeolla",
+      "cities": [
+        "전주",
+        "여수",
+        "순천",
+        "목포",
+        "남원",
+        "군산",
+        "익산",
+        "광주",
+        "담양",
+        "고창",
+        "정읍",
+        "장성",
+        "화순",
+        "해남",
+        "보성",
+        "신안",
+        "부안",
+        "무주",
+        "완도",
+        "광양",
+        "임실",
+        "곡성",
+        "장흥",
+        "순창",
+        "장수",
+        "진안",
+        "완주",
+        "김제",
+        "나주",
+        "구례",
+        "고흥",
+        "강진",
+        "영암",
+        "무안",
+        "함평",
+        "영광",
+        "진도"
+      ]
+    },
+    {
+      "key": "jeju",
+      "ko": "제주권",
+      "en": "Jeju",
+      "cities": [
+        "제주",
+        "서귀포"
+      ]
+    }
+  ],
+  "cities": {
+    "서울": {
+      "en": "Seoul",
+      "lat": 37.5498,
+      "lng": 126.9871
+    },
+    "인천": {
+      "en": "Incheon",
+      "lat": 37.4934,
+      "lng": 126.5713
+    },
+    "수원": {
+      "en": "Suwon",
+      "lat": 37.2827,
+      "lng": 127.0123
+    },
+    "용인": {
+      "en": "Yongin",
+      "lat": 37.263,
+      "lng": 127.1774
+    },
+    "고양": {
+      "en": "Goyang",
+      "lat": 37.6522,
+      "lng": 126.8064
+    },
+    "파주": {
+      "en": "Paju (DMZ)",
+      "lat": 37.8108,
+      "lng": 126.7622
+    },
+    "남양주": {
+      "en": "Namyangju",
+      "lat": 37.5958,
+      "lng": 127.2732
+    },
+    "양주": {
+      "en": "Yangju",
+      "lat": 37.7654,
+      "lng": 126.986
+    },
+    "이천": {
+      "en": "Icheon",
+      "lat": 37.2502,
+      "lng": 127.4464
+    },
+    "포천": {
+      "en": "Pocheon",
+      "lat": 37.9893,
+      "lng": 127.2409
+    },
+    "경기광주": {
+      "en": "Gwangju-si",
+      "lat": 37.4226,
+      "lng": 127.2866
+    },
+    "양평": {
+      "en": "Yangpyeong",
+      "lat": 37.5261,
+      "lng": 127.4357
+    },
+    "여주": {
+      "en": "Yeoju",
+      "lat": 37.3118,
+      "lng": 127.6312
+    },
+    "가평": {
+      "en": "Gapyeong",
+      "lat": 37.7522,
+      "lng": 127.4714
+    },
+    "시흥": {
+      "en": "Siheung",
+      "lat": 37.3582,
+      "lng": 126.7308
+    },
+    "성남": {
+      "en": "Seongnam",
+      "lat": 37.42,
+      "lng": 127.1265
+    },
+    "부천": {
+      "en": "Bucheon",
+      "lat": 37.5034,
+      "lng": 126.766
+    },
+    "안산": {
+      "en": "Ansan",
+      "lat": 37.2742,
+      "lng": 126.6817
+    },
+    "안양": {
+      "en": "Anyang",
+      "lat": 37.3943,
+      "lng": 126.9568
+    },
+    "화성": {
+      "en": "Hwaseong",
+      "lat": 37.1664,
+      "lng": 126.8047
+    },
+    "평택": {
+      "en": "Pyeongtaek",
+      "lat": 37.0023,
+      "lng": 127.0121
+    },
+    "의정부": {
+      "en": "Uijeongbu",
+      "lat": 37.7414,
+      "lng": 127.0769
+    },
+    "김포": {
+      "en": "Gimpo",
+      "lat": 37.6153,
+      "lng": 126.7156
+    },
+    "광명": {
+      "en": "Gwangmyeong",
+      "lat": 37.4786,
+      "lng": 126.8644
+    },
+    "군포": {
+      "en": "Gunpo"
+    },
+    "하남": {
+      "en": "Hanam",
+      "lat": 37.5393,
+      "lng": 127.2148
+    },
+    "오산": {
+      "en": "Osan",
+      "lat": 37.1498,
+      "lng": 127.0775
+    },
+    "안성": {
+      "en": "Anseong",
+      "lat": 36.9873,
+      "lng": 127.2552
+    },
+    "의왕": {
+      "en": "Uiwang",
+      "lat": 37.3448,
+      "lng": 126.9683
+    },
+    "동두천": {
+      "en": "Dongducheon",
+      "lat": 37.9036,
+      "lng": 127.0606
+    },
+    "과천": {
+      "en": "Gwacheon"
+    },
+    "구리": {
+      "en": "Guri",
+      "lat": 37.5943,
+      "lng": 127.1296
+    },
+    "연천": {
+      "en": "Yeoncheon",
+      "lat": 38.0329,
+      "lng": 126.9906
+    },
+    "강릉": {
+      "en": "Gangneung",
+      "lat": 37.7676,
+      "lng": 128.9153
+    },
+    "속초": {
+      "en": "Sokcho",
+      "lat": 38.195,
+      "lng": 128.5834
+    },
+    "양양": {
+      "en": "Yangyang",
+      "lat": 38.0478,
+      "lng": 128.6811
+    },
+    "춘천": {
+      "en": "Chuncheon",
+      "lat": 37.8743,
+      "lng": 127.7091
+    },
+    "원주": {
+      "en": "Wonju",
+      "lat": 37.3763,
+      "lng": 127.9128
+    },
+    "평창": {
+      "en": "Pyeongchang",
+      "lat": 37.5996,
+      "lng": 128.5613
+    },
+    "삼척": {
+      "en": "Samcheok",
+      "lat": 37.3721,
+      "lng": 129.1989
+    },
+    "인제": {
+      "en": "Inje",
+      "lat": 38.0389,
+      "lng": 128.3151
+    },
+    "태백": {
+      "en": "Taebaek",
+      "lat": 37.1526,
+      "lng": 128.9817
+    },
+    "고성(강원)": {
+      "en": "Goseong (Gangwon)",
+      "lat": 38.3458,
+      "lng": 128.4709
+    },
+    "철원": {
+      "en": "Cheorwon",
+      "lat": 38.2239,
+      "lng": 127.2483
+    },
+    "정선": {
+      "en": "Jeongseon",
+      "lat": 37.2993,
+      "lng": 128.7619
+    },
+    "영월": {
+      "en": "Yeongwol",
+      "lat": 37.1922,
+      "lng": 128.476
+    },
+    "동해": {
+      "en": "Donghae",
+      "lat": 37.5357,
+      "lng": 129.1023
+    },
+    "홍천": {
+      "en": "Hongcheon",
+      "lat": 37.7245,
+      "lng": 127.9759
+    },
+    "횡성": {
+      "en": "Hoengseong",
+      "lat": 37.5341,
+      "lng": 128.058
+    },
+    "화천": {
+      "en": "Hwacheon",
+      "lat": 38.1393,
+      "lng": 127.7514
+    },
+    "양구": {
+      "en": "Yanggu",
+      "lat": 38.23,
+      "lng": 128.0438
+    },
+    "대전": {
+      "en": "Daejeon",
+      "lat": 36.3502,
+      "lng": 127.3927
+    },
+    "세종": {
+      "en": "Sejong",
+      "lat": 36.5313,
+      "lng": 127.2744
+    },
+    "청주": {
+      "en": "Cheongju",
+      "lat": 36.6288,
+      "lng": 127.5327
+    },
+    "천안": {
+      "en": "Cheonan",
+      "lat": 36.7901,
+      "lng": 127.1894
+    },
+    "아산": {
+      "en": "Asan",
+      "lat": 36.7836,
+      "lng": 126.9768
+    },
+    "공주": {
+      "en": "Gongju",
+      "lat": 36.4576,
+      "lng": 127.1188
+    },
+    "부여": {
+      "en": "Buyeo",
+      "lat": 36.2802,
+      "lng": 126.9031
+    },
+    "논산": {
+      "en": "Nonsan",
+      "lat": 36.182,
+      "lng": 127.1177
+    },
+    "서천": {
+      "en": "Seocheon",
+      "lat": 36.0784,
+      "lng": 126.6732
+    },
+    "보령": {
+      "en": "Boryeong",
+      "lat": 36.3275,
+      "lng": 126.5324
+    },
+    "태안": {
+      "en": "Taean",
+      "lat": 36.6609,
+      "lng": 126.2667
+    },
+    "당진": {
+      "en": "Dangjin",
+      "lat": 36.9222,
+      "lng": 126.6962
+    },
+    "서산": {
+      "en": "Seosan",
+      "lat": 36.7714,
+      "lng": 126.4803
+    },
+    "홍성": {
+      "en": "Hongseong",
+      "lat": 36.5602,
+      "lng": 126.5807
+    },
+    "예산": {
+      "en": "Yesan",
+      "lat": 36.6678,
+      "lng": 126.7331
+    },
+    "충주": {
+      "en": "Chungju",
+      "lat": 36.9544,
+      "lng": 127.956
+    },
+    "제천": {
+      "en": "Jecheon",
+      "lat": 37.0376,
+      "lng": 128.1523
+    },
+    "단양": {
+      "en": "Danyang",
+      "lat": 36.9828,
+      "lng": 128.3834
+    },
+    "보은": {
+      "en": "Boeun",
+      "lat": 36.5088,
+      "lng": 127.7823
+    },
+    "옥천": {
+      "en": "Okcheon",
+      "lat": 36.3064,
+      "lng": 127.5713
+    },
+    "영동": {
+      "en": "Yeongdong",
+      "lat": 36.175,
+      "lng": 127.7834
+    },
+    "증평": {
+      "en": "Jeungpyeong",
+      "lat": 36.7853,
+      "lng": 127.5814
+    },
+    "진천": {
+      "en": "Jincheon",
+      "lat": 36.8553,
+      "lng": 127.4356
+    },
+    "괴산": {
+      "en": "Goesan",
+      "lat": 36.8154,
+      "lng": 127.7866
+    },
+    "음성": {
+      "en": "Eumseong",
+      "lat": 36.9403,
+      "lng": 127.6905
+    },
+    "계룡": {
+      "en": "Gyeryong"
+    },
+    "금산": {
+      "en": "Geumsan",
+      "lat": 36.1087,
+      "lng": 127.4881
+    },
+    "청양": {
+      "en": "Cheongyang",
+      "lat": 36.4592,
+      "lng": 126.8022
+    },
+    "대구": {
+      "en": "Daegu",
+      "lat": 35.8655,
+      "lng": 128.5831
+    },
+    "경주": {
+      "en": "Gyeongju",
+      "lat": 35.8283,
+      "lng": 129.2792
+    },
+    "안동": {
+      "en": "Andong",
+      "lat": 36.5925,
+      "lng": 128.7124
+    },
+    "포항": {
+      "en": "Pohang",
+      "lat": 36.0625,
+      "lng": 129.414
+    },
+    "구미": {
+      "en": "Gumi",
+      "lat": 36.1153,
+      "lng": 128.3582
+    },
+    "영주": {
+      "en": "Yeongju",
+      "lat": 36.8708,
+      "lng": 128.5814
+    },
+    "문경": {
+      "en": "Mungyeong",
+      "lat": 36.6595,
+      "lng": 128.112
+    },
+    "울진": {
+      "en": "Uljin",
+      "lat": 36.9602,
+      "lng": 129.378
+    },
+    "청송": {
+      "en": "Cheongsong",
+      "lat": 36.4094,
+      "lng": 129.1005
+    },
+    "영덕": {
+      "en": "Yeongdeok",
+      "lat": 36.3808,
+      "lng": 129.3848
+    },
+    "고령": {
+      "en": "Goryeong",
+      "lat": 35.7204,
+      "lng": 128.2546
+    },
+    "울릉": {
+      "en": "Ulleung",
+      "lat": 37.4956,
+      "lng": 130.9025
+    },
+    "상주": {
+      "en": "Sangju",
+      "lat": 36.4466,
+      "lng": 128.2066
+    },
+    "김천": {
+      "en": "Gimcheon",
+      "lat": 36.1398,
+      "lng": 128.1136
+    },
+    "봉화": {
+      "en": "Bonghwa",
+      "lat": 36.9382,
+      "lng": 128.7987
+    },
+    "영천": {
+      "en": "Yeongcheon",
+      "lat": 35.9733,
+      "lng": 128.9386
+    },
+    "경산": {
+      "en": "Gyeongsan",
+      "lat": 35.8533,
+      "lng": 128.7812
+    },
+    "군위": {
+      "en": "Gunwi"
+    },
+    "의성": {
+      "en": "Uiseong",
+      "lat": 36.3527,
+      "lng": 128.6972
+    },
+    "영양": {
+      "en": "Yeongyang",
+      "lat": 36.6667,
+      "lng": 129.1124
+    },
+    "청도": {
+      "en": "Cheongdo",
+      "lat": 35.6666,
+      "lng": 128.7369
+    },
+    "성주": {
+      "en": "Seongju",
+      "lat": 35.9192,
+      "lng": 128.2829
+    },
+    "칠곡": {
+      "en": "Chilgok",
+      "lat": 35.9956,
+      "lng": 128.4017
+    },
+    "예천": {
+      "en": "Yecheon",
+      "lat": 36.6577,
+      "lng": 128.4529
+    },
+    "부산": {
+      "en": "Busan",
+      "lat": 35.1536,
+      "lng": 129.0901
+    },
+    "울산": {
+      "en": "Ulsan",
+      "lat": 35.5239,
+      "lng": 129.2461
+    },
+    "창원": {
+      "en": "Changwon",
+      "lat": 35.2064,
+      "lng": 128.6516
+    },
+    "김해": {
+      "en": "Gimhae",
+      "lat": 35.2367,
+      "lng": 128.8329
+    },
+    "양산": {
+      "en": "Yangsan",
+      "lat": 35.4001,
+      "lng": 129.0605
+    },
+    "거제": {
+      "en": "Geoje",
+      "lat": 34.8327,
+      "lng": 128.6514
+    },
+    "통영": {
+      "en": "Tongyeong",
+      "lat": 34.8058,
+      "lng": 128.4195
+    },
+    "진주": {
+      "en": "Jinju",
+      "lat": 35.184,
+      "lng": 128.1007
+    },
+    "남해": {
+      "en": "Namhae",
+      "lat": 34.7857,
+      "lng": 127.9713
+    },
+    "합천": {
+      "en": "Hapcheon",
+      "lat": 35.6227,
+      "lng": 128.1137
+    },
+    "함양": {
+      "en": "Hamyang",
+      "lat": 35.5607,
+      "lng": 127.739
+    },
+    "함안": {
+      "en": "Haman",
+      "lat": 35.2831,
+      "lng": 128.4217
+    },
+    "창녕": {
+      "en": "Changnyeong",
+      "lat": 35.534,
+      "lng": 128.4897
+    },
+    "고성": {
+      "en": "Goseong",
+      "lat": 34.9653,
+      "lng": 128.3009
+    },
+    "사천": {
+      "en": "Sacheon",
+      "lat": 34.9927,
+      "lng": 128.058
+    },
+    "밀양": {
+      "en": "Miryang",
+      "lat": 35.4909,
+      "lng": 128.8244
+    },
+    "거창": {
+      "en": "Geochang",
+      "lat": 35.7147,
+      "lng": 127.9017
+    },
+    "하동": {
+      "en": "Hadong",
+      "lat": 35.1534,
+      "lng": 127.6941
+    },
+    "산청": {
+      "en": "Sancheong",
+      "lat": 35.3557,
+      "lng": 127.8751
+    },
+    "의령": {
+      "en": "Uiryeong",
+      "lat": 35.3222,
+      "lng": 128.2617
+    },
+    "전주": {
+      "en": "Jeonju",
+      "lat": 35.8285,
+      "lng": 127.137
+    },
+    "여수": {
+      "en": "Yeosu",
+      "lat": 34.7094,
+      "lng": 127.7054
+    },
+    "순천": {
+      "en": "Suncheon",
+      "lat": 34.9426,
+      "lng": 127.4457
+    },
+    "목포": {
+      "en": "Mokpo",
+      "lat": 34.7926,
+      "lng": 126.3952
+    },
+    "남원": {
+      "en": "Namwon",
+      "lat": 35.4165,
+      "lng": 127.4631
+    },
+    "군산": {
+      "en": "Gunsan",
+      "lat": 35.9389,
+      "lng": 126.6323
+    },
+    "익산": {
+      "en": "Iksan",
+      "lat": 35.9994,
+      "lng": 127.0016
+    },
+    "광주": {
+      "en": "Gwangju",
+      "lat": 35.1597,
+      "lng": 126.9169
+    },
+    "담양": {
+      "en": "Damyang",
+      "lat": 35.3195,
+      "lng": 126.988
+    },
+    "고창": {
+      "en": "Gochang",
+      "lat": 35.4564,
+      "lng": 126.5801
+    },
+    "정읍": {
+      "en": "Jeongeup",
+      "lat": 35.5661,
+      "lng": 126.9135
+    },
+    "장성": {
+      "en": "Jangseong",
+      "lat": 35.3627,
+      "lng": 126.7884
+    },
+    "화순": {
+      "en": "Hwasun",
+      "lat": 35.0532,
+      "lng": 126.9922
+    },
+    "해남": {
+      "en": "Haenam",
+      "lat": 34.4774,
+      "lng": 126.4916
+    },
+    "보성": {
+      "en": "Boseong",
+      "lat": 34.7652,
+      "lng": 127.1762
+    },
+    "신안": {
+      "en": "Sinan",
+      "lat": 34.8352,
+      "lng": 125.9663
+    },
+    "부안": {
+      "en": "Buan",
+      "lat": 35.6358,
+      "lng": 126.5249
+    },
+    "무주": {
+      "en": "Muju",
+      "lat": 35.9595,
+      "lng": 127.7507
+    },
+    "완도": {
+      "en": "Wando",
+      "lat": 34.3176,
+      "lng": 126.7507
+    },
+    "광양": {
+      "en": "Gwangyang",
+      "lat": 34.9814,
+      "lng": 127.6712
+    },
+    "임실": {
+      "en": "Imsil",
+      "lat": 35.6173,
+      "lng": 127.1943
+    },
+    "곡성": {
+      "en": "Gokseong",
+      "lat": 35.2738,
+      "lng": 127.3094
+    },
+    "장흥": {
+      "en": "Jangheung",
+      "lat": 34.708,
+      "lng": 126.9097
+    },
+    "순창": {
+      "en": "Sunchang",
+      "lat": 35.3739,
+      "lng": 127.1297
+    },
+    "장수": {
+      "en": "Jangsu",
+      "lat": 35.6404,
+      "lng": 127.5111
+    },
+    "진안": {
+      "en": "Jinan",
+      "lat": 35.8185,
+      "lng": 127.4094
+    },
+    "완주": {
+      "en": "Wanju",
+      "lat": 35.8624,
+      "lng": 127.2018
+    },
+    "김제": {
+      "en": "Gimje",
+      "lat": 35.8036,
+      "lng": 126.8809
+    },
+    "나주": {
+      "en": "Naju",
+      "lat": 34.9606,
+      "lng": 126.7421
+    },
+    "구례": {
+      "en": "Gurye",
+      "lat": 35.2025,
+      "lng": 127.4627
+    },
+    "고흥": {
+      "en": "Goheung",
+      "lat": 34.6112,
+      "lng": 127.2851
+    },
+    "강진": {
+      "en": "Gangjin",
+      "lat": 34.642,
+      "lng": 126.7672
+    },
+    "영암": {
+      "en": "Yeongam",
+      "lat": 34.8003,
+      "lng": 126.6965
+    },
+    "무안": {
+      "en": "Muan",
+      "lat": 34.9904,
+      "lng": 126.4817
+    },
+    "함평": {
+      "en": "Hampyeong",
+      "lat": 35.0659,
+      "lng": 126.5165
+    },
+    "영광": {
+      "en": "Yeonggwang",
+      "lat": 35.2956,
+      "lng": 126.4721
+    },
+    "진도": {
+      "en": "Jindo",
+      "lat": 34.5192,
+      "lng": 126.3062
+    },
+    "제주": {
+      "en": "Jeju",
+      "lat": 33.3869,
+      "lng": 126.5498
+    },
+    "서귀포": {
+      "en": "Seogwipo"
+    },
+    "백령도": {
+      "en": "Baengnyeongdo",
+      "lat": 37.9667,
+      "lng": 124.65
+    },
+    "연평도": {
+      "en": "Yeonpyeongdo",
+      "lat": 37.6667,
+      "lng": 125.6964
+    }
+  },
+  "names": {
+    "서울": {
+      "en": "Seoul",
+      "zh": "首尔",
+      "ja": "ソウル",
+      "es": "Seúl",
+      "source": "원천(PoC)"
+    },
+    "인천": {
+      "en": "Incheon",
+      "zh": "仁川",
+      "ja": "仁川",
+      "es": "Incheon",
+      "source": "원천(PoC)"
+    },
+    "수원": {
+      "en": "Suwon",
+      "zh": "水原",
+      "ja": "水原",
+      "es": "Suwon",
+      "source": "원천(PoC)"
+    },
+    "용인": {
+      "en": "Yongin",
+      "zh": "龙仁",
+      "ja": "龍仁",
+      "es": "Yongin",
+      "source": "원천(PoC)"
+    },
+    "고양": {
+      "en": "Goyang",
+      "zh": "高阳",
+      "ja": "高陽",
+      "es": "Goyang",
+      "source": "원천(PoC)"
+    },
+    "파주": {
+      "en": "Paju (DMZ)",
+      "zh": "坡州 (DMZ)",
+      "ja": "坡州 (DMZ)",
+      "es": "Paju (DMZ)",
+      "source": "원천(PoC)"
+    },
+    "남양주": {
+      "en": "Namyangju",
+      "zh": "南杨州",
+      "ja": "南楊州",
+      "es": "Namyangju",
+      "source": "원천(PoC)"
+    },
+    "양주": {
+      "en": "Yangju",
+      "zh": "杨州",
+      "ja": "楊州",
+      "es": "Yangju",
+      "source": "원천(PoC)"
+    },
+    "이천": {
+      "en": "Icheon",
+      "zh": "利川",
+      "ja": "利川",
+      "es": "Icheon",
+      "source": "원천(PoC)"
+    },
+    "포천": {
+      "en": "Pocheon",
+      "zh": "抱川",
+      "ja": "抱川",
+      "es": "Pocheon",
+      "source": "원천(PoC)"
+    },
+    "경기광주": {
+      "en": "Gwangju-si",
+      "zh": "京畿广州",
+      "ja": "京畿広州",
+      "es": "Gwangju-si",
+      "source": "원천(PoC)"
+    },
+    "양평": {
+      "en": "Yangpyeong",
+      "zh": "杨平",
+      "ja": "楊平",
+      "es": "Yangpyeong",
+      "source": "원천(PoC)"
+    },
+    "여주": {
+      "en": "Yeoju",
+      "zh": "骊州",
+      "ja": "驪州",
+      "es": "Yeoju",
+      "source": "원천(PoC)"
+    },
+    "가평": {
+      "en": "Gapyeong",
+      "zh": "加平",
+      "ja": "加平",
+      "es": "Gapyeong",
+      "source": "원천(PoC)"
+    },
+    "시흥": {
+      "en": "Siheung",
+      "zh": "始兴",
+      "ja": "始興",
+      "es": "Siheung",
+      "source": "원천(PoC)"
+    },
+    "성남": {
+      "en": "Seongnam",
+      "zh": "城南",
+      "ja": "城南",
+      "es": "Seongnam",
+      "source": "원천(PoC)"
+    },
+    "부천": {
+      "en": "Bucheon",
+      "zh": "富川",
+      "ja": "富川",
+      "es": "Bucheon",
+      "source": "원천(PoC)"
+    },
+    "안산": {
+      "en": "Ansan",
+      "zh": "安山",
+      "ja": "安山",
+      "es": "Ansan",
+      "source": "원천(PoC)"
+    },
+    "안양": {
+      "en": "Anyang",
+      "zh": "安养",
+      "ja": "安養",
+      "es": "Anyang",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "화성": {
+      "en": "Hwaseong",
+      "zh": "华城",
+      "ja": "華城",
+      "es": "Hwaseong",
+      "source": "원천(PoC)"
+    },
+    "평택": {
+      "en": "Pyeongtaek",
+      "zh": "平泽",
+      "ja": "平沢",
+      "es": "Pyeongtaek",
+      "source": "원천(PoC)"
+    },
+    "의정부": {
+      "en": "Uijeongbu",
+      "zh": "议政府",
+      "ja": "議政府",
+      "es": "Uijeongbu",
+      "source": "원천(PoC)"
+    },
+    "김포": {
+      "en": "Gimpo",
+      "zh": "金浦",
+      "ja": "金浦",
+      "es": "Gimpo",
+      "source": "원천(PoC)"
+    },
+    "광명": {
+      "en": "Gwangmyeong",
+      "zh": "光明",
+      "ja": "光明",
+      "es": "Gwangmyeong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "군포": {
+      "en": "Gunpo",
+      "zh": "军浦",
+      "ja": "軍浦",
+      "es": "Gunpo",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "하남": {
+      "en": "Hanam",
+      "zh": "河南",
+      "ja": "河南",
+      "es": "Hanam",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "오산": {
+      "en": "Osan",
+      "zh": "乌山",
+      "ja": "烏山",
+      "es": "Osan",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "안성": {
+      "en": "Anseong",
+      "zh": "安城",
+      "ja": "安城",
+      "es": "Anseong",
+      "source": "원천(PoC)"
+    },
+    "의왕": {
+      "en": "Uiwang",
+      "zh": "义王",
+      "ja": "義王",
+      "es": "Uiwang",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "동두천": {
+      "en": "Dongducheon",
+      "zh": "东豆川",
+      "ja": "東豆川",
+      "es": "Dongducheon",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "과천": {
+      "en": "Gwacheon",
+      "zh": "果川",
+      "ja": "果川",
+      "es": "Gwacheon",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "구리": {
+      "en": "Guri",
+      "zh": "九里",
+      "ja": "九里",
+      "es": "Guri",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "연천": {
+      "en": "Yeoncheon",
+      "zh": "涟川",
+      "ja": "漣川",
+      "es": "Yeoncheon",
+      "source": "원천(PoC)"
+    },
+    "백령도": {
+      "en": "Baengnyeongdo",
+      "zh": "白翎岛",
+      "ja": "白翎島",
+      "es": "Baengnyeongdo",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "연평도": {
+      "en": "Yeonpyeongdo",
+      "zh": "延坪岛",
+      "ja": "延坪島",
+      "es": "Yeonpyeongdo",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "강릉": {
+      "en": "Gangneung",
+      "zh": "江陵",
+      "ja": "江陵",
+      "es": "Gangneung",
+      "source": "원천(PoC)"
+    },
+    "속초": {
+      "en": "Sokcho",
+      "zh": "束草",
+      "ja": "束草",
+      "es": "Sokcho",
+      "source": "원천(PoC)"
+    },
+    "양양": {
+      "en": "Yangyang",
+      "zh": "襄阳",
+      "ja": "襄陽",
+      "es": "Yangyang",
+      "source": "원천(PoC)"
+    },
+    "춘천": {
+      "en": "Chuncheon",
+      "zh": "春川",
+      "ja": "春川",
+      "es": "Chuncheon",
+      "source": "원천(PoC)"
+    },
+    "원주": {
+      "en": "Wonju",
+      "zh": "原州",
+      "ja": "原州",
+      "es": "Wonju",
+      "source": "원천(PoC)"
+    },
+    "평창": {
+      "en": "Pyeongchang",
+      "zh": "平昌",
+      "ja": "平昌",
+      "es": "Pyeongchang",
+      "source": "원천(PoC)"
+    },
+    "삼척": {
+      "en": "Samcheok",
+      "zh": "三陟",
+      "ja": "三陟",
+      "es": "Samcheok",
+      "source": "원천(PoC)"
+    },
+    "인제": {
+      "en": "Inje",
+      "zh": "麟蹄",
+      "ja": "麟蹄",
+      "es": "Inje",
+      "source": "원천(PoC)"
+    },
+    "태백": {
+      "en": "Taebaek",
+      "zh": "太白",
+      "ja": "太白",
+      "es": "Taebaek",
+      "source": "원천(PoC)"
+    },
+    "고성(강원)": {
+      "en": "Goseong (Gangwon)",
+      "zh": "高城 (江原)",
+      "ja": "高城 (江原)",
+      "es": "Goseong (Gangwon)",
+      "source": "원천(PoC)"
+    },
+    "철원": {
+      "en": "Cheorwon",
+      "zh": "铁原",
+      "ja": "鉄原",
+      "es": "Cheorwon",
+      "source": "원천(PoC)"
+    },
+    "정선": {
+      "en": "Jeongseon",
+      "zh": "旌善",
+      "ja": "旌善",
+      "es": "Jeongseon",
+      "source": "원천(PoC)"
+    },
+    "영월": {
+      "en": "Yeongwol",
+      "zh": "宁越",
+      "ja": "寧越",
+      "es": "Yeongwol",
+      "source": "원천(PoC)"
+    },
+    "동해": {
+      "en": "Donghae",
+      "zh": "东海",
+      "ja": "東海",
+      "es": "Donghae",
+      "source": "원천(PoC)"
+    },
+    "홍천": {
+      "en": "Hongcheon",
+      "zh": "洪川",
+      "ja": "洪川",
+      "es": "Hongcheon",
+      "source": "원천(PoC)"
+    },
+    "횡성": {
+      "en": "Hoengseong",
+      "zh": "横城",
+      "ja": "横城",
+      "es": "Hoengseong",
+      "source": "원천(PoC)"
+    },
+    "화천": {
+      "en": "Hwacheon",
+      "zh": "华川",
+      "ja": "華川",
+      "es": "Hwacheon",
+      "source": "원천(PoC)"
+    },
+    "양구": {
+      "en": "Yanggu",
+      "zh": "杨口",
+      "ja": "楊口",
+      "es": "Yanggu",
+      "source": "원천(PoC)"
+    },
+    "대전": {
+      "en": "Daejeon",
+      "zh": "大田",
+      "ja": "大田",
+      "es": "Daejeon",
+      "source": "원천(PoC)"
+    },
+    "세종": {
+      "en": "Sejong",
+      "zh": "世宗",
+      "ja": "世宗",
+      "es": "Sejong",
+      "source": "원천(PoC)"
+    },
+    "청주": {
+      "en": "Cheongju",
+      "zh": "清州",
+      "ja": "清州",
+      "es": "Cheongju",
+      "source": "원천(PoC)"
+    },
+    "천안": {
+      "en": "Cheonan",
+      "zh": "天安",
+      "ja": "天安",
+      "es": "Cheonan",
+      "source": "원천(PoC)"
+    },
+    "아산": {
+      "en": "Asan",
+      "zh": "牙山",
+      "ja": "牙山",
+      "es": "Asan",
+      "source": "원천(PoC)"
+    },
+    "공주": {
+      "en": "Gongju",
+      "zh": "公州",
+      "ja": "公州",
+      "es": "Gongju",
+      "source": "원천(PoC)"
+    },
+    "부여": {
+      "en": "Buyeo",
+      "zh": "扶余",
+      "ja": "扶余",
+      "es": "Buyeo",
+      "source": "원천(PoC)"
+    },
+    "논산": {
+      "en": "Nonsan",
+      "zh": "论山",
+      "ja": "論山",
+      "es": "Nonsan",
+      "source": "원천(PoC)"
+    },
+    "서천": {
+      "en": "Seocheon",
+      "zh": "舒川",
+      "ja": "舒川",
+      "es": "Seocheon",
+      "source": "원천(PoC)"
+    },
+    "보령": {
+      "en": "Boryeong",
+      "zh": "保宁",
+      "ja": "保寧",
+      "es": "Boryeong",
+      "source": "원천(PoC)"
+    },
+    "태안": {
+      "en": "Taean",
+      "zh": "泰安",
+      "ja": "泰安",
+      "es": "Taean",
+      "source": "원천(PoC)"
+    },
+    "당진": {
+      "en": "Dangjin",
+      "zh": "唐津",
+      "ja": "唐津",
+      "es": "Dangjin",
+      "source": "원천(PoC)"
+    },
+    "서산": {
+      "en": "Seosan",
+      "zh": "瑞山",
+      "ja": "瑞山",
+      "es": "Seosan",
+      "source": "원천(PoC)"
+    },
+    "홍성": {
+      "en": "Hongseong",
+      "zh": "洪城",
+      "ja": "洪城",
+      "es": "Hongseong",
+      "source": "원천(PoC)"
+    },
+    "예산": {
+      "en": "Yesan",
+      "zh": "礼山",
+      "ja": "礼山",
+      "es": "Yesan",
+      "source": "원천(PoC)"
+    },
+    "충주": {
+      "en": "Chungju",
+      "zh": "忠州",
+      "ja": "忠州",
+      "es": "Chungju",
+      "source": "원천(PoC)"
+    },
+    "제천": {
+      "en": "Jecheon",
+      "zh": "堤川",
+      "ja": "堤川",
+      "es": "Jecheon",
+      "source": "원천(PoC)"
+    },
+    "단양": {
+      "en": "Danyang",
+      "zh": "丹阳",
+      "ja": "丹陽",
+      "es": "Danyang",
+      "source": "원천(PoC)"
+    },
+    "보은": {
+      "en": "Boeun",
+      "zh": "报恩",
+      "ja": "報恩",
+      "es": "Boeun",
+      "source": "원천(PoC)"
+    },
+    "옥천": {
+      "en": "Okcheon",
+      "zh": "沃川",
+      "ja": "沃川",
+      "es": "Okcheon",
+      "source": "원천(PoC)"
+    },
+    "영동": {
+      "en": "Yeongdong",
+      "zh": "永同",
+      "ja": "永同",
+      "es": "Yeongdong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "증평": {
+      "en": "Jeungpyeong",
+      "zh": "曾坪",
+      "ja": "曾坪",
+      "es": "Jeungpyeong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "진천": {
+      "en": "Jincheon",
+      "zh": "镇川",
+      "ja": "鎮川",
+      "es": "Jincheon",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "괴산": {
+      "en": "Goesan",
+      "zh": "槐山",
+      "ja": "槐山",
+      "es": "Goesan",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "음성": {
+      "en": "Eumseong",
+      "zh": "阴城",
+      "ja": "陰城",
+      "es": "Eumseong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "계룡": {
+      "en": "Gyeryong",
+      "zh": "鸡龙",
+      "ja": "鶏龍",
+      "es": "Gyeryong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "금산": {
+      "en": "Geumsan",
+      "zh": "锦山",
+      "ja": "錦山",
+      "es": "Geumsan",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "청양": {
+      "en": "Cheongyang",
+      "zh": "青阳",
+      "ja": "青陽",
+      "es": "Cheongyang",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "대구": {
+      "en": "Daegu",
+      "zh": "大邱",
+      "ja": "大邱",
+      "es": "Daegu",
+      "source": "원천(PoC)"
+    },
+    "경주": {
+      "en": "Gyeongju",
+      "zh": "庆州",
+      "ja": "慶州",
+      "es": "Gyeongju",
+      "source": "원천(PoC)"
+    },
+    "안동": {
+      "en": "Andong",
+      "zh": "安东",
+      "ja": "安東",
+      "es": "Andong",
+      "source": "원천(PoC)"
+    },
+    "포항": {
+      "en": "Pohang",
+      "zh": "浦项",
+      "ja": "浦項",
+      "es": "Pohang",
+      "source": "원천(PoC)"
+    },
+    "구미": {
+      "en": "Gumi",
+      "zh": "龟尾",
+      "ja": "亀尾",
+      "es": "Gumi",
+      "source": "원천(PoC)"
+    },
+    "영주": {
+      "en": "Yeongju",
+      "zh": "荣州",
+      "ja": "栄州",
+      "es": "Yeongju",
+      "source": "원천(PoC)"
+    },
+    "문경": {
+      "en": "Mungyeong",
+      "zh": "闻庆",
+      "ja": "聞慶",
+      "es": "Mungyeong",
+      "source": "원천(PoC)"
+    },
+    "울진": {
+      "en": "Uljin",
+      "zh": "蔚珍",
+      "ja": "蔚珍",
+      "es": "Uljin",
+      "source": "원천(PoC)"
+    },
+    "청송": {
+      "en": "Cheongsong",
+      "zh": "青松",
+      "ja": "青松",
+      "es": "Cheongsong",
+      "source": "원천(PoC)"
+    },
+    "영덕": {
+      "en": "Yeongdeok",
+      "zh": "盈德",
+      "ja": "盈德",
+      "es": "Yeongdeok",
+      "source": "원천(PoC)"
+    },
+    "고령": {
+      "en": "Goryeong",
+      "zh": "高灵",
+      "ja": "高霊",
+      "es": "Goryeong",
+      "source": "원천(PoC)"
+    },
+    "울릉": {
+      "en": "Ulleung",
+      "zh": "郁陵",
+      "ja": "鬱陵",
+      "es": "Ulleung",
+      "source": "원천(PoC)"
+    },
+    "상주": {
+      "en": "Sangju",
+      "zh": "尚州",
+      "ja": "尚州",
+      "es": "Sangju",
+      "source": "원천(PoC)"
+    },
+    "김천": {
+      "en": "Gimcheon",
+      "zh": "金泉",
+      "ja": "金泉",
+      "es": "Gimcheon",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "봉화": {
+      "en": "Bonghwa",
+      "zh": "奉化",
+      "ja": "奉化",
+      "es": "Bonghwa",
+      "source": "원천(PoC)"
+    },
+    "영천": {
+      "en": "Yeongcheon",
+      "zh": "永川",
+      "ja": "永川",
+      "es": "Yeongcheon",
+      "source": "원천(PoC)"
+    },
+    "경산": {
+      "en": "Gyeongsan",
+      "zh": "庆山",
+      "ja": "慶山",
+      "es": "Gyeongsan",
+      "source": "원천(PoC)"
+    },
+    "군위": {
+      "en": "Gunwi",
+      "zh": "军威",
+      "ja": "軍威",
+      "es": "Gunwi",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "의성": {
+      "en": "Uiseong",
+      "zh": "义城",
+      "ja": "義城",
+      "es": "Uiseong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "영양": {
+      "en": "Yeongyang",
+      "zh": "英阳",
+      "ja": "英陽",
+      "es": "Yeongyang",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "청도": {
+      "en": "Cheongdo",
+      "zh": "清道",
+      "ja": "清道",
+      "es": "Cheongdo",
+      "source": "원천(PoC)"
+    },
+    "성주": {
+      "en": "Seongju",
+      "zh": "星州",
+      "ja": "星州",
+      "es": "Seongju",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "칠곡": {
+      "en": "Chilgok",
+      "zh": "漆谷",
+      "ja": "漆谷",
+      "es": "Chilgok",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "예천": {
+      "en": "Yecheon",
+      "zh": "醴泉",
+      "ja": "醴泉",
+      "es": "Yecheon",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "부산": {
+      "en": "Busan",
+      "zh": "釜山",
+      "ja": "釜山",
+      "es": "Busan",
+      "source": "원천(PoC)"
+    },
+    "울산": {
+      "en": "Ulsan",
+      "zh": "蔚山",
+      "ja": "蔚山",
+      "es": "Ulsan",
+      "source": "원천(PoC)"
+    },
+    "창원": {
+      "en": "Changwon",
+      "zh": "昌原",
+      "ja": "昌原",
+      "es": "Changwon",
+      "source": "원천(PoC)"
+    },
+    "김해": {
+      "en": "Gimhae",
+      "zh": "金海",
+      "ja": "金海",
+      "es": "Gimhae",
+      "source": "원천(PoC)"
+    },
+    "양산": {
+      "en": "Yangsan",
+      "zh": "梁山",
+      "ja": "梁山",
+      "es": "Yangsan",
+      "source": "원천(PoC)"
+    },
+    "거제": {
+      "en": "Geoje",
+      "zh": "巨济",
+      "ja": "巨済",
+      "es": "Geoje",
+      "source": "원천(PoC)"
+    },
+    "통영": {
+      "en": "Tongyeong",
+      "zh": "统营",
+      "ja": "統営",
+      "es": "Tongyeong",
+      "source": "원천(PoC)"
+    },
+    "진주": {
+      "en": "Jinju",
+      "zh": "晋州",
+      "ja": "晋州",
+      "es": "Jinju",
+      "source": "원천(PoC)"
+    },
+    "남해": {
+      "en": "Namhae",
+      "zh": "南海",
+      "ja": "南海",
+      "es": "Namhae",
+      "source": "원천(PoC)"
+    },
+    "합천": {
+      "en": "Hapcheon",
+      "zh": "陕川",
+      "ja": "陜川",
+      "es": "Hapcheon",
+      "source": "원천(PoC)"
+    },
+    "함양": {
+      "en": "Hamyang",
+      "zh": "咸阳",
+      "ja": "咸陽",
+      "es": "Hamyang",
+      "source": "원천(PoC)"
+    },
+    "함안": {
+      "en": "Haman",
+      "zh": "咸安",
+      "ja": "咸安",
+      "es": "Haman",
+      "source": "원천(PoC)"
+    },
+    "창녕": {
+      "en": "Changnyeong",
+      "zh": "昌宁",
+      "ja": "昌寧",
+      "es": "Changnyeong",
+      "source": "원천(PoC)"
+    },
+    "고성": {
+      "en": "Goseong",
+      "zh": "固城",
+      "ja": "固城",
+      "es": "Goseong",
+      "source": "원천(PoC)"
+    },
+    "사천": {
+      "en": "Sacheon",
+      "zh": "泗川",
+      "ja": "泗川",
+      "es": "Sacheon",
+      "source": "원천(PoC)"
+    },
+    "밀양": {
+      "en": "Miryang",
+      "zh": "密阳",
+      "ja": "密陽",
+      "es": "Miryang",
+      "source": "원천(PoC)"
+    },
+    "거창": {
+      "en": "Geochang",
+      "zh": "居昌",
+      "ja": "居昌",
+      "es": "Geochang",
+      "source": "원천(PoC)"
+    },
+    "하동": {
+      "en": "Hadong",
+      "zh": "河东",
+      "ja": "河東",
+      "es": "Hadong",
+      "source": "원천(PoC)"
+    },
+    "산청": {
+      "en": "Sancheong",
+      "zh": "山清",
+      "ja": "山清",
+      "es": "Sancheong",
+      "source": "원천(PoC)"
+    },
+    "의령": {
+      "en": "Uiryeong",
+      "zh": "宜宁",
+      "ja": "宜寧",
+      "es": "Uiryeong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "전주": {
+      "en": "Jeonju",
+      "zh": "全州",
+      "ja": "全州",
+      "es": "Jeonju",
+      "source": "원천(PoC)"
+    },
+    "여수": {
+      "en": "Yeosu",
+      "zh": "丽水",
+      "ja": "麗水",
+      "es": "Yeosu",
+      "source": "원천(PoC)"
+    },
+    "순천": {
+      "en": "Suncheon",
+      "zh": "顺天",
+      "ja": "順天",
+      "es": "Suncheon",
+      "source": "원천(PoC)"
+    },
+    "목포": {
+      "en": "Mokpo",
+      "zh": "木浦",
+      "ja": "木浦",
+      "es": "Mokpo",
+      "source": "원천(PoC)"
+    },
+    "남원": {
+      "en": "Namwon",
+      "zh": "南原",
+      "ja": "南原",
+      "es": "Namwon",
+      "source": "원천(PoC)"
+    },
+    "군산": {
+      "en": "Gunsan",
+      "zh": "群山",
+      "ja": "群山",
+      "es": "Gunsan",
+      "source": "원천(PoC)"
+    },
+    "익산": {
+      "en": "Iksan",
+      "zh": "益山",
+      "ja": "益山",
+      "es": "Iksan",
+      "source": "원천(PoC)"
+    },
+    "광주": {
+      "en": "Gwangju",
+      "zh": "光州",
+      "ja": "光州",
+      "es": "Gwangju",
+      "source": "원천(PoC)"
+    },
+    "담양": {
+      "en": "Damyang",
+      "zh": "潭阳",
+      "ja": "潭陽",
+      "es": "Damyang",
+      "source": "원천(PoC)"
+    },
+    "고창": {
+      "en": "Gochang",
+      "zh": "高敞",
+      "ja": "高敞",
+      "es": "Gochang",
+      "source": "원천(PoC)"
+    },
+    "정읍": {
+      "en": "Jeongeup",
+      "zh": "井邑",
+      "ja": "井邑",
+      "es": "Jeongeup",
+      "source": "원천(PoC)"
+    },
+    "장성": {
+      "en": "Jangseong",
+      "zh": "长城",
+      "ja": "長城",
+      "es": "Jangseong",
+      "source": "원천(PoC)"
+    },
+    "화순": {
+      "en": "Hwasun",
+      "zh": "和顺",
+      "ja": "和順",
+      "es": "Hwasun",
+      "source": "원천(PoC)"
+    },
+    "해남": {
+      "en": "Haenam",
+      "zh": "海南",
+      "ja": "海南",
+      "es": "Haenam",
+      "source": "원천(PoC)"
+    },
+    "보성": {
+      "en": "Boseong",
+      "zh": "宝城",
+      "ja": "宝城",
+      "es": "Boseong",
+      "source": "원천(PoC)"
+    },
+    "신안": {
+      "en": "Sinan",
+      "zh": "新安",
+      "ja": "新安",
+      "es": "Sinan",
+      "source": "원천(PoC)"
+    },
+    "부안": {
+      "en": "Buan",
+      "zh": "扶安",
+      "ja": "扶安",
+      "es": "Buan",
+      "source": "원천(PoC)"
+    },
+    "무주": {
+      "en": "Muju",
+      "zh": "茂朱",
+      "ja": "茂朱",
+      "es": "Muju",
+      "source": "원천(PoC)"
+    },
+    "완도": {
+      "en": "Wando",
+      "zh": "莞岛",
+      "ja": "莞島",
+      "es": "Wando",
+      "source": "원천(PoC)"
+    },
+    "광양": {
+      "en": "Gwangyang",
+      "zh": "光阳",
+      "ja": "光陽",
+      "es": "Gwangyang",
+      "source": "원천(PoC)"
+    },
+    "임실": {
+      "en": "Imsil",
+      "zh": "任实",
+      "ja": "任実",
+      "es": "Imsil",
+      "source": "원천(PoC)"
+    },
+    "곡성": {
+      "en": "Gokseong",
+      "zh": "谷城",
+      "ja": "谷城",
+      "es": "Gokseong",
+      "source": "원천(PoC)"
+    },
+    "장흥": {
+      "en": "Jangheung",
+      "zh": "长兴",
+      "ja": "長興",
+      "es": "Jangheung",
+      "source": "원천(PoC)"
+    },
+    "순창": {
+      "en": "Sunchang",
+      "zh": "淳昌",
+      "ja": "淳昌",
+      "es": "Sunchang",
+      "source": "원천(PoC)"
+    },
+    "장수": {
+      "en": "Jangsu",
+      "zh": "长水",
+      "ja": "長水",
+      "es": "Jangsu",
+      "source": "원천(PoC)"
+    },
+    "진안": {
+      "en": "Jinan",
+      "zh": "镇安",
+      "ja": "鎮安",
+      "es": "Jinan",
+      "source": "원천(PoC)"
+    },
+    "완주": {
+      "en": "Wanju",
+      "zh": "完州",
+      "ja": "完州",
+      "es": "Wanju",
+      "source": "원천(PoC)"
+    },
+    "김제": {
+      "en": "Gimje",
+      "zh": "金堤",
+      "ja": "金堤",
+      "es": "Gimje",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "나주": {
+      "en": "Naju",
+      "zh": "罗州",
+      "ja": "羅州",
+      "es": "Naju",
+      "source": "원천(PoC)"
+    },
+    "구례": {
+      "en": "Gurye",
+      "zh": "求礼",
+      "ja": "求礼",
+      "es": "Gurye",
+      "source": "원천(PoC)"
+    },
+    "고흥": {
+      "en": "Goheung",
+      "zh": "高兴",
+      "ja": "高興",
+      "es": "Goheung",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "강진": {
+      "en": "Gangjin",
+      "zh": "康津",
+      "ja": "康津",
+      "es": "Gangjin",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "영암": {
+      "en": "Yeongam",
+      "zh": "灵岩",
+      "ja": "霊巌",
+      "es": "Yeongam",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "무안": {
+      "en": "Muan",
+      "zh": "务安",
+      "ja": "務安",
+      "es": "Muan",
+      "source": "원천(PoC)"
+    },
+    "함평": {
+      "en": "Hampyeong",
+      "zh": "咸平",
+      "ja": "咸平",
+      "es": "Hampyeong",
+      "source": "앱 번역(2026-10-05)"
+    },
+    "영광": {
+      "en": "Yeonggwang",
+      "zh": "灵光",
+      "ja": "霊光",
+      "es": "Yeonggwang",
+      "source": "원천(PoC)"
+    },
+    "진도": {
+      "en": "Jindo",
+      "zh": "珍岛",
+      "ja": "珍島",
+      "es": "Jindo",
+      "source": "원천(PoC)"
+    },
+    "제주": {
+      "en": "Jeju",
+      "zh": "济州",
+      "ja": "済州",
+      "es": "Jeju",
+      "source": "원천(PoC)"
+    },
+    "서귀포": {
+      "en": "Seogwipo",
+      "zh": "西归浦",
+      "ja": "西帰浦",
+      "es": "Seogwipo",
+      "source": "원천(PoC)"
+    }
+  },
+  "manualCities": [
+    "백령도",
+    "연평도"
+  ],
+  "countOrder": [
+    "경주",
+    "거제",
+    "부산",
+    "제주",
+    "대구",
+    "해남",
+    "광양",
+    "여수",
+    "화성",
+    "밀양",
+    "사천",
+    "영주",
+    "익산",
+    "서산",
+    "연천",
+    "평택",
+    "의정부",
+    "봉화",
+    "정선",
+    "가평",
+    "시흥",
+    "인천",
+    "안산",
+    "세종",
+    "화순",
+    "춘천",
+    "김해",
+    "영광",
+    "완주",
+    "곡성",
+    "대전",
+    "홍천",
+    "경산",
+    "울산",
+    "서울",
+    "목포",
+    "합천",
+    "홍성",
+    "천안",
+    "충주",
+    "태백",
+    "원주",
+    "이천",
+    "청주",
+    "여주",
+    "양산",
+    "청도",
+    "안동",
+    "예산",
+    "부여",
+    "파주",
+    "군산",
+    "동해",
+    "태안",
+    "창원",
+    "경기광주",
+    "서천",
+    "평창",
+    "삼척",
+    "완도",
+    "진도",
+    "양주",
+    "양구",
+    "아산",
+    "화천",
+    "순천",
+    "나주",
+    "안성",
+    "공주",
+    "양평",
+    "하동",
+    "강릉",
+    "통영",
+    "속초",
+    "고성(강원)",
+    "양양",
+    "고성",
+    "영덕",
+    "울진",
+    "보령",
+    "당진",
+    "영월",
+    "논산",
+    "부안",
+    "함안",
+    "보성",
+    "진주",
+    "제천",
+    "남해",
+    "남양주",
+    "고창",
+    "담양",
+    "장흥",
+    "고양",
+    "전주",
+    "철원",
+    "산청",
+    "남원",
+    "단양",
+    "인제",
+    "포천",
+    "수원",
+    "울릉",
+    "거창",
+    "정읍",
+    "용인",
+    "청송",
+    "함양",
+    "창녕",
+    "문경",
+    "무주",
+    "상주",
+    "장성",
+    "보은",
+    "진안",
+    "횡성",
+    "구미",
+    "임실",
+    "고령",
+    "포항",
+    "광주",
+    "신안",
+    "장수",
+    "순창",
+    "광명",
+    "부천",
+    "김포",
+    "김제",
+    "구례",
+    "강진",
+    "영천",
+    "의성",
+    "영양",
+    "영암",
+    "예천",
+    "청양",
+    "김천",
+    "음성",
+    "칠곡",
+    "고흥",
+    "괴산",
+    "영동",
+    "의령",
+    "하남",
+    "구리",
+    "금산",
+    "무안",
+    "성남",
+    "성주",
+    "안양",
+    "옥천",
+    "의왕",
+    "진천",
+    "함평",
+    "오산",
+    "증평",
+    "동두천",
+    "백령도",
+    "연평도"
+  ]
+}
