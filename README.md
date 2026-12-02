@@ -1,9 +1,28 @@
-# data-server
+# yuramit-data
 
-Tour Navigator의 데이터 파이프라인. 한국관광 데이터랩과 TourAPI를 받아
+유람잇(옛 이름 Tour Navigator)의 데이터 파이프라인. 한국관광 데이터랩과 TourAPI를 받아
 백엔드가 쓸 JSON을 만든다.
 
 2026 한국관광 데이터랩 활용 경진대회 출품작.
+
+## 저장소 이동 안내 (2026-12-02)
+
+`TourLabOrganization/data-server` 에서 `OREUM-IT/yuramit-data` 로 옮기고 이름을 바꿨다.
+
+- 옛 주소: https://github.com/TourLabOrganization/data-server
+- 새 주소: https://github.com/OREUM-IT/yuramit-data
+
+GitHub 가 옛 주소를 넘겨 주지만, 이미 받은 클론은 원격 주소를 바꿔 둔다.
+
+```bash
+git remote set-url origin https://github.com/OREUM-IT/yuramit-data.git
+```
+
+- 파이프라인이 찾는 옆 폴더 `../Tour-Navigator-App` 은 이름이 그대로다.
+  `yuramit-frontend` 스크립트는 이 레포를 `../yuramit-data` 에서 찾고, 없으면 옛 폴더
+  이름 `../data-server` 를 쓴다
+- CD 이미지는 레포 이름을 따라 `ghcr.io/oreum-it/yuramit-data` 로 바뀐다. EC2 의 배포
+  폴더(`~/data-server`)와 컨테이너 이름(`data-server`)은 그대로다
 
 ## 이 레포가 하는 일
 

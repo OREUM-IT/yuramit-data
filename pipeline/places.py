@@ -65,7 +65,7 @@ def _blocks(src):
 def corrections():
     """TourAPI 재분류에서 '반영' 판정이 난 것만 {장소id: 카테고리} 로.
 
-    앱 HTML은 건드리지 않고 여기서 덧씌운다. 교정 근거가 data-server 안에만
+    앱 HTML은 건드리지 않고 여기서 덧씌운다. 교정 근거가 이 레포(yuramit-data) 안에만
     있으므로, 무엇을 왜 바꿨는지 되짚을 수 있다.
 
     categories.json 이 없어도(재분류 전) 정상 동작해야 하므로 빈 값을 돌려준다.

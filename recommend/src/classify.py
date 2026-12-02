@@ -2,8 +2,8 @@ import csv, re, json, collections
 import os
 from pathlib import Path
 R = ''  # run_all.py가 작업 폴더를 data/derived로 맞춤
-# 앱 레포 루트. 이 폴더가 data-server/recommend/ 로 옮겨오면서 상위 폴더가 더 이상
-# 앱 레포가 아니게 됐다. data-server 와 나란히 있는 Tour-Navigator-App 을 기본값으로
+# 앱 레포 루트. 이 폴더가 yuramit-data/recommend/ 로 옮겨오면서 상위 폴더가 더 이상
+# 앱 레포가 아니게 됐다. yuramit-data 와 나란히 있는 Tour-Navigator-App 을 기본값으로
 # 보고, 다른 위치면 APP_REPO 환경변수로 지정한다.
 _here = Path(__file__).resolve()
 A = os.environ.get('APP_REPO',
