@@ -111,9 +111,9 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 | 좌표 정밀도 | 고친 점이 대략 위치인 76행만 `precision=approx`(검증 태그 '좌표 찾기: 대략 N m 안' 69행, 고친 점을 반경 N m 로 둔다는 문장 7행). 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다 |
 | Overture 를 쓴 좌표 1,192행 | 고친 좌표가 Overture 장소 점 그대로인 693행은 `source` 끝이 `overture 2026-09-23.1 point`, 대조만 한 499행은 `overture 2026-09-23.1`(README '외부 데이터 출처 표기') |
 | 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 17곳의 nameEnSource 는 official 그대로(판정표 메모) |
-| 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) details zh·ja 에 넣지 않고 deferred-9(웹 번역 층 `translations/place-names.{zh,ja}.json`) |
+| 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) details zh·ja 에 넣지 않는다. 같은 id 에 공식 이름이 있어 웹 앱 이름표(`translations/place-names.{zh,ja}.json`)에도 넣을 수 없으므로 `held`(보류): 잘못 붙은 공식 이름을 비울지 사람이 정하기 전까지 Android text-fixes 에서 지우지 않는다(10단계). 값은 웹 `translations/data/place-names.held.json` 에 적어 두었다(9단계) |
 | 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge 규칙대로(값 옮기기·상세 빈 칸 채우기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값 4개(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)만 `MERGE_SKIP` 으로 빼고, 앱이 옮기지 않았지만 규칙대로 채운 같은 장소의 공식 중일 이름 3개(nax1090 zh·ja, nax1196 ja)와 함께 판정표 메모에 남긴다 |
-| 웹 전용 층 138건 · 장소 아닌 레코드 189건 | deferred-9(웹 PR) · deferred-12 |
+| 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(9단계 웹 PR 이 웹 파일에 직접 반영) · deferred-12 |
 
 근거는 분류명(검증 태그를 짧게 바꾼 것)·이동 거리·카카오맵 링크만 적고, Overture 를 쓴 고침은
 `source` 에 `overture 2026-09-23.1[ point]`, `evidence` 에 https://overturemaps.org 를 단다(README '외부 데이터

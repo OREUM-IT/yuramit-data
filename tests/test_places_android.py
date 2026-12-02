@@ -9,7 +9,8 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
   - 근거는 한 줄 요약과 URL 만(Android 근거 원문 흔적이 없다)
   - 판정표가 Android 행을 모두 설명한다(빠진 행 없음, accepted 는 fixes.csv 행이 있다)
   - 앱 병합은 앱과 같은 keep 방향이고, place-merge 규칙대로 옮기되 keep 에 맞지 않는 값(MERGE_SKIP)만 뺐다
-  - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았다(사용자 결정)
+  - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았고, 웹 앱 이름표에도 넣을 수 없어
+    held(보류)다. 10단계가 Android 에서 지우지 않게 판정표에 그렇게 적혀 있다
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
   - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
@@ -25,7 +26,7 @@ from pipeline.place_tools import android
 
 FIX_DECISIONS = {"accepted", "superseded", "rejected", "deferred"}
 TEXT_DECISIONS = {"accepted", "merged", "details", "cities", "projection", "deferred-9",
-                  "deferred-12", "rejected"}
+                  "deferred-12", "held", "rejected"}
 # Android 근거 원문에만 나오는 꼴(Overture 장소명 인용·신뢰도·내부 도구 이름)
 WHY_TRACES = re.compile(r"Overture '|conf 0\.|where\.py|ov\.py|\[자동 확인|\[검증 동의")
 
@@ -145,14 +146,25 @@ class AbsorbedResultTest(unittest.TestCase):
 
     def test_app_made_zh_ja_names_are_not_official(self):
         """[사용자 결정] 정본 중일 이름(details zh·ja → analytics 中文·日本語)은 공식 이름만.
-        앱이 지은 이름(names/zh·ja.json 고침과 그 place-details 사본)은 웹 번역 층(9단계)으로 보냈다."""
+        앱이 지은 이름(names/zh·ja.json 고침과 그 place-details 사본)은 같은 id 에 공식 이름이 있어
+        웹 앱 이름표(translations/place-names.{zh,ja}.json)에도 넣을 수 없다(9단계). 잘못 붙은 공식
+        이름을 비울지 사람이 정할 때까지 held — 10단계가 Android text-fixes 에서 지우지 않는다."""
         rows = [r for r in self.text if r["file"] in android.APP_NAME_FILES
                 or (r["file"] == "planner/place-details.json" and r["keys"] in ("zh", "ja")
                     and r["decision"] != "merged")]
         self.assertEqual(len(rows), 26)
         for r in rows:
-            self.assertEqual((r["class"], r["decision"]), ("웹 전용 층", "deferred-9"), r["row"])
-            self.assertIn("translations/place-names.", r["note"])
+            self.assertEqual((r["class"], r["decision"]), ("웹 전용 층", "held"), r["row"])
+            self.assertIn("지우지 않는다(10단계)", r["note"])
+            self.assertIn("place-names.held.json", r["note"])
+            # 공식 이름은 그대로 있다(비우는 것은 사람이 정한다)
+            lang = r["keys"] if r["keys"] in ("zh", "ja") else android.APP_NAME_FILES[r["file"]]
+            self.assertTrue(self.inp["details"][r["target"]].get(lang), r["row"])
+        self.assertEqual([r for r in self.text if r["decision"] == "held"], rows)
+        # deferred-9 는 웹 전용 층 파일(9단계 웹 PR 이 직접 반영한 112건)뿐이다
+        web = [r for r in self.text if r["decision"] == "deferred-9"]
+        self.assertEqual(len(web), 112)
+        self.assertEqual({r["file"] for r in web} - android.WEB_LAYER, set())
         # 정본 공식 이름(details zh·ja)으로 간 Android 글자 고침이 없다(병합 빈 칸 채우기는 drop 의 공식 이름)
         self.assertFalse([r for r in self.text if r["decision"] == "details" and r["keys"] in
                           ("zh", "ja")])

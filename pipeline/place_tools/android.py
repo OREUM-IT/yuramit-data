@@ -30,7 +30,9 @@
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
     앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
-    (details zh·ja = nameZh·nameJa)에 넣지 않고 웹 번역 층(9단계)으로 보낸다(사용자 결정: 공식 이름만)
+    (details zh·ja = nameZh·nameJa)에 넣지 않는다(사용자 결정: 공식 이름만). 같은 id 에 공식 이름이 있어
+    웹 번역 층(앱 이름표)에도 넣을 수 없으므로 held(보류): 잘못 붙은 공식 이름을 비울지 사람이 정하기
+    전까지 Android text-fixes 에 남긴다(9단계 웹은 값만 translations/data/place-names.held.json 에 적었다)
   - 앱 병합 28쌍은 앱과 같은 keep 방향으로 place-merge 규칙대로 합친다(별칭·상태 기록 행·값 옮기기·상세
     빈 칸 채우기·명단 다시 매기기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값(다른 시설의 값)만 MERGE_SKIP
     으로 빼고 판정표 메모에 남긴다. 앱이 옮긴 값은 이 결과와 같아야 한다(verify)
@@ -357,11 +359,14 @@ def judge_text(inp, by, text, merges_keep):
                 d["target"], lang = next(iter(f["set"])), APP_NAME_FILES[fl]
             else:
                 d["target"], lang = f["path"][0], next(iter(f["set"]))
-            d.update(**{"class": "웹 전용 층"}, decision="deferred-9",
-                     note=f"앱이 지은 {lang} 이름(공식 이름 아님, 사용자 결정: 정본 중일 이름은 공식 "
-                          f"이름만): 정본 공식 이름(details {lang})은 그대로 두고 9단계 웹 번역 층 "
-                          f"translations/place-names.{lang}.json 에 넣는다. 잘못 붙은 공식 이름을 비울지는 "
-                          "사람이 정한다")
+            # held: 정본 공식 이름에도(사용자 결정) 웹 앱 이름표에도(같은 id 에 공식 이름이 있으면 웹은 공식
+            # 이름을 쓰고, 두 표의 id 가 겹치면 웹 시험이 실패한다) 넣을 수 없다. 사람이 정할 때까지 앱에 남긴다
+            d.update(**{"class": "웹 전용 층"}, decision="held",
+                     note=f"보류. 앱이 지은 {lang} 이름(공식 이름 아님, 사용자 결정: 정본 중일 이름은 공식 "
+                          f"이름만)이라 정본 공식 이름(details {lang})은 그대로 두고, 같은 id 에 공식 이름이 "
+                          f"있어 웹 번역 층 translations/place-names.{lang}.json 에도 넣지 않았다(9단계). "
+                          "잘못 붙은 공식 이름을 비울지 사람이 정하기 전까지 Android text-fixes 에서 이 행을 "
+                          "지우지 않는다(10단계). 앱 값은 웹 translations/data/place-names.held.json")
         elif cls == "웹 전용 층":
             d.update(decision="deferred-9", note="웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접")
         elif cls == "장소 아님":
