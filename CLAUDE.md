@@ -21,7 +21,13 @@
 - 데이터랩 CSV는 제공처 이용조건상 재배포할 수 없고, **이 레포는 공개 저장소다**
 - `data/datalab_raw/` 는 `.gitignore` 가 전부 제외한다. 이 설정을 완화하지 않는다
 - TourAPI 응답 캐시(`data/cache/`)도 커밋하지 않는다. 재현 가능하다
-- 커밋되는 것은 `data/derived/` 의 계산 결과와 `data/mapping/` 의 변환표뿐이다
+- 커밋되는 것은 `data/derived/` 의 계산 결과, `data/mapping/` 의 변환표, 그리고
+  `places/` 의 장소 큐레이션 입력(원장·고침·명단·판정표처럼 사람이 고치는 파일)뿐이다
+- `places/` 에는 이미 공개된 값(웹 번들·공식 명단 등)과 근거 요약만 둔다.
+  고침의 근거(`evidence`)는 **한 줄 요약과 출처 URL만** 적는다
+  - private 레포(`yuramit-android` 등)의 근거 원문(why)은 옮기지 않는다. 요약해 새로 쓴다
+  - Overture 장소명·주소 원문과 데이터랩 원본 행도 옮기지 않는다
+  - Overture 를 근거로 쓰면 README 의 '외부 데이터 출처 표기' 를 따른다
 
 ### 2. API 키를 코드에 쓰지 않는다
 
@@ -62,7 +68,12 @@
 
 ## 커밋 전
 
-파이프라인을 고쳤으면 `make all` 이 끝까지 도는지 확인한다.
+`python -m unittest` 가 통과하는지 확인한다. PR CI(`.github/workflows/ci.yml`)가
+같은 테스트와 API 기동 검증을 돌린다.
+
+파이프라인을 고쳤으면 `make all` 이 끝까지 도는지 확인한다. `make all` 은 데이터랩
+원본(`data/datalab_raw/`)이 있어야 끝까지 돈다. 원본이 없으면 popularity 단계가
+산출물을 건드리지 않고 멈추는데, 정상이다. 원본이 없다고 빈 산출물을 커밋하지 않는다.
 **산출물(`data/derived/`)은 이미지에 함께 구워진다.** 커밋하지 않으면 빈 서버가
 뜨므로, 코드와 결과를 항상 같이 커밋한다 (`docs/deploy.md`).
 산출물(`data/derived/`)이 바뀌었으면 함께 커밋한다 — 백엔드가 읽는 계약이라

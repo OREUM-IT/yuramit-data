@@ -32,7 +32,7 @@ TourAPI              (공공데이터포털)
 앱의 장소 3,109곳     (Tour-Navigator-App 의 .dc.html)
         │
         ▼  pipeline/ — 가끔 손으로 돌리는 배치 작업
-data/derived/*.json  ← 백엔드와의 계약. 이것만 커밋된다
+data/derived/*.json  ← 백엔드와의 계약. 계산 결과는 커밋한다 (커밋 범위: CLAUDE.md 1번)
         │
         ▼
 backend (Spring Boot) → frontend
@@ -55,9 +55,15 @@ cp .env.example .env     # APP_REPO 경로만 맞추면 된다
 make all
 ```
 
+`make all` 은 데이터랩 원본(`data/datalab_raw/`)이 있어야 끝까지 돈다. 원본은
+커밋하지 않아서 새로 클론한 곳에는 없고, 그때는 첫 단계(popularity)가 산출물을
+건드리지 않고 종료 코드 1로 멈춘다. 커밋된 `popRank` 173곳을 빈 값으로 덮어쓰지
+않기 위해서다.
+
 개별 실행:
 
 ```bash
+python -m pipeline.popularity # 데이터랩 인기관광지 → 장소 배지 순위 (원본 필요)
 python -m pipeline.places     # 앱 HTML → 장소 마스터
 python -m pipeline.datalab    # 데이터랩 CSV → 지역×테마 강도(TFI)
 python -m pipeline.staytime   # 체류시간으로 일정 길이 검증
@@ -72,8 +78,8 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 
 | 파일 | 내용 | 쓰는 곳 |
 |---|---|---|
-| `places.json` | 장소 3,109곳 (좌표·카테고리·체류시간·설명·배지) | 백엔드 DB 적재 |
-| `datalab.json` | 지역×테마 강도 지수(TFI) 5개 지역 | 추천 가중치 |
+| `places.json` | 장소 3,109곳 (좌표·카테고리·체류시간·설명·배지) | 백엔드 `/api/v1/places` 중계 (DB 적재 안 함) |
+| `datalab.json` | 지역×테마 강도 지수(TFI) 6개 지역 | 추천 가중치 |
 | `categories.json` | TourAPI 공식 분류 재분류 결과 | 카테고리 교정 |
 | `popularity.json` | 데이터랩 인기관광지 순위 173곳 | 장소 배지 (정렬 키 아님) |
 | `staytime.json` | 지역별 체류시간·전국 대비 지수 | 일정 길이 조절 |
@@ -104,8 +110,33 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 
 ## 아직 없는 것
 
-- 앱이 새로 넣은 1,947곳의 TourAPI 재분류 (일일 호출 한도 1,000회라 하루로는 안 된다).
+- 앱이 새로 넣은 1,938곳의 TourAPI 재분류 (일일 호출 한도 1,000회라 하루로는 안 된다).
   이 장소들은 `catSource` 가 `app` 이고 앱이 적어 둔 분류를 그대로 쓴다
+
+## 테스트
+
+```bash
+python -m unittest            # 표준 라이브러리만 쓴다. 설치할 것이 없다
+```
+
+PR 을 열면 `.github/workflows/ci.yml` 이 이 테스트와 API 기동 검증을 돌린다.
+배포(`cd.yml`)는 `develop` 에 머지된 뒤에만 돈다.
+
+## 외부 데이터 출처 표기
+
+| 출처 | 이 레포에서 쓰는 곳 | 표기·조건 |
+|---|---|---|
+| 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
+| TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
+| Overture Maps Foundation | 장소 좌표 고침의 근거 요약(`places/` 의 `evidence`. 아직 없음 — 장소 정본을 옮겨 온 뒤 생긴다) | 아래 참고 |
+
+**Overture Maps.** 좌표 고침 근거(`evidence`)가 Overture 장소 데이터와 대조한 결과를
+가리키면 "Overture Maps Foundation 장소 데이터와 대조" 처럼 출처를 밝히고 URL
+(https://overturemaps.org)을 단다. Overture 장소명·주소 원문은 옮기지 않고 요약만
+적는다(CLAUDE.md 1번). Overture 데이터는 테마마다 라이선스가 다르다(CDLA-Permissive-2.0,
+ODbL 등). **어느 라이선스와 표기 문구가 적용되는지는 아직 확인하지 않았다** —
+`places/` 에 Overture 근거를 처음 넣기 전에 확인하고 이 절을 고친다(후속 과제: Overture
+라이선스 확인).
 
 ## 문서
 
