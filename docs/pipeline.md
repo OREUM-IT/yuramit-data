@@ -81,6 +81,13 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 - `place-add` 판정 순서: placeId 핀 → 계산한 id → 별칭 → 묘비 → 같은 이름(1km 안, 밖이면
   '확인 필요'로 멈춤) → 위치(250m, 1km+이름 겹침) → 신규(원장과 겹치면 `|n` 을 붙여 다시 계산)
 - `ledger`·`seed` 는 웹 **전체 이력**이 있어야 한다. 얕은 클론이면 멈춘다
+- 테스트가 원장을 지키는 방법(`tests/test_places_build.py`):
+  - 시작 원장 4,987행의 id·순서·order 해시를 `places/seed.json` `ledger` 와 비교한다. git 이력 없이 돈다
+  - 기준 커밋(`PLACES_BASE`, 없으면 `origin/develop` 갈림점)의 id 가 모두 원장에 있고 있던 행의
+    order 가 그대로인지 본다. PR CI 는 머지 커밋의 첫 부모를 받아 `PLACES_BASE` 로 넘기고,
+    CI 에서 기준을 못 구하면 테스트가 실패한다
+  - 웹 파일과의 바이트 대조([시작값 동치])는 입력이 시작값 그대로(`seed.json` `inputsSha`)일 때만
+    한다. 정상 작업으로 입력이 바뀐 뒤에는 웹 CI 의 pull·diff 가 같은 성질을 본다
 - 고침 근거(`evidence`)는 한 줄 요약과 URL 만 적는다(CLAUDE.md 1번)
 
 ### places.py — (legacy) PoC HTML에서 장소 꺼내기

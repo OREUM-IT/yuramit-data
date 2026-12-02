@@ -7,9 +7,13 @@
   - [상태 분할] 원장 4,987 = 4,855 + 90 + 42 (시작값), MIN_EXPECTED
   - [결정성·출처] 같은 입력으로 두 번 빌드하면 바이트가 같고, manifest 의 해시가 실제 파일과 같다
   - 커밋된 산출물이 입력과 같다(`make places` 를 돌리고 커밋했다)
-  - [시작값 동치] 시작값을 뜬 뒤 accepted 고침이 없으면 web/* 이 웹 파일과 바이트까지 같다
-  - [원장 불감소] 기준 브랜치(develop)의 places.json·master.csv id 가 모두 원장에 있다
+  - [시작값 동치] 입력이 시작값 그대로(seed.json inputsSha)면 web/* 이 웹 파일과 바이트까지 같다
+  - [원장 불감소·id 불변] 시작 원장 4,987행의 id 순서·order 가 그대로다(seed.json ledger, git 없이)
+  - [원장 불감소] 기준 커밋(CI 는 PR 의 기준 브랜치 끝)의 places.json·master.csv id 가 모두 원장에
+    있고, master.csv 에 있던 행의 order 가 그대로다
 """
+import csv
+import io
 import json
 import os
 import subprocess
@@ -105,13 +109,35 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("generatedAt", json.loads(self.files["places.json"]))
 
     def test_seed_equivalence_with_web(self):
-        """[시작값 동치] 처음 좌표 + seeded 고침 = 웹 좌표, web/* = 웹 파일(바이트)."""
-        later = [f for f in self.inp["fixes"] if f["status"] == "accepted"]
-        if later:
-            self.skipTest("시작값 뒤 accepted 고침이 있다 — 웹 CI 의 pull·diff 가 같은 성질을 본다")
+        """[시작값 동치] 처음 좌표 + seeded 고침 = 웹 좌표, web/* = 웹 파일(바이트).
+
+        입력이 시작값을 뜬 직후 그대로(seed.json inputsSha)일 때만 본다. place-add·merge·fix 나
+        popularity 갱신처럼 정상 작업으로 입력이 바뀌면 웹 파일과 달라지는 것이 맞다. 그 뒤로는
+        웹 CI 의 '태그로 다시 pull → diff 0' 이 같은 성질을 본다.
+        """
+        sha_now, _ = place_build.inputs_sha(ROOT)
+        if sha_now != self.seed["inputsSha"]:
+            self.skipTest(f"입력이 시작값 뒤 바뀌었다(inputsSha {sha_now[:12]} ≠ 시작값 "
+                          f"{self.seed['inputsSha'][:12]}) — 웹 CI 의 pull·diff 가 같은 성질을 본다")
         want = self.seed["web"]["projection"]
         got = {rel: pm.sha256_bytes(self.files[rel]) for rel in project.WEB_FILES}
-        self.assertEqual(got, want)
+        diff = sorted(rel for rel in set(want) | set(got) if want.get(rel) != got.get(rel))
+        self.assertEqual(diff, [], "입력이 시작값 그대로인데 웹 투영이 시작 시점 웹 파일과 다르다")
+
+    def test_seed_ledger_prefix_is_unchanged(self):
+        """[원장 불감소·id 불변] 시작 원장(master.csv 앞 4,987행)의 id·순서·order 가 그대로다.
+
+        git 이력이 없어도(얕은 체크아웃) 돈다. 행을 지우고 다른 id 로 새로 넣는 바꿔치기도 잡는다.
+        idsSha256 은 웹 data.test.ts 의 SEED.sha256 과 같은 값이다.
+        """
+        from pipeline.place_tools import seed
+        led = self.seed["ledger"]
+        master = pm.read_master()
+        self.assertGreaterEqual(len(master), led["count"])
+        head = seed.ledger_digest(master[:led["count"]])
+        self.assertEqual(head["idsSha256"], led["idsSha256"],
+                         "시작 원장의 id 가 바뀌었거나 순서가 바뀌었다(id 는 바꾸지 않고 새 행은 끝에 붙인다)")
+        self.assertEqual(head["orderSha256"], led["orderSha256"], "시작 원장 행의 order 가 바뀌었다")
 
     def test_web_files_cover_targets(self):
         self.assertEqual(set(project.WEB_FILES), set(project.WEB_TARGETS))
@@ -135,35 +161,53 @@ def git(*args):
 
 
 class LedgerGrowsTest(unittest.TestCase):
-    """[원장 불감소] 기준 커밋의 장소 id 가 모두 지금 원장에 있다.
+    """[원장 불감소] 기준 커밋의 장소 id 가 모두 지금 원장에 있고, 있던 행의 order 가 그대로다.
 
-    기준: PLACES_BASE 환경변수, 없으면 origin/develop 과의 갈림점. 이력이 없으면(얕은 클론) 건너뛴다.
+    기준: PLACES_BASE 환경변수(CI 는 PR 머지 커밋의 첫 부모, 곧 기준 브랜치 끝을 받아 넘긴다.
+    .github/workflows/ci.yml '기준 커밋 받기'), 없으면 origin/develop 과의 갈림점.
+    CI 에서 기준을 못 구하면 실패한다 — 건너뛰면 id 를 바꿔도 CI 가 통과한다. 로컬의 얕은
+    클론에서만 건너뛴다(그래도 test_seed_ledger_prefix_is_unchanged 는 돈다).
     """
 
     def base(self):
         ref = os.environ.get("PLACES_BASE")
         if ref:
-            return ref
+            commit = git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+            if not commit:
+                self.fail(f"PLACES_BASE={ref} 커밋이 이 클론에 없다. "
+                          f"`git fetch --depth=1 origin {ref}` 로 받은 뒤 돌린다")
+            return commit.strip()
         for b in ("origin/develop", "develop"):
             mb = git("merge-base", "HEAD", b)
             if mb:
                 return mb.strip()
-        return None
+        if os.environ.get("CI"):
+            self.fail("CI 에서 기준 커밋을 찾지 못했다. ci.yml '기준 커밋 받기' 단계가 PLACES_BASE 를 "
+                      "넘겨야 한다(얕은 체크아웃에서는 갈림점을 구할 수 없다)")
+        self.skipTest("기준 커밋을 찾지 못했다(얕은 클론). PLACES_BASE=<커밋> 으로 줄 수 있다")
 
     def test_base_ids_are_kept(self):
         ref = self.base()
-        if not ref:
-            self.skipTest("기준 커밋을 찾지 못했다(얕은 클론)")
-        ids = {r["id"] for r in pm.read_master()}
+        rows = pm.read_master()
+        order = {r["id"]: r["order"] for r in rows}
+        seen = 0
         master = git("show", f"{ref}:places/master.csv")
-        if master:
-            old = {line.split(",", 1)[0] for line in master.splitlines()[1:] if line}
-            self.assertEqual(sorted(old - ids), [])
+        if master is not None:
+            seen += 1
+            old = list(csv.DictReader(io.StringIO(master)))
+            self.assertEqual(sorted({r["id"] for r in old} - set(order)), [],
+                             f"{ref[:12]} 의 places/master.csv id 가 원장에서 빠졌다")
+            moved = [f"{r['id']}: {r['order']} → {order[r['id']]}" for r in old
+                     if r["id"] in order and str(order[r["id"]]) != r["order"]]
+            self.assertEqual(moved, [], f"{ref[:12]} 에 있던 행의 order 가 바뀌었다")
         places = git("show", f"{ref}:data/derived/places.json")
-        if places is None:
-            self.skipTest(f"{ref} 에 places.json 이 없다")
-        old = {p["id"] for p in json.loads(places)["places"]}
-        self.assertEqual(sorted(old - ids), [], f"{ref} 의 장소 id 가 원장에서 빠졌다")
+        if places is not None:
+            seen += 1
+            old = {p["id"] for p in json.loads(places)["places"]}
+            self.assertEqual(sorted(old - set(order)), [],
+                             f"{ref[:12]} 의 data/derived/places.json id 가 원장에서 빠졌다")
+        if not seen:
+            self.fail(f"{ref[:12]} 에 places/master.csv 도 data/derived/places.json 도 없다")
 
 
 if __name__ == "__main__":

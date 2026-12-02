@@ -60,6 +60,12 @@
     "manualFiles": 23,
     "themeRows": 355
   },
+  "ledger": {
+    "count": 4987,
+    "idsSha256": "ff1ddd40dfadfa60ad0881110c35032c0c8c710e08adcc50ff8ef6fc1443dea5",
+    "orderSha256": "2ad77b37e3e4e0d573564719f9ff61e5cfe751660f221c136866e583466728c3"
+  },
+  "inputsSha": "5f5490fc2cd1f759f927ddd75d72db83c8eea7d2b7a9afc4cb7374bcef9a4f3e",
   "checks": {
     "origin manual": 1837,
     "origin poc": 3118,

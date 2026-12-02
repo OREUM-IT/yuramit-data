@@ -266,15 +266,16 @@ class AddToolTest(unittest.TestCase):
         self.assertEqual([t[1] for t in twice], ["신규", "건너뜀"])
 
     def test_committed_manual_tables_add_nothing(self):
-        """시작값의 수기 표 23개를 다시 돌려도 새 id 가 0개다(보물 표 7행은 placeId 로 고정)."""
-        import os
+        """places/manual/ 의 수기 표(시작값 23개 + 그 뒤 place-add 로 넣은 표)를 다시 돌려도
+        새 id 가 0개다(보물 표 7행은 placeId 로 고정)."""
         new = []
         for name in sorted(os.listdir(pm.MANUAL)):
             rows = pm.read_csv_rows(os.path.join(pm.MANUAL, name))
             for row, v, pid, note in add.judge(rows, self.rows, self.inp["cities"]):
                 if v in ("신규", "확인 필요", "오류"):
                     new.append((name, v, pid, row.get("ko")))
-        self.assertEqual(len(os.listdir(pm.MANUAL)), 23)
+        seed_tables = pm.read_json(pm.SEED)["counts"]["manualFiles"]
+        self.assertGreaterEqual(len(os.listdir(pm.MANUAL)), seed_tables)
         self.assertEqual(new, [])
 
 

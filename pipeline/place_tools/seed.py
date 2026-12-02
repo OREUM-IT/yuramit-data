@@ -30,7 +30,7 @@ import sys
 import tempfile
 from collections import Counter
 
-from .. import place_model as pm
+from .. import place_build, place_model as pm
 from .ledger import (PLANNER, History, build_ledger, compare_with_web, current_state,
                      git, kst_date, merge_reasons_at, require_full_history, show_json)
 
@@ -119,6 +119,14 @@ def manual_rows(web, ref):
                 out.setdefault(pm.manual_id(region, ko), []).append(
                     (os.path.basename(path), k + 2, r))
     return out, files
+
+
+def ledger_digest(master):
+    """원장 행 목록의 id 순서·order 해시. seed.json 'ledger' 와 테스트가 같은 식을 쓴다."""
+    return {"count": len(master),
+            "idsSha256": pm.sha256_bytes("\n".join(r["id"] for r in master).encode()),
+            "orderSha256": pm.sha256_bytes(
+                "".join(f"{r['id']}\t{r['order']}\n" for r in master).encode())}
 
 
 def build_cities(web, ref, regions, place_counts):
@@ -493,6 +501,12 @@ def main(argv=None):
                    "fixes": {f"{k[0]}/{k[1]}": v for k, v in sorted(fix_counts.items())},
                    "aliases": len(alias_rows), "manualFiles": len(manual_files),
                    "themeRows": len(theme)},
+        # 시작 원장(master.csv 앞 count 행)의 id 순서와 order. 테스트가 git 없이 '지우거나 바꾸지
+        # 않았다' 를 본다. idsSha256 은 웹 data.test.ts SEED.sha256 과 같은 식(id 를 \n 으로 이음)이다
+        "ledger": ledger_digest(master),
+        # 시작값을 뜬 직후의 place_build 입력 해시. 지금 입력이 이 값과 같을 때만 테스트가
+        # web/* 을 웹 파일과 바이트로 대조한다([시작값 동치]). 그 뒤 변경은 웹 CI 의 pull·diff 가 본다
+        "inputsSha": place_build.inputs_sha(pm.ROOT)[0],
         "checks": dict(sorted(report.items())),
     }
     pm.atomic_write(pm.SEED, pm.js_json(seed).encode())
