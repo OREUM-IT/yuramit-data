@@ -10,7 +10,7 @@ pipeline/
 ├── place_build.py  places/ → places.json v2 · web/* · analytics/*  (make places)
 ├── place_checks.py 장소 정본 불변식(빌드와 테스트가 같이 쓴다)
 ├── project.py      웹·analytics 형식 투영기 (여기에만 둔다)
-├── place_tools/    ledger · seed · add · merge · fix · audit
+├── place_tools/    ledger · seed · add · merge · fix · audit · android
 ├── places.py       (legacy) PoC .dc.html → data/cache/poc-places.json
 ├── courses.py      코스 .dc.html  → courses.json (장소는 id 로 정본에 잇는다)
 ├── datalab.py      데이터랩 CSV   → datalab.json
@@ -62,6 +62,7 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
+| Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [APPLY=1]` → `make places` |
 | 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
 | 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
@@ -89,6 +90,32 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
   - 웹 파일과의 바이트 대조([시작값 동치])는 입력이 시작값 그대로(`seed.json` `inputsSha`)일 때만
     한다. 정상 작업으로 입력이 바뀐 뒤에는 웹 CI 의 pull·diff 가 같은 성질을 본다
 - 고침 근거(`evidence`)는 한 줄 요약과 URL 만 적는다(CLAUDE.md 1번)
+- `fixes.csv` 의 `review` 열은 사람 표본 확인 표시다: 빈칸, `needed`(아직 안 봄 — 값은 이미 적용한다),
+  `done`(봤다). 빌드는 보지 않는다. 카카오맵으로 확인한 뒤 `done` 으로 바꾸고, 틀렸으면 그 장소에
+  `place-fix` 로 새 고침을 더한다(행을 지우지 않는다)
+
+#### Android 앱 고침 흡수 (`place_tools/android.py`, 8단계)
+
+`yuramit-android` 의 `assets/data_app/{coord-fixes,text-fixes}.json` 을 `git show <REF>:` 로 읽어
+(커밋 고정) 판정하고 흡수한다. 판정표 `places/review/android-fixes.csv`(좌표 1,753행)와
+`android-text-fixes.csv`(글자 440행)에 행마다 판정·fixId·메모를 남긴다. 한 번만 돈다 — fixes.csv 에
+Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행).
+
+| 대상 | 판정 |
+|---|---|
+| 플래너 장소 좌표 1,207행 | was 가 정본 값과 같으면 accepted. 웹이 이미 고친 곳(seeded 웹 고침 위, 85곳)도 Android 값(사용자 결정). 그중 두 값이 1km 넘게 떨어진 55곳은 `review=needed` |
+| was 가 다른 1행(김유신장군묘) | 정본 값이 웹 고침 하나로 Android 의 was 에서 바뀐 것이라 was 를 지금 값으로 다시 잡아 accepted(354m) |
+| 불변식을 어기는 고침 | rejected(한국 좌표 범위 밖, 다른 권역 면 안). 하동 송림공원 1곳은 권역 면 경계 오차라 `allow/region-shapes.csv` 에 넣었다 |
+| 테마 사본 `course/places.json` 79행 | 78행은 같은 id 플래너 고침의 사본이라 superseded, kdx10 1행은 테마 층 소유 행이라 rejected(9단계 웹 테마 파일에 직접) |
+| 장소가 아닌 위치 레코드 467행 | deferred(12단계) |
+| 글자 고침 정본 몫 139건 | 이름(en)·도시·고르는 도시는 fixes.csv, 상세·공식 중일 이름은 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다 |
+| 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge. 옮기는 값과 상세 빈 칸은 앱이 옮긴 것만(규칙이 더 옮길 값 7개는 메모에 남김) |
+| 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(웹 PR) · deferred-12 |
+
+근거는 분류명(검증 태그를 짧게 바꾼 것)·이동 거리·카카오맵 링크만 적고, Overture 와 대조한 고침은
+`source` 에 `overture 2026-09-23.1`, `evidence` 에 https://overturemaps.org 를 단다(README '외부 데이터
+출처 표기'). Android 근거 원문(why)은 옮기지 않는다. 흡수 뒤 위치로 기존 장소에 붙던 수기 표 행이
+'신규' 로 바뀌면 그 행에 `placeId` 핀을 단다(3행).
 
 ### places.py — (legacy) PoC HTML에서 장소 꺼내기
 

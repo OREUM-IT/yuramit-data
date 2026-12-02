@@ -345,9 +345,33 @@ def manifest(files, rows, inp, root, previous=None):
             "datalab": {"file": "data/derived/popularity.json",
                         "places": len(inp["popularity"]["ranks"])},
             "signgu": "웹 build-signgu.mjs(카카오 coord2RegionCode) 값을 시작값으로 옮김",
+            **fix_sources(inp["fixes"]),
         },
         "generatedAt": gen,
     }
+
+
+def fix_sources(fixes):
+    """고침 출처 요약(manifest externalSources). source 의 'overture <릴리스>'·'android <커밋>' 을 센다.
+    seeded·accepted(빌드가 적용한 고침)만 센다."""
+    over, android = Counter(), Counter()
+    for f in fixes:
+        if f["status"] not in pm.APPLIED:
+            continue
+        for part in f["source"].split(" · "):
+            w = part.split()
+            if len(w) >= 2 and w[0] == "overture":
+                over[w[1]] += 1
+            if len(w) >= 2 and w[0] == "android":
+                android[w[1]] += 1
+    out = {}
+    if over:
+        out["overture"] = {"releases": dict(sorted(over.items())), "theme": "places",
+                           "url": "https://overturemaps.org"}
+    if android:
+        out["android"] = {"repo": "OREUM-IT/yuramit-android",
+                          "commits": dict(sorted(android.items()))}
+    return out
 
 
 def dirty_inputs(root):
