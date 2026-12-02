@@ -62,7 +62,7 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
-| Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [APPLY=1]` → `make places` |
+| Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` |
 | 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
 | 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
@@ -119,6 +119,18 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 `source` 에 `overture 2026-09-23.1[ point]`, `evidence` 에 https://overturemaps.org 를 단다(README '외부 데이터
 출처 표기'). Android 근거 원문(why)은 옮기지 않는다. 흡수 뒤 위치로 기존 장소에 붙던 수기 표 행이
 '신규' 로 바뀌면 그 행에 `placeId` 핀을 단다(3행).
+
+새 행의 `decidedAt` 은 `--date`(없으면 오늘, KST)다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
+커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트가 같고, manifest `generatedAt` 만 다르다):
+
+```bash
+git checkout 262ad91 -- places data/mapping/cities.json   # 흡수 전 입력으로(도구는 지금 것)
+python -m pipeline.place_tools.android --android <yuramit-android 클론> --ref 1a77e1f \
+    --date 2026-12-03 --apply
+make places
+git diff --stat HEAD -- places data   # places.manifest.json(generatedAt) 한 줄뿐
+git reset -q && git checkout -- places data   # 되돌리기
+```
 
 ### places.py — (legacy) PoC HTML에서 장소 꺼내기
 

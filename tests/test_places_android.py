@@ -11,12 +11,14 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
   - 앱 병합은 앱과 같은 keep 방향이고, place-merge 규칙대로 옮기되 keep 에 맞지 않는 값(MERGE_SKIP)만 뺐다
   - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았다(사용자 결정)
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
+  - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
 import copy
 import json
 import os
 import re
 import unittest
+from unittest import mock
 
 from pipeline import place_build, place_model as pm
 from pipeline.place_tools import android
@@ -113,6 +115,7 @@ class AbsorbedResultTest(unittest.TestCase):
     def test_app_merges_keep_app_direction_and_values(self):
         mine = [a for a in self.inp["aliases"] if a["source"].startswith("android ")]
         self.assertEqual(len(mine), 28)
+        self.assertEqual({a["decidedAt"] for a in mine}, {"2026-12-03"})
         for a in mine:
             self.assertEqual(self.by[a["drop"]]["status"], "merged")
             self.assertEqual(self.by[a["keep"]]["status"], "active")
@@ -184,6 +187,12 @@ class AbsorbedResultTest(unittest.TestCase):
         with open(os.path.join(pm.DERIVED, "places.manifest.json"), encoding="utf-8") as fh:
             manifest = json.load(fh)
         self.assertEqual(manifest["externalSources"]["overture"], src)
+
+    def test_absorbed_rows_share_the_absorb_date(self):
+        """새 행의 decidedAt 은 --date 하나(2026-12-03)다. 다시 돌릴 때 같은 날짜를 주면 같은 바이트."""
+        dates = {f["decidedAt"] for f in self.inp["fixes"]
+                 if f["source"].startswith("android ") or f["decidedBy"] == "merge/android"}
+        self.assertEqual(dates, {"2026-12-03"})
 
 
 class JudgeTest(unittest.TestCase):
@@ -284,6 +293,25 @@ class JudgeTest(unittest.TestCase):
                 "was": {"en": None}}
         self.assertEqual([android.app_name_fix(x, keep) for x in (names, copy_, fill, desc)],
                          [True, True, False, False])
+
+    def test_plan_uses_given_date_not_today(self):
+        """decidedAt 은 date 인자다. today() 를 부르지 않는다(다른 날 다시 돌려도 같은 바이트)."""
+        inp = copy.deepcopy(self.inp)
+        for f in inp["fixes"]:                  # 흡수 전처럼 보이게(한 번만 흡수 검사를 비킨다)
+            f["source"] = f["source"].replace("android ", "android-test ")
+        r = self.by["gjx5"]
+        cur = {"lat": r["lat"], "lng": r["lng"]}
+        coord = [self.fake("gjx5", cur, {"lat": r["lat"] + 0.001, "lng": r["lng"]})]
+        with mock.patch.object(android, "today", side_effect=AssertionError("today() 를 불렀다")):
+            out = android.plan(inp, coord, [], "0000000", "1999-01-02")
+        new = out["fixes"][len(inp["fixes"]):]
+        self.assertEqual([(f["id"], f["decidedAt"]) for f in new], [("gjx5", "1999-01-02")])
+
+    def test_date_argument(self):
+        self.assertEqual(android.iso_date("2026-12-03"), "2026-12-03")
+        for bad in ("2026-13-01", "20261203", "2026-1-3", "today"):
+            with self.assertRaises(Exception):
+                android.iso_date(bad)
 
     def test_check_label_never_returns_source_text(self):
         why = "긴 근거 글 Overture '어떤 장소'(conf 0.9) … [검증 동의]"

@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
 """Android 앱 고침(yuramit-android assets/data_app)을 판정해 장소 정본에 흡수한다(설계 8단계).
 
-    python -m pipeline.place_tools.android --android <yuramit-android 클론> [--ref HEAD] [--apply]
-    make place-android ANDROID=<클론> [REF=<커밋>] [APPLY=1]
+    python -m pipeline.place_tools.android --android <yuramit-android 클론> [--ref HEAD]
+        [--date YYYY-MM-DD] [--apply]
+    make place-android ANDROID=<클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]
+
+--date 는 새 행의 decidedAt(fixes.csv·aliases.csv)이다. 없으면 오늘(KST). 결과는 입력·ref·date 로만
+정해진다 — 커밋된 흡수(1a77e1f)는 --date 2026-12-03 으로 돌린 것이다(docs/pipeline.md 재현 방법).
 
 읽는 것: <클론>@<ref> 의 assets/data_app/{coord-fixes,text-fixes}.json (git show 로 읽어 커밋을 고정한다)
 쓰는 것(--apply): places/{fixes,aliases,master}.csv, details.jsonl, lists/*.csv, allow/*.csv,
@@ -39,6 +43,7 @@
 """
 import argparse
 import copy
+import datetime
 import json
 import os
 import re
@@ -840,13 +845,25 @@ def counts(out):
     return c, t
 
 
+def iso_date(s):
+    """--date 값. YYYY-MM-DD 날짜가 아니면 argparse 오류."""
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) and datetime.date.fromisoformat(s):
+            return s
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError(f"YYYY-MM-DD 날짜가 아니다: {s!r}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m pipeline.place_tools.android")
     ap.add_argument("--android", required=True, help="yuramit-android 클론")
     ap.add_argument("--ref", default="HEAD")
+    ap.add_argument("--date", type=iso_date, default=None,
+                    help="새 행의 decidedAt(YYYY-MM-DD). 없으면 오늘(KST). 같은 입력·ref·date 면 같은 결과")
     ap.add_argument("--apply", action="store_true", help="places/ 에 쓴다(없으면 판정만 출력)")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
-    date = today()
+    date = a.date or today()
     inp = place_build.load_inputs()
     commit, coord, text = read_android(a.android, a.ref)
     try:

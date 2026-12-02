@@ -47,8 +47,8 @@ place-fix: ## 고침 한 줄. ID= FIELD= SET='{json}' SOURCE= EVIDENCE= (STATUS=
 	$(PY) -m pipeline.place_tools.fix --id $(ID) --field $(FIELD) --set '$(SET)' \
 	  --source "$(SOURCE)" --evidence "$(EVIDENCE)" --status $(or $(STATUS),pending)
 
-place-android: ## Android 앱 고침 판정·흡수(8단계, 한 번). ANDROID=<클론> [REF=<커밋>] (APPLY=1 이면 쓴다)
-	$(PY) -m pipeline.place_tools.android --android $(ANDROID) --ref $(or $(REF),HEAD) $(if $(APPLY),--apply)
+place-android: ## Android 앱 고침 판정·흡수(8단계, 한 번). ANDROID=<클론> [REF=<커밋>] [DATE=YYYY-MM-DD] (APPLY=1 이면 쓴다)
+	$(PY) -m pipeline.place_tools.android --android $(ANDROID) --ref $(or $(REF),HEAD) $(if $(DATE),--date $(DATE)) $(if $(APPLY),--apply)
 
 data-version: ## 소비자 DATA_VERSION.json 출력. CONSUMER=web|analytics TAG=places-vYYYY.MM.DD
 	$(PY) -m pipeline.place_tools.data_version --consumer $(CONSUMER) --tag $(TAG)
