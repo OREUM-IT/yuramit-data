@@ -12,7 +12,13 @@
      popRank 는 빌드가 별칭을 풀어 keep 에 최솟값으로 붙인다
   3. 상세(mergeDetail): keep 의 빈 칸만 drop 값으로 채운다(설명은 언어별, ct·rs 는 OR)
   4. id 키 층: lists/*.csv 의 id·placeIds 를 keep 으로 다시 매긴다. 테마 목록(theme.csv)은
-     웹 테마 파일이 그 id 를 계속 쓰므로 owner=theme 로 바꾼다(설계 ⑩)
+     웹 테마 파일이 그 id 를 계속 쓰므로 owner=theme 로 바꾼다(설계 ⑩).
+     같은 좌표 허용목록(allow/coord-duplicates.csv)에서는 drop 을 뺀다(active 만 묶음을 이룬다)
+그리고 fixes.csv 에 drop 의 상태 기록 행(field=status, active → merged, status=history)을 남긴다.
+그 앞의 drop accepted 고침은 '합치기 전에 받은 고침' 으로 그대로 둔다([고침층]).
+
+쓰기 전에 바뀐 입력으로 빌드·불변식(place_build.validate)을 돌린다. 통과하지 못하면 아무것도
+쓰지 않고 멈춘다. lists/*.csv 는 원래 줄바꿈(CRLF)·BOM 을 지켜 다시 쓴다.
 """
 import argparse
 import os
@@ -115,6 +121,11 @@ def plan(inp, keep_id, drop_id, reason, source, date):
                       "decidedAt": date})
     details = dict(inp["details"])
     details[keep_id] = merge_detail(details.get(keep_id), details.get(drop_id))
+    fixes.append({"fixId": max((f["fixId"] for f in fixes), default=0) + 1,
+                  "id": drop_id, "field": "status", "was": {"status": "active"},
+                  "set": {"status": "merged"}, "source": f"merge → {keep_id}",
+                  "evidence": f"{keep_id} 로 합쳤다: {reason}", "precision": "",
+                  "status": "history", "decidedBy": "merge", "decidedAt": date})
     lists = {}
     for name, rows_ in inp["lists"].items():
         new_rows = []
@@ -129,8 +140,25 @@ def plan(inp, keep_id, drop_id, reason, source, date):
                         row[col] = rekey_cell(row[col], drop_id, keep_id)
             new_rows.append(row)
         lists[name] = new_rows
-    return {"master": master, "aliases": aliases, "fixes": fixes, "details": details,
-            "lists": lists}
+    dups = [dict(a) for a in inp["allow"]["coord-duplicates"] if a["id"] != drop_id]
+    size = {}
+    for a in dups:
+        size[a["group"]] = size.get(a["group"], 0) + 1
+    dups = [a for a in dups if size[a["group"]] > 1]       # 혼자 남은 묶음은 묶음이 아니다
+    out = {"master": master, "aliases": aliases, "fixes": fixes, "details": details,
+           "lists": lists, "coordDuplicates": dups}
+    problem = place_build.validate(applied(inp, out))
+    if problem:
+        raise ValueError(f"합친 결과가 빌드·불변식을 통과하지 못해 쓰지 않습니다.\n{problem}")
+    return out
+
+
+def applied(inp, out):
+    """plan() 결과를 반영한 load_inputs() 꼴의 입력."""
+    allow = dict(inp["allow"], **{"coord-duplicates": out["coordDuplicates"]})
+    return dict(inp, master=out["master"], aliases=out["aliases"], fixes=out["fixes"],
+                details=out["details"], lists=out["lists"], theme=out["lists"]["theme"],
+                allow=allow)
 
 
 def main(argv=None):
@@ -146,7 +174,7 @@ def main(argv=None):
         out = plan(inp, a.keep, a.drop, a.reason, a.source, today())
     except (ValueError, place_build.BuildError) as e:
         sys.exit(f"합치지 못했습니다: {e}")
-    moved = [f for f in out["fixes"][len(inp["fixes"]):]]
+    moved = [f for f in out["fixes"][len(inp["fixes"]):] if f["id"] == a.keep]
     print(f"{a.keep} ← {a.drop}: 옮길 값 {[(f['field'], f['set']) for f in moved]}")
     if a.dry:
         print("--dry: places/ 는 그대로")
@@ -158,8 +186,9 @@ def main(argv=None):
     for name, rows in out["lists"].items():
         path = os.path.join(pm.LISTS, f"{name}.csv")
         if rows != inp["lists"][name]:
-            cols = list(pm.read_csv_rows(path)[0].keys()) if rows else []
-            pm.write_csv(path, cols, rows)
+            pm.rewrite_csv(path, rows)
+    if out["coordDuplicates"] != inp["allow"]["coord-duplicates"]:
+        pm.rewrite_csv(os.path.join(pm.ALLOW, "coord-duplicates.csv"), out["coordDuplicates"])
     print("썼다. `make places` 로 산출물을 다시 만든다.")
 
 

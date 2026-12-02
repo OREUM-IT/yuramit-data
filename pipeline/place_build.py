@@ -253,7 +253,21 @@ def check(rows, inp, core):
 
 def produce(root=pm.ROOT):
     """입력을 읽어 {data/derived 상대 경로: 바이트} 와 행·요약을 돌려준다(쓰지 않는다)."""
-    inp = load_inputs(root)
+    return produce_from(load_inputs(root))
+
+
+def validate(inp):
+    """도구(add·merge·fix)가 places/ 에 쓰기 전에 부른다. 바꾼 입력으로 빌드·불변식을 돌려
+    문제를 문자열 하나로 돌려준다(통과하면 None). 통과하지 못하면 도구는 아무것도 쓰지 않는다."""
+    try:
+        produce_from(inp)
+    except BuildError as e:
+        return str(e)
+    return None
+
+
+def produce_from(inp):
+    """load_inputs() 꼴의 입력 → (파일, 행, 입력). 불변식을 통과하지 못하면 BuildError."""
     rows = build(inp)
     files = project.project(rows, inp["details"], inp["cities"], inp["layout"], inp["theme"])
     core = json.loads(files["web/planner/regions.core.json"])

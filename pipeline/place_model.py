@@ -115,6 +115,25 @@ def write_csv(path, columns, rows):
     atomic_write(path, buf.getvalue().encode("utf-8"))
 
 
+def rewrite_csv(path, rows):
+    """이미 있는 표를 다시 쓴다. 머리행 열 순서·BOM·줄바꿈(CRLF·LF)을 원래 파일 그대로 지킨다.
+
+    웹에서 옮긴 표(lists/notes.csv 등)는 CRLF·BOM 이 섞여 있다. 몇 행만 바꿨는데 파일 전체가
+    바뀐 것으로 보이지 않게 한다.
+    """
+    raw = read_bytes(path)
+    bom = raw.startswith(b"\xef\xbb\xbf")
+    first = raw.split(b"\n", 1)[0]
+    eol = "\r\n" if first.endswith(b"\r") else "\n"
+    columns = next(csv.reader(io.StringIO(raw.decode("utf-8-sig").splitlines()[0])))
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator=eol)
+    w.writerow(columns)
+    for r in rows:
+        w.writerow([r.get(c, "") for c in columns])
+    atomic_write(path, (b"\xef\xbb\xbf" if bom else b"") + buf.getvalue().encode("utf-8"))
+
+
 def read_master(path=MASTER):
     rows = read_csv_rows(path)
     if rows and tuple(rows[0].keys()) != MASTER_COLUMNS:

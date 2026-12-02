@@ -185,6 +185,26 @@ class FixLayerTest(unittest.TestCase):
         revive = self.fix(id="ro3", field="status", was={"status": "removed"},
                           set={"status": "active"}, status="accepted")
         self.assertEqual(chk.fix_layer([revive], st), [])
+        self.assertTrue(chk.fix_layer([self.fix(id="ro3", field="status", was={"status": "x"},
+                                                set={"status": "active"})], st))
+
+    def test_accepted_before_merge_or_removal_is_kept(self):
+        """[고침층] active 가 아닌 id 에 '새' accepted 만 막는다. 상태 기록 행보다 앞선 고침은 둔다."""
+        st = {"ro1": "active", "ro2": "merged", "ro3": "removed"}
+        before = self.fix(id="ro2", status="accepted")
+        merged = self.fix(fixId=2, id="ro2", field="status", was={"status": "active"},
+                          set={"status": "merged"}, status="history")
+        after = self.fix(fixId=3, id="ro2", status="accepted")
+        self.assertEqual(chk.fix_layer([before, merged], st), [])
+        errs = chk.fix_layer([before, merged, after], st)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("fix 3 (ro2)", errs[0])
+        # 빼기도 같다. 기록 행이 없으면 언제 받은 고침인지 몰라 막는다
+        gone = self.fix(id="ro3", status="accepted")
+        self.assertTrue(chk.fix_layer([gone], st))
+        removed = self.fix(fixId=2, id="ro3", field="status", was={"status": "active"},
+                           set={"status": "removed"}, status="history")
+        self.assertEqual(chk.fix_layer([gone, removed], st), [])
 
     def test_apply_checks_was_and_skips_history_pending(self):
         rows = [row("ro1")]

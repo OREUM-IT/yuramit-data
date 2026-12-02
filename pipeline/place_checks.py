@@ -189,12 +189,20 @@ def fix_layer(fixes, rows_status):
     - fixId 는 겹치지 않고 늘어난다, field·status 는 정한 값
     - set 의 키는 was 의 키와 같다
     - source·evidence 는 비어 있지 않다
-    - active 가 아닌 id 에 accepted 고침을 넣을 수 없다(되살리기는 field=status 로만)
+    - active 가 아닌 id 에 **새** accepted 고침을 넣을 수 없다(되살리기는 field=status 로만).
+      합치기·빼기 전에 들어간 고침은 그대로 둔다. 그 순서는 상태가 바뀐 기록 행
+      (field=status, set 이 merged·removed 인 history 행. place-merge 가 남긴다)의 fixId 로 가른다.
+      기록 행보다 앞선 fixId 의 accepted 는 허용하고, 기록 행이 없거나 그 뒤의 accepted 는 막는다
     """
     out = []
     ids = [f["fixId"] for f in fixes]
     if ids != sorted(ids) or len(set(ids)) != len(ids):
         out.append("fixId 가 겹치거나 늘어나는 순서가 아니다")
+    off_at = {}                     # id → 상태가 active 에서 바뀐 마지막 기록 행의 fixId
+    for f in fixes:
+        if (f["field"] == "status" and isinstance(f.get("set"), dict)
+                and f["set"].get("status") in ("merged", "removed")):
+            off_at[f["id"]] = max(off_at.get(f["id"], 0), f["fixId"])
     for f in fixes:
         tag = f"fix {f['fixId']} ({f['id']})"
         if f["field"] not in pm.FIX_FIELDS:
@@ -205,13 +213,19 @@ def fix_layer(fixes, rows_status):
             out.append(f"{tag}: was·set 은 JSON 객체여야 한다")
         elif set(f["was"]) != set(f["set"]):
             out.append(f"{tag}: set 의 키 {sorted(f['set'])} 가 was 의 키 {sorted(f['was'])} 와 다르다")
+        elif f["field"] == "status" and not (
+                f["was"].get("status") in pm.STATUSES and f["set"].get("status") in pm.STATUSES):
+            out.append(f"{tag}: 상태 고침의 값은 {'·'.join(pm.STATUSES)} 중 하나다")
         if not (f.get("source") or "").strip() or not (f.get("evidence") or "").strip():
             out.append(f"{tag}: source·evidence 가 비었다")
         st = rows_status.get(f["id"])
         if st is None:
             out.append(f"{tag}: 원장에 없는 id")
-        elif (f["status"] == "accepted" and f["field"] != "status" and st != "active"):
-            out.append(f"{tag}: {st} 인 id 에 accepted 고침을 넣을 수 없다(되살리기는 field=status)")
+        elif (f["status"] == "accepted" and f["field"] != "status" and st != "active"
+              and f["fixId"] > off_at.get(f["id"], 0)):
+            out.append(f"{tag}: {st} 인 id 에 새 accepted 고침을 넣을 수 없다(되살리기는 "
+                       "field=status). 합치기·빼기 전에 받은 고침이면 그 뒤에 상태 기록 행"
+                       "(field=status, status=history)이 있어야 한다")
     return out
 
 

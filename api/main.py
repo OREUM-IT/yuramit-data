@@ -156,7 +156,9 @@ def _course_membership():
         for c in _store["courses"]["courses"]:
             for p in c["places"]:
                 if p["placeId"]:
-                    m.setdefault(p["placeId"], []).append(
+                    # 코스를 다시 잇기 전(make courses)에 합친 id 가 남아 있어도 남긴 장소에 붙인다
+                    pid = _store["aliases"].get(p["placeId"], p["placeId"])
+                    m.setdefault(pid, []).append(
                         {"courseId": c["courseId"], "title": c["title"],
                          "seq": p["seq"]})
         for v in m.values():

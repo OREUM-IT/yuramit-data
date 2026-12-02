@@ -5,9 +5,13 @@
 """
 import copy
 import json
+import os
+import shutil
+import tempfile
 import unittest
+from unittest import mock
 
-from pipeline import place_build, place_model as pm, project
+from pipeline import place_build, place_model as pm
 from pipeline.place_tools import add, fix, ledger, merge, seed
 
 
@@ -19,6 +23,18 @@ class SerializeTest(unittest.TestCase):
         self.assertEqual(pm.json_number(129.0), "129")
         with self.assertRaises(ValueError):
             pm.json_number(1e-7)
+
+    def test_rewrite_csv_keeps_bom_and_line_endings(self):
+        """도구가 다시 쓰는 표(lists·allow)는 같은 행이면 같은 바이트다(CRLF·BOM 그대로)."""
+        names = [os.path.join(pm.LISTS, n) for n in sorted(os.listdir(pm.LISTS))]
+        names += [os.path.join(pm.ALLOW, n) for n in sorted(os.listdir(pm.ALLOW))]
+        self.assertIn(b"\r\n", pm.read_bytes(os.path.join(pm.LISTS, "notes.csv")))
+        with tempfile.TemporaryDirectory() as d:
+            for path in names:
+                tmp = os.path.join(d, os.path.basename(path))
+                shutil.copyfile(path, tmp)
+                pm.rewrite_csv(tmp, pm.read_csv_rows(tmp))
+                self.assertEqual(pm.read_bytes(tmp), pm.read_bytes(path), path)
 
     def test_pretty_json_inlines_short_primitive_arrays(self):
         out = pm.pretty_json({"key": "jeju", "cities": ["제주", "서귀포"], "o": {}})
@@ -78,10 +94,31 @@ class FixToolTest(unittest.TestCase):
                               "accepted")
         self.assertEqual(revive["was"], {"status": "removed"})
 
+    def test_removal_record(self):
+        """빼기 기록 행: master.csv 를 removed 로 바꾼 장소에 'active → removed' 를 남긴다."""
+        args = (self.rows, self.inp["fixes"])
+        rec = fix.make_fix(*args, "nax40", "status", {"status": "removed"}, "s", "e", "history")
+        self.assertEqual((rec["was"], rec["set"], rec["status"]),
+                         ({"status": "active"}, {"status": "removed"}, "history"))
+        with self.assertRaises(ValueError):        # 기록은 history 로만
+            fix.make_fix(*args, "nax40", "status", {"status": "removed"}, "s", "e", "accepted")
+        with self.assertRaises(ValueError):        # active 장소에는 기록하지 않는다(먼저 master 를 고친다)
+            fix.make_fix(*args, "nax26", "status", {"status": "removed"}, "s", "e", "history")
+
 
 class MergeToolTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inp = place_build.load_inputs()
+
+    def assert_builds(self, inp, out):
+        """합친 결과가 빌드·불변식을 통과한다. 투영 파일을 돌려준다."""
+        new = merge.applied(inp, out)
+        files, _, _ = place_build.produce_from(new)
+        return files
+
     def test_merge_moves_values_and_rekeys(self):
-        inp = place_build.load_inputs()
+        inp = copy.deepcopy(self.inp)
         # gjx1(불국사)과 gjx5(석굴암)는 실제로 다른 곳이지만 도구 동작만 본다
         out = merge.plan(inp, "gjx5", "gjx1", "시험", "test", "2026-12-02")
         st = {r["id"]: r["status"] for r in out["master"]}
@@ -92,15 +129,82 @@ class MergeToolTest(unittest.TestCase):
         self.assertTrue(unesco and all("gjx1" not in c.split() for c in unesco))
         theme = [t for t in out["lists"]["theme"] if t["id"] == "gjx1"]
         self.assertTrue(all(t["owner"] == "theme" for t in theme))
+        # drop 의 상태 기록 행(active → merged, history)이 끝에 붙는다
+        last = out["fixes"][-1]
+        self.assertEqual((last["id"], last["field"], last["was"], last["set"], last["status"]),
+                         ("gjx1", "status", {"status": "active"}, {"status": "merged"},
+                          "history"))
         # 합친 결과도 빌드·불변식을 통과한다(값 옮기기가 맞다)
-        new = dict(inp, master=out["master"], aliases=out["aliases"], fixes=out["fixes"],
-                   details=out["details"], lists=out["lists"],
-                   theme=out["lists"]["theme"])
-        rows = place_build.build(new)
-        files = project.project(rows, new["details"], new["cities"], new["layout"], new["theme"])
-        core = json.loads(files["web/planner/regions.core.json"])
-        self.assertEqual(place_build.check(rows, new, core), [])
+        files = self.assert_builds(inp, out)
         self.assertEqual(json.loads(files["web/planner/place-aliases.json"])["gjx1"], "gjx5")
+
+    def test_accepted_fix_of_drop_survives_merge(self):
+        """합치기 전에 받은 drop 의 accepted 고침이 있어도 합칠 수 있고, 합친 뒤 새 accepted 는 막힌다."""
+        inp = copy.deepcopy(self.inp)
+        cur = next(r for r in place_build.build(inp) if r["id"] == "gjx1")
+        moved = {"lat": round(cur["lat"] + 0.0004, 6), "lng": cur["lng"]}
+        f = fix.make_fix(place_build.build(inp), inp["fixes"], "gjx1", "coord", moved, "검토",
+                         "요약 · https://example.org", "accepted")
+        inp["fixes"].append(f)
+        self.assertIsNone(place_build.validate(inp))
+        out = merge.plan(inp, "gjx5", "gjx1", "시험", "test", "2026-12-02")
+        self.assert_builds(inp, out)
+        new = merge.applied(inp, out)
+        rows = place_build.build(new)
+        self.assertEqual(next(r for r in rows if r["id"] == "gjx1")["coordSource"], f["fixId"])
+        with self.assertRaises(ValueError):        # 도구는 합친 id 에 새 accepted 를 넣지 않는다
+            fix.make_fix(rows, new["fixes"], "gjx1", "coord", {"lat": 35.79, "lng": 129.33},
+                         "s", "e", "accepted")
+        late = dict(f, fixId=out["fixes"][-1]["fixId"] + 1, was=moved,
+                    set={"lat": moved["lat"] + 0.0001, "lng": moved["lng"]})
+        problem = place_build.validate(dict(new, fixes=new["fixes"] + [late]))
+        self.assertIn("새 accepted 고침을 넣을 수 없다", problem or "")
+
+    def test_merge_inside_duplicate_group_updates_allow_list(self):
+        """같은 좌표 허용 묶음 안에서 합치면 drop 을 묶음에서 빼고, 혼자 남은 묶음은 지운다."""
+        groups = {}
+        for a in self.inp["allow"]["coord-duplicates"]:
+            groups.setdefault(a["group"], []).append(a["id"])
+        for size in (3, 2):
+            g, ids = next((g, v) for g, v in sorted(groups.items()) if len(v) == size)
+            inp = copy.deepcopy(self.inp)
+            out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
+            left = [a["id"] for a in out["coordDuplicates"] if a["group"] == g]
+            self.assertEqual(left, [i for i in ids if i != ids[1]] if size > 2 else [])
+            self.assert_builds(inp, out)
+
+    def test_nothing_is_written_when_result_fails(self):
+        """합친 결과가 불변식을 통과하지 못하면 plan 은 멈추고 main 은 places/ 에 쓰지 않는다."""
+        with mock.patch.object(place_build, "check", return_value=["가짜 실패"]):
+            with self.assertRaises(ValueError) as cm:
+                merge.plan(copy.deepcopy(self.inp), "gjx5", "gjx1", "시험", "test", "d")
+            self.assertIn("가짜 실패", str(cm.exception))
+            writers = ("write_master", "write_csv", "write_fixes", "write_details",
+                       "rewrite_csv", "atomic_write")
+            with mock.patch.multiple(pm, **{w: mock.DEFAULT for w in writers}) as mocks:
+                with self.assertRaises(SystemExit):
+                    merge.main(["--keep", "gjx5", "--drop", "gjx1", "--reason", "시험"])
+            self.assertEqual([w for w, m in mocks.items() if m.called], [])
+
+    def test_rekeyed_list_rewrites_only_changed_rows(self):
+        """lists/notes.csv(CRLF) 의 id 를 다시 매겨도 바뀐 행만 바뀐다."""
+        notes = self.inp["lists"]["notes"]
+        st = {r["id"]: r for r in self.inp["master"]}
+        drop = next(r["id"] for r in notes if st.get(r["id"], {}).get("status") == "active")
+        city = st[drop]["locKo"]
+        keep = next(r["id"] for r in self.inp["master"] if r["status"] == "active"
+                    and r["locKo"] == city and r["id"] != drop
+                    and r["id"] not in {n["id"] for n in notes})
+        out = merge.plan(copy.deepcopy(self.inp), keep, drop, "시험", "test", "2026-12-02")
+        with tempfile.TemporaryDirectory() as d:
+            tmp = os.path.join(d, "notes.csv")
+            shutil.copyfile(os.path.join(pm.LISTS, "notes.csv"), tmp)
+            pm.rewrite_csv(tmp, out["lists"]["notes"])
+            old = pm.read_bytes(os.path.join(pm.LISTS, "notes.csv")).split(b"\r\n")
+            new = pm.read_bytes(tmp).split(b"\r\n")
+        self.assertEqual(len(old), len(new))
+        changed = [k for k, (a, b) in enumerate(zip(old, new)) if a != b]
+        self.assertEqual(len(changed), sum(1 for r in notes if r["id"] == drop))
 
     def test_merge_detail_fills_blanks_only(self):
         out = merge.merge_detail({"desc": {"ko": "k"}, "url": ""},
@@ -108,9 +212,8 @@ class MergeToolTest(unittest.TestCase):
         self.assertEqual(out, {"desc": {"ko": "k", "en": "e"}, "url": "u", "ct": True})
 
     def test_merge_refuses_non_active(self):
-        inp = place_build.load_inputs()
         with self.assertRaises(ValueError):
-            merge.plan(inp, "kdx26", "nax701", "r", "s", "d")
+            merge.plan(copy.deepcopy(self.inp), "kdx26", "nax701", "r", "s", "d")
 
 
 class AddToolTest(unittest.TestCase):

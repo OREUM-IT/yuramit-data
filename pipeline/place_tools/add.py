@@ -15,7 +15,8 @@
   4. 같은 이름        같은 도시·정규화 이름이 같은 active 장소가 1km 안이면 그 장소, 1km 밖이면 '확인 필요'
   5. 위치 대조        250m 안, 또는 1km 안에서 이름 글자쌍이 절반 넘게 겹치면 기존 장소(nearOk=1 이면 건너뜀)
   6. 신규             id 는 처음 넣을 때 한 번만 계산한다. 원장의 다른 장소와 겹치면 sha1(region|ko|n)
-'확인 필요' 행이 있으면 --apply 는 아무것도 쓰지 않고 종료 코드 1 로 멈춘다.
+'확인 필요' 행이 있으면 --apply 는 아무것도 쓰지 않고 종료 코드 1 로 멈춘다. 더한 결과가
+빌드·불변식(place_build.validate)을 통과하지 못해도 쓰지 않는다.
 처음 좌표 대조(표의 옛 좌표로 기존 장소를 찾는 것)는 하지 않는다 — 지금 좌표와 이번 행만 본다.
 """
 import argparse
@@ -205,6 +206,9 @@ def main(argv=None):
         return
     master = inp["master"] + [m for m, _ in new]
     details = dict(inp["details"], **{m["id"]: d for m, d in new})
+    problem = place_build.validate(dict(inp, master=master, details=details))
+    if problem:
+        sys.exit(f"더한 결과가 빌드·불변식을 통과하지 못해 쓰지 않습니다.\n{problem}")
     pm.write_master(master)
     pm.write_details(details, [r["id"] for r in master])
     dst = os.path.join(pm.MANUAL, os.path.basename(a.csv))

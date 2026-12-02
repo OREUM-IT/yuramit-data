@@ -11,8 +11,13 @@
   - set 의 키는 field 가 고칠 수 있는 키여야 한다(place_build.FIELD_KEYS)
   - evidence 는 한 줄 요약과 출처 URL 만 적는다. private 레포 원문·Overture 원문은 옮기지 않는다
   - 기본 상태는 pending(산출물에 영향 없음). 사람이 판정하면 accepted 로 적는다
-  - active 가 아닌 장소에는 accepted 를 넣을 수 없다. 되살리기는 --field status
+  - active 가 아닌 장소에는 새 accepted 를 넣을 수 없다. 되살리기는 --field status
     --set '{"status": "active"}' 로만 한다
+  - 빼기(master.csv 에 status=removed·removedReason·removedAt)를 하는 장소에 accepted 고침이
+    있으면, 그 고침이 빼기 전 것이라는 기록 행을 함께 남긴다:
+    --field status --set '{"status": "removed"}' --status history (was 는 active 로 적힌다).
+    합치기는 place-merge 가 이 기록 행을 스스로 남긴다
+  - 더한 결과가 빌드·불변식(place_build.validate)을 통과하지 못하면 쓰지 않는다
 """
 import argparse
 import json
@@ -43,12 +48,17 @@ def make_fix(rows, fixes, pid, field, new, source, evidence, status="pending",
         raise ValueError("source 와 evidence 는 비울 수 없다")
     if "\n" in evidence:
         raise ValueError("evidence 는 한 줄 요약이다")
+    was = {k: cur[k] for k in new}
     if field == "status":
-        if not (cur["status"] == "removed" and new == {"status": "active"}):
-            raise ValueError("상태 고침은 뺀 장소 되살리기(removed → active)만 된다")
+        record = (status == "history" and cur["status"] == "removed"
+                  and new == {"status": "removed"})
+        if record:
+            was = {"status": "active"}      # 빼기 기록: active → removed 가 이 fixId 에서 일어났다
+        elif not (cur["status"] == "removed" and new == {"status": "active"}):
+            raise ValueError("상태 고침은 뺀 장소 되살리기(removed → active)와 빼기 기록"
+                             "(master.csv 를 removed 로 바꾼 뒤 set removed, status=history)만 된다")
     elif status == "accepted" and cur["status"] != "active":
         raise ValueError(f"{pid} 는 {cur['status']} 라 accepted 고침을 넣을 수 없다")
-    was = {k: cur[k] for k in new}
     if was == new:
         raise ValueError(f"지금 값과 같다: {was}")
     return {"fixId": max((f["fixId"] for f in fixes), default=0) + 1, "id": pid,
@@ -78,6 +88,9 @@ def main(argv=None):
         sys.exit(f"고침을 더하지 못했습니다: {e}")
     print(f"fix {fix['fixId']} {fix['id']} {fix['field']}: {fix['was']} → {fix['set']} "
           f"({fix['status']})")
+    problem = place_build.validate(dict(inp, fixes=inp["fixes"] + [fix]))
+    if problem:
+        sys.exit(f"이 고침을 넣으면 빌드·불변식을 통과하지 못해 쓰지 않습니다.\n{problem}")
     if a.dry:
         print("--dry: fixes.csv 는 그대로")
         return

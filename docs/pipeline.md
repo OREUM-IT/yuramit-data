@@ -68,6 +68,16 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 - **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
 - 뺀 장소는 묘비 행(`status=removed`, 사유·날짜)으로 남긴다. 되살리기는
   `place-fix FIELD=status SET='{"status":"active"}'` 로만 한다
+- active 가 아닌 장소에는 **새** accepted 고침을 넣을 수 없다. 합치기·빼기 전에 받은 고침은
+  그대로 두는데, 그 순서를 `fixes.csv` 의 상태 기록 행(`field=status`, `status=history`)의
+  fixId 로 가른다. `place-merge` 는 이 행을 스스로 남긴다. accepted 고침이 있는 장소를 뺄 때는
+  master.csv 를 고친 뒤 `place-fix ID=<id> FIELD=status SET='{"status":"removed"}' STATUS=history`
+  로 기록 행을 남긴다
+- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(PoC 코스 파일, `APP_REPO`)로 다시 잇기
+  전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
+- `place-add`·`place-merge`·`place-fix` 는 쓰기 전에 바뀐 입력으로 빌드·불변식을 돌리고,
+  통과하지 못하면 아무것도 쓰지 않는다. `place-merge` 는 같은 좌표 허용목록에서 drop 을 빼고,
+  `lists/*.csv` 를 원래 줄바꿈·BOM 그대로 다시 쓴다
 - `place-add` 판정 순서: placeId 핀 → 계산한 id → 별칭 → 묘비 → 같은 이름(1km 안, 밖이면
   '확인 필요'로 멈춤) → 위치(250m, 1km+이름 겹침) → 신규(원장과 겹치면 `|n` 을 붙여 다시 계산)
 - `ledger`·`seed` 는 웹 **전체 이력**이 있어야 한다. 얕은 클론이면 멈춘다
