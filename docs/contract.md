@@ -125,7 +125,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다) |
 | `nameEnSource` | string | `official`(원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역) |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
-| `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도 |
+| `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |
 | `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
 | `firstSeen` | string | 원장에 처음 들어간 날(웹 이력, 한국 시각) |
 | `origin` | object | `{kind: poc\|manual\|web-history, file, row, commit}` 장소가 들어온 곳 |
@@ -136,6 +136,9 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 - `places.manifest.json`: `inputsSha`(입력 파일 sha256 을 경로 순으로 합쳐 다시 sha256 — 빌드의
   정체성), `inputs`, `files{path: {sha256, rows}}`, `seed`(시작값 커밋), `counts`,
   `externalSources`, `generatedAt`. 소비자는 받은 태그·커밋과 이 값으로 `DATA_VERSION.json` 을 쓴다
+  - `externalSources.overture`: `{releases: {릴리스: 고침 수}, pointCoords: {릴리스: 고침 수}, theme, url}`.
+    `releases` 는 Overture 를 근거로 쓴 적용 고침 수, `pointCoords` 는 그중 고친 좌표가 Overture 장소 점
+    좌표 그대로인 고침 수다(`fixes.csv` source 끝이 `point`). `externalSources.android`: `{repo, commits}`
 
 ### web/* · analytics/* — 소비자 형식 투영
 

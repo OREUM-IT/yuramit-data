@@ -8,9 +8,12 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
   - 웹이 고친 좌표 위에 Android 가 다시 고친 곳은 Android 값이고, 1km 넘으면 review=needed
   - 근거는 한 줄 요약과 URL 만(Android 근거 원문 흔적이 없다)
   - 판정표가 Android 행을 모두 설명한다(빠진 행 없음, accepted 는 fixes.csv 행이 있다)
-  - 앱 병합은 앱과 같은 keep 방향이고, 앱이 옮긴 값만 옮겼다
+  - 앱 병합은 앱과 같은 keep 방향이고, place-merge 규칙대로 옮기되 keep 에 맞지 않는 값(MERGE_SKIP)만 뺐다
+  - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았다(사용자 결정)
+  - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
 """
 import copy
+import json
 import os
 import re
 import unittest
@@ -116,13 +119,71 @@ class AbsorbedResultTest(unittest.TestCase):
         # 앱이 옮긴 값(설계 8단계): nax1411→ro546 bf·hrs, nax1413→ro889 bf, ro361→nax959 vz
         self.assertTrue(self.by["ro546"]["bf"] and self.by["ro889"]["bf"])
         self.assertEqual(self.by["ro546"]["hrs"], "상시 개방 · 무료")
-        self.assertEqual(self.by["ro889"]["hrs"], "")       # 앱은 외앗날의 hrs 를 옮기지 않았다
         self.assertEqual(self.by["nax959"]["vz"], "창원시 관광지 (1986 지정)")
+        # MERGE_SKIP: keep 에 맞지 않는 drop 값은 옮기지 않았다(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)
+        det = self.inp["details"]
+        self.assertEqual(self.by["ro889"]["hrs"], "")
+        self.assertNotIn("en", det["ro889"].get("desc") or {})
+        self.assertEqual((det["nax217"].get("zh"), det["nax217"].get("ja")), (None, None))
+        # place-merge 규칙(keep 의 빈 칸을 drop 값으로): 같은 장소의 공식 중일 이름은 keep 에 채웠다
+        for keep, drop, langs in (("nax1090", "ro110", ("zh", "ja")), ("nax1196", "ctt132", ("ja",))):
+            for lang in langs:
+                self.assertTrue(det[keep].get(lang), (keep, lang))
+                self.assertEqual(det[keep][lang], det[drop][lang], (keep, lang))
+        notes = {r["target"]: r["note"] for r in self.text if r["file"] == "planner/place-aliases.json"}
+        self.assertIn("keep 에 맞지 않아 옮기지 않은", notes["ro251"])
+        self.assertIn("place-merge 규칙대로 옮긴", notes["ro110"])
         for name, rows in self.inp["lists"].items():          # 공식 명단 id 는 keep 으로
             cells = " ".join((r.get("id") or "") + " " + (r.get("placeIds") or "") for r in rows)
             for a in mine:
                 if name != "theme":
                     self.assertNotIn(a["drop"], cells.split(), name)
+
+
+    def test_app_made_zh_ja_names_are_not_official(self):
+        """[사용자 결정] 정본 중일 이름(details zh·ja → analytics 中文·日本語)은 공식 이름만.
+        앱이 지은 이름(names/zh·ja.json 고침과 그 place-details 사본)은 웹 번역 층(9단계)으로 보냈다."""
+        rows = [r for r in self.text if r["file"] in android.APP_NAME_FILES
+                or (r["file"] == "planner/place-details.json" and r["keys"] in ("zh", "ja")
+                    and r["decision"] != "merged")]
+        self.assertEqual(len(rows), 26)
+        for r in rows:
+            self.assertEqual((r["class"], r["decision"]), ("웹 전용 층", "deferred-9"), r["row"])
+            self.assertIn("translations/place-names.", r["note"])
+        # 정본 공식 이름(details zh·ja)으로 간 Android 글자 고침이 없다(병합 빈 칸 채우기는 drop 의 공식 이름)
+        self.assertFalse([r for r in self.text if r["decision"] == "details" and r["keys"] in
+                          ("zh", "ja")])
+
+    def test_precision_is_about_the_new_point(self):
+        """precision=approx 는 고친 점이 대략 위치인 것(좌표 찾기 태그·반경 문장)뿐이다."""
+        coord = [f for f in self.android if f["field"] == "coord"]
+        got = {f["precision"] for f in coord}
+        self.assertEqual(got, {"exact", "approx"})
+        approx = [r for r in self.coord if r["decision"] == "accepted" and r["precision"] == "approx"]
+        self.assertEqual(len(approx), 76)
+        # 자동 확인(Overture 점 0m 등)으로 고친 점은 대략 위치가 아니다
+        self.assertFalse([r for r in approx if r["check"] == "자동 확인"])
+        self.assertEqual(sum(1 for f in coord if f["precision"] == "approx"), 76)
+        self.assertEqual(sum(1 for r in self.rows if r["coordPrecision"] == "approx"
+                             and r["status"] == "active"), 76)
+
+    def test_overture_point_coords_are_marked(self):
+        """고친 좌표가 Overture 점 그대로인 고침은 source 끝이 point 이고 근거가 그렇게 말한다."""
+        coord = [f for f in self.android if f["field"] == "coord"]
+        point = [f for f in coord if f["source"].endswith(f"overture {android.OVERTURE_RELEASE} point")]
+        cmp_ = [f for f in coord if f["source"].endswith(f"overture {android.OVERTURE_RELEASE}")]
+        self.assertEqual((len(point), len(cmp_)), (693, 499))
+        for f in point:
+            self.assertIn("장소 점", f["evidence"])
+            self.assertIn("https://overturemaps.org", f["evidence"])
+        for f in cmp_:
+            self.assertIn("대조", f["evidence"])
+        src = place_build.fix_sources(self.inp["fixes"])["overture"]
+        self.assertEqual(src["releases"], {android.OVERTURE_RELEASE: 1192})
+        self.assertEqual(src["pointCoords"], {android.OVERTURE_RELEASE: 693})
+        with open(os.path.join(pm.DERIVED, "places.manifest.json"), encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        self.assertEqual(manifest["externalSources"]["overture"], src)
 
 
 class JudgeTest(unittest.TestCase):
@@ -185,6 +246,44 @@ class JudgeTest(unittest.TestCase):
     def test_runs_once(self):
         with self.assertRaises(ValueError):
             android.plan(self.inp, [], [], "0000000", "2026-12-02")
+
+    def test_precision_of(self):
+        """'대략' 이 고치기 전 좌표를 설명하면 exact, 고친 점을 대략 위치로 두면 approx."""
+        cases = [   # 지어낸 문장. 앱 근거 글을 옮기지 않는다
+            ("0.9km 이동 · 옮기기 전 좌표는 대략값이라 520m 서쪽 [검증 동의]", "exact"),
+            ("옛 좌표(3자리 대략)는 2.7 km 떨어짐 [자동 확인: 제안점 0m 안에 Overture 'x']", "exact"),
+            ("옛 좌표 둘레 반경 350 m 안에 같은 이름이 없음 [검증 동의]", "exact"),
+            ("입구가 여러 곳이라 반경 150m로 둔다. [좌표 찾기: 대략 150m 안]", "approx"),
+            ("[3차 · 좌표 찾기: 대략 280m 안]", "approx"),
+            ("가운데 광장을 반경 220m로 잡음 [좌표 찾기: 대략 220m", "approx"),          # 잘린 태그
+            ("주차장 위치를 찾지 못해 반경 260m로 둔다. [3차 · 검증 동의]", "approx"),
+            ("본관 건물을 가리지 못해 반경 180m [3차", "approx"),
+            ("[좌표 찾기] 주소 번지 점", "exact"),
+            ("", "exact"),
+        ]
+        for why, want in cases:
+            self.assertEqual(android.precision_of(why), want, why)
+
+    def test_overture_point(self):
+        def f(why, lat=36.1234, lng=128.5678):   # 지어낸 좌표
+            return {"why": why, "set": {"lat": lat, "lng": lng}}
+        self.assertTrue(android.overture_point(f("[자동 확인: 자동 확인: 제안점 0m 안에 Overture 'x']")))
+        self.assertFalse(android.overture_point(f("[자동 확인: 제안점 12m 안에 Overture 'x']")))
+        self.assertTrue(android.overture_point(f("Overture '전망대'(가상리) 36.1234,128.5678을 씀")))
+        self.assertFalse(android.overture_point(f("카카오 좌표 36.1234,128.5678을 씀")))
+        self.assertFalse(android.overture_point(f("Overture '전망대' 36.1228,128.5678에서 50m")))
+
+    def test_app_name_fix(self):
+        keep = {"nax1090": "ro110"}
+        names = {"file": "names/zh.json", "set": {"rs1": "앱 이름"}, "was": {"rs1": "공식"}}
+        copy_ = {"file": "planner/place-details.json", "path": ["rs1"], "set": {"zh": "앱 이름"},
+                 "was": {"zh": "공식"}}
+        fill = {"file": "planner/place-details.json", "path": ["nax1090"], "set": {"zh": "공식"},
+                "was": {"zh": None}}
+        desc = {"file": "planner/place-details.json", "path": ["rs1", "desc"], "set": {"en": "x"},
+                "was": {"en": None}}
+        self.assertEqual([android.app_name_fix(x, keep) for x in (names, copy_, fill, desc)],
+                         [True, True, False, False])
 
     def test_check_label_never_returns_source_text(self):
         why = "긴 근거 글 Overture '어떤 장소'(conf 0.9) … [검증 동의]"

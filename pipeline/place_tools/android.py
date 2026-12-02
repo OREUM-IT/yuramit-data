@@ -19,10 +19,17 @@
   - 테마 사본(course/places.json 79행): 플래너 고침과 같은 값이면 superseded, 테마 층 소유 행이면
     rejected(9단계에서 웹 테마 파일에 직접)
   - 장소가 아닌 위치 레코드(관문·역·안내소·숙소 표본)는 deferred(12단계)
-  - 글자 고침 440건: 정본 몫(이름·도시·상세·공식 중일 이름·별칭·과천 좌표)은 흡수하고, 웹 전용 층
-    (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다
-  - 앱 병합 28쌍은 앱과 같은 keep 방향으로 place-merge 로 합친다(별칭·상태 기록 행·명단 다시 매기기).
-    옮기는 값과 상세 빈 칸 채우기는 앱이 옮긴 것만 한다(place-merge 규칙이 더 옮길 값은 판정표 메모에)
+  - 좌표 정밀도(precision): 고친 점이 대략 위치인 것만 approx — 검증 태그 '[좌표 찾기: 대략 N m 안]' 이나
+    고친 점을 반경으로 둔다는 문장. 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다
+  - Overture: 고친 점이 Overture 장소 점 그대로인 고침(자동 확인 '제안점 0m', 근거에 적힌 Overture 점 좌표와
+    같은 값)은 source 에 'overture <릴리스> point', 그 밖에 Overture 와 대조한 고침은 'overture <릴리스>'
+  - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
+    (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
+    앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
+    (details zh·ja = nameZh·nameJa)에 넣지 않고 웹 번역 층(9단계)으로 보낸다(사용자 결정: 공식 이름만)
+  - 앱 병합 28쌍은 앱과 같은 keep 방향으로 place-merge 규칙대로 합친다(별칭·상태 기록 행·값 옮기기·상세
+    빈 칸 채우기·명단 다시 매기기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값(다른 시설의 값)만 MERGE_SKIP
+    으로 빼고 판정표 메모에 남긴다. 앱이 옮긴 값은 이 결과와 같아야 한다(verify)
   - 흡수 뒤 수기 표(places/manual) 행이 '신규' 로 바뀌면 흡수 전 붙던 장소로 placeId 핀을 단다
   - 판정표 name 열에는 원장 이름이나 웹 공개 파일에 있는 이름만 쓴다(Android 가 쓴 꼬리표는 뺀다)
 
@@ -74,6 +81,16 @@ DUP_ALLOW = {
     frozenset({"ctmd468ca27", "ro310"}): _DUP + "청풍 한벽루는 청풍문화유산단지 안에 있다",
     frozenset({"nax978", "nax990"}): _DUP + "하늘억새길 대표점을 간월재로 잡았다",
 }
+# 앱 병합에서 place-merge 규칙이 옮기지만 keep 에 맞지 않아 옮기지 않는 drop 값. (keep, 무엇) → 사유.
+# 무엇: place 필드 이름(hrs 등) 또는 '상세 <키>[.<언어>]'
+_NOT_KEEP = "drop 값이 keep 과 다른 시설을 가리킨다: "
+MERGE_SKIP = {
+    ("ro889", "hrs"): _NOT_KEEP + "옥정호 외얏날 전망 언덕의 운영 정보라 붕어섬생태공원 운영 정보가 아니다",
+    ("ro889", "상세 desc.en"): _NOT_KEEP + "외얏날 전망 언덕 설명이라 붕어섬생태공원 설명이 아니다",
+    ("nax217", "상세 zh"): _NOT_KEEP + "ro251 의 공식 중국어 이름은 국립해양유산연구소(연구소) 이름이다",
+    ("nax217", "상세 ja"): _NOT_KEEP + "ro251 의 공식 일본어 이름은 국립해양유산연구소(연구소) 이름이다",
+}
+APP_NAME_FILES = {"names/zh.json": "zh", "names/ja.json": "ja"}   # 웹 공식 중일 이름 파일
 
 TEXT_PLACE_FIELDS = {          # text-fixes set 키 → fixes.csv field
     frozenset({"en"}): "name",
@@ -163,6 +180,52 @@ def uses_overture(why):
     return "overture" in (why or "").lower()
 
 
+# 고친 점이 대략 위치라는 표시. (1) 좌표 찾기 태그(닫히지 않고 잘린 태그도), (2) 고친 점을 반경 N m 로
+# 둔다는 문장('…반경 N m로 둠', '…찾지 못해 반경 N m'). 고치기 전 좌표가 대략값이었다는 '대략' 과
+# 옛 좌표 둘레를 반경으로 설명하는 문장은 보지 않는다
+APPROX_TAG = re.compile(r"\[(?:[^\[\]]*· )?좌표 찾기: 대략")
+APPROX_RADIUS = re.compile(r"반경 ?\d+ ?m(?:로 (?:둠|둔다|잡음|잡았음)| 안으로 봄)"
+                           r"|(?:못해|못 찾아) 반경 ?\d+ ?m")
+
+
+def precision_of(why):
+    """고친 점의 정밀도(fixes.csv precision): approx | exact."""
+    why = why or ""
+    return "approx" if APPROX_TAG.search(why) or APPROX_RADIUS.search(why) else "exact"
+
+
+OVERTURE_POINT_TAG = re.compile(r"\[자동 확인: (?:자동 확인: )?제안점 0m 안에 Overture")
+COORD_PAIR = re.compile(r"(3[3-8]\.\d{3,7}) ?[,/] ?(1(?:2[4-9]|3[0-2])\.\d{3,7})")
+
+
+def overture_point(f):
+    """고친 점이 Overture 장소 점 좌표 그대로인가. 자동 확인 '제안점 0m 안에 Overture' 이거나, 근거 글에서
+    Overture 장소를 든 바로 뒤(60자 안)에 적힌 좌표가 고친 값과 같으면 그렇다."""
+    why = f.get("why") or ""
+    if OVERTURE_POINT_TAG.search(why):
+        return True
+    lat, lng = f["set"]["lat"], f["set"]["lng"]
+    for m in COORD_PAIR.finditer(why):
+        if (abs(float(m.group(1)) - lat) < 1e-9 and abs(float(m.group(2)) - lng) < 1e-9
+                and "overture" in why[max(0, m.start() - 60):m.start()].lower()):
+            return True
+    return False
+
+
+def app_name_fix(f, merges_keep):
+    """앱이 지은 중·일 이름 고침인가 — 웹 공식 이름 파일(names/zh·ja.json)이나 그 사본인 place-details
+    zh·ja 를 고친 것. 앱은 공식 이름의 출처가 아니므로 정본 공식 이름(details zh·ja)에 넣지 않는다.
+    앱 병합에서 drop 의 공식 이름으로 빈 칸을 채우는 것(was 가 모두 빈 값)은 아니다."""
+    if f["file"] in APP_NAME_FILES:
+        return True
+    if f["file"] != "planner/place-details.json" or len(f.get("path") or []) != 1:
+        return False
+    keys = set(f.get("set") or {})
+    if not keys or not keys <= set(APP_NAME_FILES.values()):
+        return False
+    return not (f["path"][0] in merges_keep and all(v is None for v in f["was"].values()))
+
+
 def km(m):
     return f"{m / 1000:.2f}km" if m >= 1000 else f"{round(m)}m"
 
@@ -217,8 +280,9 @@ def judge_coord(inp, by, coord):
             pid = f["match"]["id"]
             r = by.get(pid)
             d["check"] = check_label(f.get("why"))
-            d["precision"] = "approx" if "대략" in (f.get("why") or "") else "exact"
+            d["precision"] = precision_of(f.get("why"))
             d["overture"] = uses_overture(f.get("why"))
+            d["overturePoint"] = overture_point(f)
             if r is None or r["status"] != "active":
                 d.update(decision="rejected", note=f"정본에 active 로 없다({r and r['status']})")
                 out.append((i, f, d))
@@ -283,7 +347,17 @@ def judge_text(inp, by, text, merges_keep):
         d = {"row": i, "file": f["file"], "target": target_of(f), "name": f.get("name", ""),
              "keys": keys, "class": cls, "decision": "", "fixId": "", "note": ""}
         fl = f["file"]
-        if cls == "웹 전용 층":
+        if cls == "정본" and app_name_fix(f, merges_keep):
+            if fl in APP_NAME_FILES:
+                d["target"], lang = next(iter(f["set"])), APP_NAME_FILES[fl]
+            else:
+                d["target"], lang = f["path"][0], next(iter(f["set"]))
+            d.update(**{"class": "웹 전용 층"}, decision="deferred-9",
+                     note=f"앱이 지은 {lang} 이름(공식 이름 아님, 사용자 결정: 정본 중일 이름은 공식 "
+                          f"이름만): 정본 공식 이름(details {lang})은 그대로 두고 9단계 웹 번역 층 "
+                          f"translations/place-names.{lang}.json 에 넣는다. 잘못 붙은 공식 이름을 비울지는 "
+                          "사람이 정한다")
+        elif cls == "웹 전용 층":
             d.update(decision="deferred-9", note="웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접")
         elif cls == "장소 아님":
             d.update(decision="deferred-12", note="장소가 아닌 레코드: 12단계(places/locations.csv)")
@@ -306,6 +380,9 @@ def judge_text(inp, by, text, merges_keep):
                 else:
                     d.update(decision="accepted")
                     d["apply"] = (pid, field, dict(f["was"]), dict(f["set"]))
+                    if field == "name" and r["nameEnSource"] == "official":
+                        d["note"] = ("앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics "
+                                     "English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다")
         elif fl == "planner/place-aliases.json":
             drop, keep = next(iter(f["set"].items()))
             d["target"] = drop
@@ -327,18 +404,6 @@ def judge_text(inp, by, text, merges_keep):
             else:
                 d.update(decision="details", note="places/details.jsonl 에 직접 반영")
                 d["detail"] = (path, f["set"])
-        elif fl in ("names/zh.json", "names/ja.json"):
-            lang = fl[6:8]
-            pid, val = next(iter(f["set"].items()))
-            d["target"] = pid
-            cur = details.get(pid, {}).get(lang)
-            if not _same(cur, f["was"][pid]):
-                d.update(decision="rejected", note=f"공식 {lang} 이름 was 가 정본과 다르다")
-            else:
-                d.update(decision="details",
-                         note=f"공식 {lang} 이름(nameZh·nameJa) = details.jsonl {lang}. "
-                              "place-details 고침과 같은 값")
-                d["detail"] = ([pid], {lang: val})
         elif fl == "translations/place-names.en.json":
             pid, val = next(iter(f["set"].items()))
             d["target"] = pid
@@ -431,7 +496,11 @@ def plan(inp, coord, text, commit, date):
         pid = f["match"]["id"]
         src = f"android {commit} coord-fixes#{i}"
         ev = [f"Android 좌표 점검 채택({d['check']}) · {km(d['dist'])} 이동"]
-        if d.get("overture"):
+        if d.get("overturePoint"):
+            src += f" · overture {OVERTURE_RELEASE} point"
+            ev.append(f"좌표는 Overture Maps Foundation 장소 점(places {OVERTURE_RELEASE}) 그대로 "
+                      "https://overturemaps.org")
+        elif d.get("overture"):
             src += f" · overture {OVERTURE_RELEASE}"
             ev.append("Overture Maps Foundation 장소 데이터와 대조 https://overturemaps.org")
         if "webFix" in d:
@@ -482,18 +551,20 @@ def plan(inp, coord, text, commit, date):
             tgt = tgt.setdefault(path[1], {})
         tgt.update(new)
 
-    # 4) 앱 병합 28쌍. place-merge 로 합치되(별칭·상태 기록 행·명단 다시 매기기·같은 좌표 허용목록),
-    #    옮기는 값과 상세 빈 칸 채우기는 앱이 옮긴 것과 같게 한다. place-merge 규칙(mergePlace·
-    #    mergeDetail)은 keep 의 빈 칸을 drop 값으로 모두 채우는데, 앱은 같은 장소라도 drop 쪽 값이
-    #    맞지 않는 것(예: 외앗날 전망대의 '상시 개방 · 무료' 를 유료 공원에)을 옮기지 않았다.
-    #    그래서 앱이 옮기지 않은 값은 빼고, 뺀 것을 판정표 메모와 리포트에 남긴다
-    transfer, fill = {}, {}
+    # 4) 앱 병합 28쌍. 앱과 같은 keep 방향으로 place-merge 규칙(mergePlace·mergeDetail: keep 의 빈 칸을
+    #    drop 값으로 채움)대로 합친다(별칭·상태 기록 행·명단 다시 매기기·같은 좌표 허용목록 포함).
+    #    규칙이 옮기지만 keep 에 맞지 않는 drop 값(다른 시설의 값)만 MERGE_SKIP 으로 빼고, 앱이 옮기지
+    #    않았지만 규칙대로 옮긴 값(같은 장소의 공식 중일 이름 등)과 함께 판정표 메모에 남긴다.
+    #    앱이 옮긴 값은 이 결과와 같아야 한다(verify)
+    app_moved = {}
     for _, f, d in tj:
         if "expect" in d:
-            transfer.setdefault(d["expect"][0], {}).update(d["expect"][1])
+            app_moved.setdefault(d["expect"][0], set()).update(d["expect"][1])
         if "expectDetail" in d:
-            fill.setdefault(d["expectDetail"][0][0], []).append(d["expectDetail"])
-    skipped = []
+            path, new = d["expectDetail"]
+            app_moved.setdefault(path[0], set()).update(
+                "상세 " + ".".join(path[1:] + [k]) for k in new)
+    skipped, beyond = [], []
     cur = dict(inp, fixes=fixes, details=details)
     for drop, keep in aliases.items():
         reason = f"Android 앱 병합(같은 장소): {by[drop]['ko']} → {by[keep]['ko']}"
@@ -504,11 +575,12 @@ def plan(inp, coord, text, commit, date):
         kept = []
         for f in out["fixes"][base:]:
             if f["id"] == keep and f["field"] != "status":
-                allow = transfer.get(keep, {})
-                extra = {k: v for k, v in f["set"].items() if k not in allow}
-                if extra:
-                    skipped.append((drop, keep, f["field"], extra))
-                keys = [k for k in f["set"] if k in allow]
+                for k, v in f["set"].items():
+                    if (keep, k) in MERGE_SKIP:
+                        skipped.append((drop, keep, k, v, MERGE_SKIP[(keep, k)]))
+                    elif k not in app_moved.get(keep, ()):
+                        beyond.append((drop, keep, k, v))
+                keys = [k for k in f["set"] if (keep, k) not in MERGE_SKIP]
                 if not keys:
                     continue
                 f = dict(f, was={k: f["was"][k] for k in keys}, set={k: f["set"][k] for k in keys})
@@ -518,27 +590,47 @@ def plan(inp, coord, text, commit, date):
         for n, f in enumerate(kept, 1):
             f["fixId"] = cur["fixes"][-1]["fixId"] + n if cur["fixes"] else n
         out["fixes"] = out["fixes"][:base] + kept
-        want = copy.deepcopy(before)
-        for path, new in fill.get(keep, []):
-            tgt = want if len(path) == 1 else want.setdefault(path[1], {})
-            tgt.update(new)
-        got = out["details"][keep]
-        for k in sorted(set(got) | set(want)):
-            if got.get(k) != want.get(k):
-                if isinstance(got.get(k), dict) and isinstance(want.get(k), dict):
-                    extra = {kk: v for kk, v in got[k].items() if want[k].get(kk) != v}
-                    skipped.append((drop, keep, f"상세 {k}", extra))
-                else:
-                    skipped.append((drop, keep, f"상세 {k}", got.get(k)))
-        out["details"][keep] = want
+        got = copy.deepcopy(out["details"][keep])
+        for k in got:                                   # 규칙이 채운 상세 값(키·언어 단위)
+            if isinstance(got[k], dict):
+                subs = [(f"{k}.{kk}", got[k][kk], (before.get(k) or {}).get(kk)) for kk in got[k]]
+            else:
+                subs = [(k, got[k], before.get(k))]
+            for what, v, was in subs:
+                if v == was:
+                    continue
+                label = "상세 " + what
+                if (keep, label) in MERGE_SKIP:
+                    skipped.append((drop, keep, label, v, MERGE_SKIP[(keep, label)]))
+                elif label not in app_moved.get(keep, ()):
+                    beyond.append((drop, keep, label, v))
+        for (kp, label), _ in MERGE_SKIP.items():      # 뺄 값은 keep 의 원래 값으로 되돌린다
+            if kp != keep or not label.startswith("상세 "):
+                continue
+            top, _, sub = label[3:].partition(".")
+            src = before.get(top) if not sub else (before.get(top) or {}).get(sub)
+            has = top in before if not sub else sub in (before.get(top) or {})
+            tgt = got if not sub else got.get(top)
+            key = top if not sub else sub
+            if tgt is None:
+                continue
+            if has:
+                tgt[key] = src
+            else:
+                tgt.pop(key, None)
+        out["details"][keep] = got
         cur = merge_tool.applied(cur, out)
     for _, f, d in tj:
         if "alias" in d:
             drop, keep = d["alias"]
-            extra = [f"{what} {sorted(v) if isinstance(v, dict) else v}"
-                     for dr, _, what, v in skipped if dr == drop]
+            extra = [f"{what} '{v}'({why[len(_NOT_KEEP):] if why.startswith(_NOT_KEEP) else why})"
+                     for dr, _, what, v, why in skipped if dr == drop]
             if extra:
-                d["note"] += " · 앱이 옮기지 않아 정본도 옮기지 않은 drop 값: " + "; ".join(extra)
+                d["note"] += (" · keep 에 맞지 않아 옮기지 않은 drop 값(앱도 옮기지 않음): "
+                              + "; ".join(extra))
+            more = [f"{what} '{v}'" for dr, _, what, v in beyond if dr == drop]
+            if more:
+                d["note"] += " · 앱은 옮기지 않았지만 place-merge 규칙대로 옮긴 값: " + "; ".join(more)
 
     # 5) 도시 등록부(과천 좌표) · 허용목록
     cities = copy.deepcopy(inp["cities"])
@@ -603,7 +695,8 @@ def plan(inp, coord, text, commit, date):
            "details": cur["details"], "lists": cur["lists"], "cities": cities, "manual": manual,
            "coordDuplicates": dups, "pickcity": pick_allow, "regionShapes": region_allow,
            "coord": cj, "text": tj, "newDupGroups": new_groups, "unresolvedDups": unresolved,
-           "aliasesAdded": list(aliases.items()), "skipped": skipped, "commit": commit}
+           "aliasesAdded": list(aliases.items()), "skipped": skipped, "beyondApp": beyond,
+           "commit": commit}
     return out
 
 
@@ -753,16 +846,17 @@ def main(argv=None):
     ap.add_argument("--ref", default="HEAD")
     ap.add_argument("--apply", action="store_true", help="places/ 에 쓴다(없으면 판정만 출력)")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
+    date = today()
     inp = place_build.load_inputs()
     commit, coord, text = read_android(a.android, a.ref)
     try:
-        out = plan(inp, coord, text, commit, today())
+        out = plan(inp, coord, text, commit, date)
         public_names(out, {r["id"]: r for r in place_build.build(inp)},
                      read_web_copy(a.android, a.ref, {f["file"] for f in coord + text}))
     except (ValueError, place_build.BuildError) as e:
         sys.exit(f"흡수하지 못했습니다: {e}")
     c, t = counts(out)
-    print(f"Android {commit}: 좌표 고침 {len(coord)}행 · 글자 고침 {len(text)}행")
+    print(f"Android {commit}: 좌표 고침 {len(coord)}행 · 글자 고침 {len(text)}행 · decidedAt {date}")
     for k, v in sorted(c.items()):
         print(f"  좌표 {k[0]:<9} {k[1]:<11} {v}")
     for k, v in sorted(t.items()):

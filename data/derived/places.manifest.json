@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "dc21cf7b18418fca322bac7b7322f61f8bc0a316e3e2c571b537ea1d996dbedb",
+  "inputsSha": "be6ea70b6e5f24f550029fd2d3c98668b94089e8c9ffb053a48a4158ba6dd3ad",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -45,12 +45,12 @@
     },
     {
       "path": "places/details.jsonl",
-      "sha256": "21c4040ea654535011769329e451f79f70bd09a68b67e96cf4d3305374ecf2f9",
+      "sha256": "0541b2afadc5bdc4bd4be17d28f827db33a850afb7d61a8a9d9ed5fd4e9f54aa",
       "rows": 4987
     },
     {
       "path": "places/fixes.csv",
-      "sha256": "2ef3b4bdc6a045378a4df183c65c59b1efbadc3187925cb2ceee4da966716913",
+      "sha256": "4524f307157899682699b254f8611e9eac30ed0a243195904179b630b1cdc508",
       "rows": 1656
     },
     {
@@ -108,7 +108,7 @@
       "rows": 42
     },
     "data/derived/analytics/tour-places.csv": {
-      "sha256": "6877fdd3e5122a58f9be660d34f537d5ccd2f2d3037c12397f73bbf9b98a4d96",
+      "sha256": "1776b966d217b0eb5529c8649a5d631c9deb757c38755d9959525a965b81c811",
       "rows": 4827
     },
     "data/derived/place-aliases.json": {
@@ -116,7 +116,7 @@
       "rows": 118
     },
     "data/derived/places.json": {
-      "sha256": "550ca75b2baf24b56f2d7f13a275341667c648e4828135ae20efe80d0ca918ba",
+      "sha256": "7383699a8632f512d5ed22946f294f17b383304d9671ddefb935ff048b0bea94",
       "rows": 4987
     },
     "data/derived/web/course/places.fields.json": {
@@ -124,12 +124,12 @@
       "rows": 351
     },
     "data/derived/web/names/ja.places.json": {
-      "sha256": "2545ecce7acb5511ae097d46fbf6f22d9ab6d4fd50214127cd49b387d4e88355",
-      "rows": 902
+      "sha256": "079014a5caa5794fe38aef251547f2c93992c73e8609c76ded142346a8555437",
+      "rows": 904
     },
     "data/derived/web/names/zh.places.json": {
-      "sha256": "4fffa1be24dae9cbb50207eaa233d55097272ff43628bcebb1c181d0b9dcf1f7",
-      "rows": 787
+      "sha256": "3ae7f0795fc8c7d92a1acf445ee489ce69220c0d97d071974797dd38c61e15d4",
+      "rows": 788
     },
     "data/derived/web/planner/added-places.json": {
       "sha256": "63d96f5b49abb9e7309fbca062a0a5c5fe6e2598620833f3a7944a911a0f6270",
@@ -140,7 +140,7 @@
       "rows": 118
     },
     "data/derived/web/planner/place-details.json": {
-      "sha256": "d118189f8eeafddb13c202b48408c4b952cee095dc02a7a08a76aec29e9e9d78",
+      "sha256": "d6b5f806b2b3a70ee7725e668487df23768700aade5e387f45caf5d874990694",
       "rows": 4827
     },
     "data/derived/web/planner/place-ledger.json": {
@@ -204,7 +204,10 @@
         "2026-09-23.1": 1192
       },
       "theme": "places",
-      "url": "https://overturemaps.org"
+      "url": "https://overturemaps.org",
+      "pointCoords": {
+        "2026-09-23.1": 693
+      }
     },
     "android": {
       "repo": "OREUM-IT/yuramit-android",
@@ -213,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T16:33:49+00:00"
+  "generatedAt": "2026-12-02T17:10:39+00:00"
 }

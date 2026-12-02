@@ -352,9 +352,10 @@ def manifest(files, rows, inp, root, previous=None):
 
 
 def fix_sources(fixes):
-    """고침 출처 요약(manifest externalSources). source 의 'overture <릴리스>'·'android <커밋>' 을 센다.
-    seeded·accepted(빌드가 적용한 고침)만 센다."""
-    over, android = Counter(), Counter()
+    """고침 출처 요약(manifest externalSources). source 의 'overture <릴리스>[ point]'·'android <커밋>' 을
+    센다. seeded·accepted(빌드가 적용한 고침)만 센다. overture 의 pointCoords 는 고친 좌표가 Overture
+    장소 점 좌표 그대로인 고침 수(source 끝이 point)다 — 그 좌표를 이 레포와 산출물이 다시 배포한다."""
+    over, points, android = Counter(), Counter(), Counter()
     for f in fixes:
         if f["status"] not in pm.APPLIED:
             continue
@@ -362,12 +363,16 @@ def fix_sources(fixes):
             w = part.split()
             if len(w) >= 2 and w[0] == "overture":
                 over[w[1]] += 1
+                if w[2:] == ["point"]:
+                    points[w[1]] += 1
             if len(w) >= 2 and w[0] == "android":
                 android[w[1]] += 1
     out = {}
     if over:
         out["overture"] = {"releases": dict(sorted(over.items())), "theme": "places",
                            "url": "https://overturemaps.org"}
+        if points:
+            out["overture"]["pointCoords"] = dict(sorted(points.items()))
     if android:
         out["android"] = {"repo": "OREUM-IT/yuramit-android",
                           "commits": dict(sorted(android.items()))}

@@ -88967,8 +88967,8 @@
    "auto": false,
    "yt": false,
    "signgu": "51770",
-   "nameZh": "海云（High1）度假村 山丘公寓",
-   "nameJa": "ハイワンリゾート ヒルコンドー",
+   "nameZh": "海云（High1）度假村",
+   "nameJa": "ハイワンリゾート",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -94487,8 +94487,8 @@
    "auto": false,
    "yt": false,
    "signgu": "51770",
-   "nameZh": "海云（High1）度假村 山谷公寓",
-   "nameJa": "ハイワンリゾート バレーコンドー",
+   "nameZh": "海云（High1）度假村",
+   "nameJa": "ハイワンリゾート",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -97367,8 +97367,8 @@
    "auto": false,
    "yt": false,
    "signgu": "48310",
-   "nameZh": "风之丘酒店&度假村",
-   "nameJa": "風の丘ホテル&リゾート",
+   "nameZh": "风之丘",
+   "nameJa": "風の丘",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -99107,8 +99107,8 @@
    "auto": false,
    "yt": false,
    "signgu": "51810",
-   "nameZh": "麟蹄Speedium酒店",
-   "nameJa": "麟蹄スピーディウムホテル",
+   "nameZh": "麟蹄Speedium",
+   "nameJa": "麟蹄スピーディウム",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -116627,8 +116627,8 @@
    "auto": false,
    "yt": false,
    "signgu": "48840",
-   "nameZh": "尚州银沙滩汽车露营场",
-   "nameJa": "尚州銀砂ビーチ オートキャンプ場",
+   "nameZh": "尚州银沙滩海边",
+   "nameJa": "尚州銀砂ビーチ",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -117647,7 +117647,7 @@
    "auto": false,
    "yt": false,
    "signgu": "41287",
-   "nameZh": "Gloucester酒店 KINTEX",
+   "nameZh": "韩国国际展览中心(KINTEX)",
    "nameJa": null,
    "nameEnSource": "official",
    "contentId": null,
@@ -119027,8 +119027,8 @@
    "auto": false,
    "yt": false,
    "signgu": "50110",
-   "nameZh": "SONO Belle济州 新馆",
-   "nameJa": "SONO Belle済州 新館",
+   "nameZh": "SONO Belle济州",
+   "nameJa": "SONO Belle済州",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": null,
@@ -161447,8 +161447,8 @@
    "auto": true,
    "yt": false,
    "signgu": "44250",
-   "nameZh": null,
-   "nameJa": null,
+   "nameZh": "东鹤寺（公州）",
+   "nameJa": "東鶴寺",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 309,
@@ -164808,7 +164808,7 @@
    "yt": false,
    "signgu": "41500",
    "nameZh": null,
-   "nameJa": null,
+   "nameJa": "利川山茱萸村",
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 342,
@@ -165832,7 +165832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1569,
-   "coordPrecision": "exact",
+   "coordPrecision": "approx",
    "badgeSource": null,
    "firstSeen": "2026-09-27",
    "origin": {
@@ -171832,7 +171832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 913,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-09-27",
    "origin": {
@@ -182032,7 +182032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1565,
-   "coordPrecision": "exact",
+   "coordPrecision": "approx",
    "badgeSource": null,
    "firstSeen": "2026-09-27",
    "origin": {
@@ -192412,7 +192412,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 518,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-03",
    "origin": {
@@ -192712,7 +192712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1314,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-03",
    "origin": {
@@ -194632,7 +194632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1559,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-03",
    "origin": {
@@ -195892,7 +195892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 899,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-03",
    "origin": {
@@ -196072,7 +196072,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1539,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-03",
    "origin": {
@@ -197152,7 +197152,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 488,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -198832,7 +198832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 916,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -199312,7 +199312,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 631,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -200152,7 +200152,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 408,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -200872,7 +200872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 739,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -205732,7 +205732,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1317,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -208972,7 +208972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1193,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -209632,7 +209632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1359,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -212392,7 +212392,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 614,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -212932,7 +212932,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 817,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -213712,7 +213712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1505,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -214252,7 +214252,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1022,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -214672,7 +214672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 890,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -215512,7 +215512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1578,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -217672,7 +217672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 398,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -218572,7 +218572,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1508,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -219472,7 +219472,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 429,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -220072,7 +220072,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 588,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -220732,7 +220732,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 921,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -220972,7 +220972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1015,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -221632,7 +221632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1517,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -222352,7 +222352,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 862,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -222472,7 +222472,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1357,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -222652,7 +222652,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1094,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -223612,7 +223612,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 774,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -223852,7 +223852,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 859,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -223912,7 +223912,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 860,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -224512,7 +224512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1048,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -226312,7 +226312,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 624,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -227572,7 +227572,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1571,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -227752,7 +227752,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1142,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -228952,7 +228952,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1315,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -229012,7 +229012,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 493,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -229372,7 +229372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1358,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -230392,7 +230392,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 789,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -230512,7 +230512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 891,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -230992,7 +230992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 738,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -231052,7 +231052,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 611,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -231652,7 +231652,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 693,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -231712,7 +231712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1570,
-   "coordPrecision": "exact",
+   "coordPrecision": "approx",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -231892,7 +231892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 629,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -234172,7 +234172,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 573,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -237292,7 +237292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 657,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -238972,7 +238972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1392,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -240232,7 +240232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 719,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -240952,7 +240952,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 717,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -241192,7 +241192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 718,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -241372,7 +241372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1568,
-   "coordPrecision": "exact",
+   "coordPrecision": "approx",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -241672,7 +241672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 470,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -241912,7 +241912,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1303,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -241972,7 +241972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1306,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -244672,7 +244672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 931,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -246772,7 +246772,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 506,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -247192,7 +247192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 509,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -248272,7 +248272,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 923,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -248872,7 +248872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1167,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -248992,7 +248992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1149,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -249352,7 +249352,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1187,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -249532,7 +249532,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1097,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -249892,7 +249892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1016,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -249952,7 +249952,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1498,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -250072,7 +250072,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1353,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -250132,7 +250132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1382,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -250672,7 +250672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 613,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251032,7 +251032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1062,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251092,7 +251092,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 577,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251512,7 +251512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1038,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251572,7 +251572,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1037,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251632,7 +251632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 963,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -251932,7 +251932,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1282,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -252232,7 +252232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 607,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -252292,7 +252292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 578,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -252472,7 +252472,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1218,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -252772,7 +252772,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 424,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -252952,7 +252952,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1217,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -253372,7 +253372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 714,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -253792,7 +253792,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 549,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -254092,7 +254092,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 879,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -254452,7 +254452,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1138,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -254512,7 +254512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1563,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -254572,7 +254572,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 746,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -254632,7 +254632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 892,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -255292,7 +255292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1566,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -256432,7 +256432,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1110,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -256492,7 +256492,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1001,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -257632,7 +257632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 575,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -257752,7 +257752,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 606,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -258052,7 +258052,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 849,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -259312,7 +259312,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1514,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -260212,7 +260212,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 622,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -261412,7 +261412,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 954,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -261832,7 +261832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 400,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -263872,7 +263872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 392,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -264352,7 +264352,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 404,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -265072,7 +265072,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 557,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -265192,7 +265192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 399,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -265252,7 +265252,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 538,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -265372,7 +265372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 526,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -265792,7 +265792,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 393,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -266812,7 +266812,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 656,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -268852,7 +268852,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1119,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -269992,7 +269992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1114,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -270052,7 +270052,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1112,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -270592,7 +270592,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1284,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -270772,7 +270772,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 983,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -272872,7 +272872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1309,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -273052,7 +273052,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1006,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -273112,7 +273112,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 492,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -273172,7 +273172,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 574,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -273412,7 +273412,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 905,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274012,7 +274012,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 894,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274132,7 +274132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1313,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274432,7 +274432,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1154,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274552,7 +274552,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1089,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274672,7 +274672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 572,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274732,7 +274732,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 978,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -274912,7 +274912,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 813,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -275992,7 +275992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1043,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -276052,7 +276052,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 969,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-04",
    "origin": {
@@ -277132,7 +277132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 617,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -277792,7 +277792,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 806,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -277852,7 +277852,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 785,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -278032,7 +278032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1010,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -278332,7 +278332,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1558,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -278392,7 +278392,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 754,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -278692,7 +278692,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 802,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -278992,7 +278992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 808,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -279112,7 +279112,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1032,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -279232,7 +279232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1269,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -279292,7 +279292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1232,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -279832,7 +279832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 805,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280012,7 +280012,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 783,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280132,7 +280132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1225,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280492,7 +280492,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1153,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280552,7 +280552,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1155,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280612,7 +280612,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1156,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280672,7 +280672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1150,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280732,7 +280732,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1079,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280792,7 +280792,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 571,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280852,7 +280852,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 750,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -280912,7 +280912,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 744,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281032,7 +281032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1388,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281092,7 +281092,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1546,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281272,7 +281272,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 550,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281452,7 +281452,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 543,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281632,7 +281632,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1528,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281752,7 +281752,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1580,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281812,7 +281812,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1351,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281872,7 +281872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1354,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -281992,7 +281992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1527,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282232,7 +282232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1405,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282472,7 +282472,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1196,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282652,7 +282652,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1427,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282712,7 +282712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 431,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282892,7 +282892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 821,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -282952,7 +282952,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1418,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -283132,7 +283132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 766,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -283192,7 +283192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 722,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -283252,7 +283252,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1185,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -283972,7 +283972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 423,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284032,7 +284032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1356,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284212,7 +284212,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 987,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284332,7 +284332,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1288,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284392,7 +284392,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 812,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284692,7 +284692,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1111,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -284932,7 +284932,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1109,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -285292,7 +285292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1500,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -285892,7 +285892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1139,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286252,7 +286252,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1080,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286312,7 +286312,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1386,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286372,7 +286372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1384,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286492,7 +286492,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 972,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286612,7 +286612,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 971,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286672,7 +286672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 552,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286792,7 +286792,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 974,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -286972,7 +286972,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 570,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287092,7 +287092,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 697,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287512,7 +287512,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 604,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287812,7 +287812,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1402,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287872,7 +287872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1198,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287932,7 +287932,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1197,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -287992,7 +287992,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 861,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288172,7 +288172,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1400,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288292,7 +288292,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1028,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288412,7 +288412,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1261,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288472,7 +288472,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1027,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288712,7 +288712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1219,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288772,7 +288772,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1030,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -288892,7 +288892,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1278,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -289012,7 +289012,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 955,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -289072,7 +289072,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1585,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -289192,7 +289192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 782,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -290332,7 +290332,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1005,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -290872,7 +290872,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 867,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -291112,7 +291112,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 435,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -291232,7 +291232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 864,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -291412,7 +291412,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1004,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -291712,7 +291712,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1396,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -291832,7 +291832,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 875,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292012,7 +292012,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 580,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292132,7 +292132,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1404,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292192,7 +292192,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1009,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292372,7 +292372,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 441,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292672,7 +292672,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1008,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -292732,7 +292732,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 444,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -293032,7 +293032,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1398,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -293272,7 +293272,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 865,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -293452,7 +293452,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1007,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -293812,7 +293812,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1588,
-   "coordPrecision": "exact",
+   "coordPrecision": "approx",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -294232,7 +294232,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 1479,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-05",
    "origin": {
@@ -296152,7 +296152,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 975,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-06",
    "origin": {
@@ -296212,7 +296212,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 535,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-06",
    "origin": {
@@ -296272,7 +296272,7 @@
    "nameEnSource": "official",
    "contentId": null,
    "coordSource": 977,
-   "coordPrecision": "approx",
+   "coordPrecision": "exact",
    "badgeSource": null,
    "firstSeen": "2026-10-06",
    "origin": {

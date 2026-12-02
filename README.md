@@ -139,21 +139,34 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 | 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
 | TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
 | 웹(yuramit-frontend) 공개 데이터 | `places/` 시작값(장소 값·수기 표·공식 명단·고침 근거) | 공개 저장소의 공개 값만 옮겼다(`places/seed.json`) |
-| Overture Maps Foundation | 장소 좌표 고침의 근거 요약(`places/fixes.csv` 의 `evidence`). 8단계에서 흡수한 Android 좌표 고침 중 Overture 장소 데이터(places 테마, 릴리스 2026-09-23.1)와 대조한 고침 1,192행 | 아래 참고 |
+| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다 | 아래 참고. 라이선스 확인 전 |
 
 **Overture Maps.** © Overture Maps Foundation, https://overturemaps.org — places 테마
-2026-09-23.1. 이 레포에는 Overture 데이터 자체(장소명·주소·좌표 원본)가 없고, 고침 행에 "Overture 와
-대조했다" 는 사실과 URL 만 있다. 고친 좌표 값은 Android 점검이 여러 근거(행정동 경계·Google 지도·
-웹 검색)로 정한 값이다.
+2026-09-23.1. 8단계에서 흡수한 Android 좌표 고침 1,207행 중 1,192행이 Overture 를 근거로 썼다.
 
-좌표 고침 근거(`evidence`)가 Overture 장소 데이터와 대조한 결과를
-가리키면 "Overture Maps Foundation 장소 데이터와 대조" 처럼 출처를 밝히고 URL
-(https://overturemaps.org)을 단다. Overture 장소명·주소 원문은 옮기지 않고 요약만
-적는다(CLAUDE.md 1번). Overture 데이터는 테마마다 라이선스가 다르다(CDLA-Permissive-2.0,
-ODbL 등). **어느 라이선스와 표기 문구가 적용되는지는 아직 확인하지 않았다** — 8단계에서
-위 표기로 먼저 넣었고, 확인 결과에 따라 이 절과 표기 문구를 고친다(후속 과제: Overture
-라이선스 확인). Overture 를 근거로 쓴 고침 행은 `source` 에 `overture <release>`(예: 2026-09-23.1)를,
-`evidence` 에 요약과 URL 을 적고, `places.manifest.json` 의 `externalSources` 에 릴리스를 더한다.
+- **좌표를 그대로 쓴 693행**: 고친 좌표가 Overture 장소 점 좌표 그 자체다(Android 자동 확인
+  '제안점 0m 안에 Overture …' 680행, 근거 글에 적힌 Overture 점 좌표와 같은 값 13행).
+  `source` 끝이 `overture 2026-09-23.1 point`, `evidence` 는 "좌표는 Overture Maps Foundation 장소 점
+  (places 2026-09-23.1) 그대로" 와 URL 이다. 이 좌표는 공개 레포의 `places/fixes.csv` 와
+  `data/derived/`(places.json·웹·analytics 투영)로 다시 배포된다
+- **대조만 한 499행**: 고친 좌표가 Overture 점 좌표와 같지 않다. 주소·행정동 경계·지도·웹 검색 같은
+  근거로 정한 좌표를 Overture 장소와 견줘 확인했다(자동 확인 '제안점 N m 안' 35행처럼 Overture 점에서
+  몇십 m 안인 것도 있다). `source` 끝이 `overture 2026-09-23.1`, `evidence` 는 "Overture Maps
+  Foundation 장소 데이터와 대조" 와 URL 이다
+- 장소명·주소·카테고리 같은 Overture 원문은 옮기지 않는다(CLAUDE.md 1번). 옮긴 것은 위 좌표 값뿐이다
+- 산출물 `places.manifest.json` 의 `externalSources.overture` 에 릴리스별 고침 수(`releases`)와 점 좌표를
+  그대로 쓴 수(`pointCoords`)를 적는다
+
+**라이선스는 아직 확인하지 않았다(후속 과제: Overture 라이선스 확인).** Overture 데이터는 테마마다
+라이선스가 다르고(CDLA-Permissive-2.0, ODbL 등), places 테마 안에서도 원천에 따라 조건이 붙을 수 있다.
+확인할 것:
+
+1. places 테마 2026-09-23.1 에 적용되는 라이선스와 원천별 추가 조건
+2. 좌표 재배포 조건 — 장소 점 좌표를 공개 레포와 산출물로 다시 배포할 때 라이선스 문구(전문 또는
+   링크)를 함께 제공해야 하는지(CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 문구 제공을 요구한다),
+   어떤 표기 문구를 어디(README·manifest·소비자 화면)에 둘지
+3. 결과에 따라 이 절과 표기 문구, 필요하면 산출물의 출처 표기를 고친다. 조건을 맞출 수 없으면 693행을
+   대조만 한 좌표로 바꾸거나 다른 근거로 다시 정한다
 
 ## 문서
 
