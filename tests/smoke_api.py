@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 from api.main import app
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CTM_ID = "ctmc9abb537"      # 효월드(뿌리공원), 추가 장소. 체류시간이 있어 일정에 들어간다
+CTM_ID = "ctm01279793"      # 사비나미술관, 추가 장소. 체류시간이 있어 일정에 들어간다
 
 
 def main():

@@ -382,8 +382,8 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Korea-Gyeongju-Bomun_Lake_Resort-11.jpg/960px-Korea-Gyeongju-Bomun_Lake_Resort-11.jpg",
     "imgCredit": "Wikimedia Commons",
     "src": {
-      "ko": "경주시 관광지 현황(공공데이터) 보문로 484-7 · 지오코딩 확인",
-      "en": "Gyeongju city tourism dataset; geocoded"
+      "ko": "엑스포로 55-12 라궁(공원 안 한옥호텔) 기준 · 공개 자료 좌표",
+      "en": "Lagung hanok hotel in the park, Expo-ro 55-12 · Coordinates corrected to public data"
     }
   },
   "gjx21": {
@@ -1501,7 +1501,8 @@
   },
   "ctt9": {
     "desc": {
-      "ko": "테마거리 · 테마-전통5일장-군위전통시장 시티투어 경유지"
+      "ko": "테마거리 · 테마-전통5일장-군위전통시장 시티투어 경유지",
+      "en": "Traditional village in Bugye-myeon famed for its stone-wall lanes."
     },
     "src": {
       "ko": "대구 군위군 부계면 한티로 2137-3 · 전국시티투어 경유지 · 카카오 좌표"
@@ -2199,16 +2200,6 @@
     "url": "http://place.map.kakao.com/17382344",
     "ct": true
   },
-  "ctt76": {
-    "desc": {
-      "ko": "케이블카 · 모두와 하루(무장애 여행) 시티투어 경유지"
-    },
-    "src": {
-      "ko": "경기 화성시 만세구 서신면 전곡항로 1-10 · 전국시티투어 경유지 · 카카오 좌표"
-    },
-    "url": "http://place.map.kakao.com/2065421924",
-    "ct": true
-  },
   "ctt77": {
     "desc": {
       "ko": "수목원,식물원 · 모두와 하루(무장애 여행), 자연과 하루 시티투어 경유지"
@@ -2561,7 +2552,8 @@
   },
   "ctt111": {
     "desc": {
-      "ko": "광장 · C코스, B코스 시티투어 경유지"
+      "ko": "광장 · C코스, B코스 시티투어 경유지",
+      "en": "Opened in 1956 as Dongbu Market, the largest traditional market in northwestern Chungnam."
     },
     "src": {
       "ko": "충남 서산시 동문동 900 · 전국시티투어 경유지 · 카카오 좌표"
@@ -2771,17 +2763,6 @@
       "ko": "경기 이천시 신둔면 수광리 · 전국시티투어 경유지 · 카카오 좌표"
     },
     "url": "http://place.map.kakao.com/12706543",
-    "ct": true
-  },
-  "ctt132": {
-    "desc": {
-      "ko": "관광,명소 · 승마체험코스, 농촌체험코스(북부) 외 2개 시티투어 경유지"
-    },
-    "src": {
-      "ko": "경기 이천시 백사면 원적로775번길 17 · 전국시티투어 경유지 · 카카오 좌표"
-    },
-    "ja": "利川山茱萸村",
-    "url": "http://place.map.kakao.com/21877191",
     "ct": true
   },
   "ctt133": {
@@ -3154,17 +3135,6 @@
       "ko": "경북 청도군 화양읍 송금리 907-1 · 전국시티투어 경유지 · 카카오 좌표"
     },
     "url": "http://place.map.kakao.com/573360047",
-    "ct": true
-  },
-  "ctt171": {
-    "desc": {
-      "ko": "문화시설 · 하회마을테마 시티투어 경유지"
-    },
-    "src": {
-      "ko": "경북 안동시 풍천면 전서로 214-6 · 전국시티투어 경유지 · 카카오 좌표"
-    },
-    "ja": "河回世界仮面博物館",
-    "url": "http://place.map.kakao.com/17570153",
     "ct": true
   },
   "ctt172": {
@@ -3799,7 +3769,8 @@
   },
   "ctt234": {
     "desc": {
-      "ko": "전시관 · 북부코스 시티투어 경유지"
+      "ko": "전시관 · 북부코스 시티투어 경유지",
+      "en": "Museum of Goryeo shipwreck finds from the Taean coast."
     },
     "src": {
       "ko": "충남 태안군 근흥면 신진대교길 94-33 · 전국시티투어 경유지 · 카카오 좌표"
@@ -4295,7 +4266,8 @@
   },
   "ctt281": {
     "desc": {
-      "ko": "숲 · 완주힐링로드시티투어 2코스 시티투어 경유지"
+      "ko": "숲 · 완주힐링로드시티투어 2코스 시티투어 경유지",
+      "en": "Cypress forest trail in Sanggwan-myeon."
     },
     "src": {
       "ko": "전북특별자치도 완주군 상관면 죽림리 산 214-1 · 전국시티투어 경유지 · 카카오 좌표"
@@ -4315,7 +4287,8 @@
   },
   "ctt283": {
     "desc": {
-      "ko": "기념관 · 북부권 코스 시티투어 경유지"
+      "ko": "기념관 · 북부권 코스 시티투어 경유지",
+      "en": "Memorial hall on the site of the Olympic ceremonies stadium."
     },
     "src": {
       "ko": "강원특별자치도 평창군 대관령면 올림픽로 220 · 전국시티투어 경유지 · 카카오 좌표"
@@ -4675,16 +4648,6 @@
       "ko": "충남 아산시 영인면 아산온천로 16-26 · 전국시티투어 경유지 · 카카오 좌표"
     },
     "url": "http://place.map.kakao.com/8010414",
-    "ct": true
-  },
-  "ctt317": {
-    "desc": {
-      "ko": "관광,명소 · 休캉스 코스, 아산도심핫플코스 외 1개 시티투어 경유지"
-    },
-    "src": {
-      "ko": "충남 아산시 방축동 459 · 전국시티투어 경유지 · 카카오 좌표"
-    },
-    "url": "http://place.map.kakao.com/1207596613",
     "ct": true
   },
   "ctt318": {
@@ -5676,7 +5639,8 @@
   },
   "ro42": {
     "desc": {
-      "ko": "랜드마크관광 · 갑곶돈대, 강화고려궁지 등과 함께 많이 찾는 곳 (연관 30회)"
+      "ko": "랜드마크관광 · 갑곶돈대, 강화고려궁지 등과 함께 많이 찾는 곳 (연관 30회)",
+      "en": "Observatory facing the land to the north."
     },
     "src": {
       "ko": "인천 강화군 양사면 전망대로 797 · 한국관광공사 연관 관광지 · 카카오 좌표"
@@ -6340,18 +6304,6 @@
       "ko": "경북 영덕군 강구면 영덕대게로 108-1 · 한국관광공사 연관 관광지 · 카카오 좌표"
     },
     "url": "http://place.map.kakao.com/7832743",
-    "rs": true
-  },
-  "ro110": {
-    "desc": {
-      "ko": "종교성지 · 갑사, 공산성 등과 함께 많이 찾는 곳 (연관 21회)"
-    },
-    "src": {
-      "ko": "충남 공주시 반포면 동학사1로 462 · 한국관광공사 연관 관광지 · 카카오 좌표"
-    },
-    "zh": "东鹤寺（公州）",
-    "ja": "東鶴寺",
-    "url": "http://place.map.kakao.com/11096991",
     "rs": true
   },
   "ro111": {
@@ -7604,18 +7556,6 @@
     "url": "http://place.map.kakao.com/983217412",
     "rs": true
   },
-  "ro251": {
-    "desc": {
-      "ko": "전시시설 · 갓바위, 김대중노벨평화상기념관 등과 함께 많이 찾는 곳 (연관 14회)"
-    },
-    "src": {
-      "ko": "전남광주통합특별시 목포시 남농로 136 · 한국관광공사 연관 관광지 · 카카오 좌표"
-    },
-    "zh": "国立海洋遗产研究所",
-    "ja": "国立海洋遺産研究所",
-    "url": "http://place.map.kakao.com/27581937",
-    "rs": true
-  },
   "ro252": {
     "desc": {
       "ko": "테마공원 · 장자도여객터미널, 고창읍성 등과 함께 많이 찾는 곳 (연관 14회)"
@@ -8644,16 +8584,6 @@
       "ko": "경남 거창군 고제면 빼재로 2099-35 · 한국관광공사 연관 관광지 · 카카오 좌표"
     },
     "url": "http://place.map.kakao.com/2065774412",
-    "rs": true
-  },
-  "ro361": {
-    "desc": {
-      "ko": "웰니스관광 · 해인사, 속천항 등과 함께 많이 찾는 곳 (연관 11회)"
-    },
-    "src": {
-      "ko": "경남 창원시 의창구 북면 천주로 1167 · 한국관광공사 연관 관광지 · 카카오 좌표"
-    },
-    "url": "http://place.map.kakao.com/10354665",
     "rs": true
   },
   "ro362": {
@@ -9941,7 +9871,8 @@
   },
   "ro489": {
     "desc": {
-      "ko": "수상레저스포츠 · KT&G상상마당/춘천아트센터, 국립춘천박물관/본관 등과 함께 많이 찾는 곳 (연관 9회)"
+      "ko": "수상레저스포츠 · KT&G상상마당/춘천아트센터, 국립춘천박물관/본관 등과 함께 많이 찾는 곳 (연관 9회)",
+      "en": "Canoe experience on the Mullegil of Uiam Lake."
     },
     "src": {
       "ko": "강원특별자치도 춘천시 스포츠타운길223번길 95 · 한국관광공사 연관 관광지 · 카카오 좌표"
@@ -10139,16 +10070,6 @@
     },
     "ja": "国立益山博物館",
     "url": "http://place.map.kakao.com/1527684210",
-    "rs": true
-  },
-  "ro509": {
-    "desc": {
-      "ko": "농·산/어촌체험 · 고창고인돌군, 고창세계유산고인돌박물관 등과 함께 많이 찾는 곳 (연관 9회)"
-    },
-    "src": {
-      "ko": "전북특별자치도 고창군 공음면 학원농장길 150 · 한국관광공사 연관 관광지 · 카카오 좌표"
-    },
-    "url": "http://place.map.kakao.com/8124918",
     "rs": true
   },
   "ro510": {
@@ -10492,7 +10413,8 @@
   },
   "ro546": {
     "desc": {
-      "ko": "도시공원 · 미륵대원지, 삼탄유원지 등과 함께 많이 찾는 곳 (연관 8회)"
+      "ko": "도시공원 · 미륵대원지, 삼탄유원지 등과 함께 많이 찾는 곳 (연관 8회)",
+      "en": "A riverside park that hosts the world martial arts festival."
     },
     "src": {
       "ko": "충북 충주시 남한강로 38 · 한국관광공사 연관 관광지 · 카카오 좌표"
@@ -11404,16 +11326,6 @@
     "zh": "法轮寺(龙仁文殊山)",
     "ja": "法輪寺（龍仁文殊山）",
     "url": "http://place.map.kakao.com/8382542",
-    "rs": true
-  },
-  "ro639": {
-    "desc": {
-      "ko": "데이트코스 · 삼밀사, 제황산공원 등과 함께 많이 찾는 곳 (연관 7회)"
-    },
-    "src": {
-      "ko": "경남 창원시 성산구 안민동 산 1-12 · 한국관광공사 연관 관광지 · 카카오 좌표"
-    },
-    "url": "http://place.map.kakao.com/232311901",
     "rs": true
   },
   "ro640": {
@@ -14961,8 +14873,8 @@
     "src": {
       "ko": "강원특별자치도 정선군 고한읍 하이원길 424 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "海云（High1）度假村",
-    "ja": "ハイワンリゾート",
+    "zh": "海云（High1）度假村 山丘公寓",
+    "ja": "ハイワンリゾート ヒルコンドー",
     "url": "http://place.map.kakao.com/27170364",
     "rs": true
   },
@@ -15891,8 +15803,8 @@
     "src": {
       "ko": "강원특별자치도 정선군 고한읍 하이원길 500 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "海云（High1）度假村",
-    "ja": "ハイワンリゾート",
+    "zh": "海云（High1）度假村 山谷公寓",
+    "ja": "ハイワンリゾート バレーコンドー",
     "url": "http://place.map.kakao.com/8129931",
     "rs": true
   },
@@ -16368,8 +16280,8 @@
     "src": {
       "ko": "경남 거제시 남부면 해금강로 132 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "风之丘",
-    "ja": "風の丘",
+    "zh": "风之丘酒店&度假村",
+    "ja": "風の丘ホテル&リゾート",
     "url": "http://place.map.kakao.com/16250030",
     "rs": true
   },
@@ -16662,8 +16574,8 @@
     "src": {
       "ko": "강원특별자치도 인제군 기린면 상하답로 130 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "麟蹄Speedium",
-    "ja": "麟蹄スピーディウム",
+    "zh": "麟蹄Speedium酒店",
+    "ja": "麟蹄スピーディウムホテル",
     "url": "http://place.map.kakao.com/25617734",
     "rs": true
   },
@@ -19597,8 +19509,8 @@
     "src": {
       "ko": "경남 남해군 상주면 상주리 1248-1 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "尚州银沙滩海边",
-    "ja": "尚州銀砂ビーチ",
+    "zh": "尚州银沙滩汽车露营场",
+    "ja": "尚州銀砂ビーチ オートキャンプ場",
     "url": "http://place.map.kakao.com/17672211",
     "rs": true
   },
@@ -19769,7 +19681,7 @@
     "src": {
       "ko": "경기 고양시 일산서구 킨텍스로 255-3 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "韩国国际展览中心(KINTEX)",
+    "zh": "Gloucester酒店 KINTEX",
     "url": "http://place.map.kakao.com/2077606313",
     "rs": true
   },
@@ -20000,8 +19912,8 @@
     "src": {
       "ko": "제주특별자치도 제주시 조천읍 신북로 577 · 한국관광공사 연관 관광지(숙박) · 카카오 좌표"
     },
-    "zh": "SONO Belle济州",
-    "ja": "SONO Belle済州",
+    "zh": "SONO Belle济州 新馆",
+    "ja": "SONO Belle済州 新館",
     "url": "http://place.map.kakao.com/27446161",
     "rs": true
   },
@@ -20238,8 +20150,8 @@
     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/From_the_top_of_the_hike.jpg?width=960",
     "imgCredit": "Wikimedia Commons",
     "src": {
-      "ko": "하이원길 424 지오코딩 확인",
-      "en": "High1 Resort official coordinates"
+      "ko": "사북읍 하이원길 175 하이원 워터월드 매표소 기준",
+      "en": "High1 Water World ticket office, 175 High1-gil, Sabuk-eup"
     },
     "zh": "旌善High1滑雪场 / 水上世界",
     "ja": "旌善ハイワンスキー場 / ウォーターワールド"
@@ -22025,7 +21937,9 @@
     "src": {
       "ko": "목포시 남농로 136 구글 지오코딩",
       "en": "Google geocoding: 목포시 남농로 136"
-    }
+    },
+    "url": "http://place.map.kakao.com/27581937",
+    "rs": true
   },
   "nax218": {
     "desc": {
@@ -24887,7 +24801,9 @@
     "src": {
       "ko": "아산시 신정호길 구글 지오코딩",
       "en": "Google geocoding: 아산시 신정호길"
-    }
+    },
+    "url": "http://place.map.kakao.com/1207596613",
+    "ct": true
   },
   "nax657": {
     "desc": {
@@ -27405,7 +27321,9 @@
     "src": {
       "ko": "진해구 태백동 산 구글 지오코딩",
       "en": "Google geocoding: 진해구 안민고개"
-    }
+    },
+    "url": "http://place.map.kakao.com/232311901",
+    "rs": true
   },
   "nax954": {
     "desc": {
@@ -27467,7 +27385,9 @@
     "src": {
       "ko": "의창구 북면 온천로 구글 지오코딩",
       "en": "Google geocoding: 의창구 북면 온천로"
-    }
+    },
+    "url": "http://place.map.kakao.com/10354665",
+    "rs": true
   },
   "nax960": {
     "desc": {
@@ -28091,7 +28011,9 @@
     "src": {
       "ko": "공주시 반포면 동학사1로 462 구글 지오코딩",
       "en": "Google geocoding: 공주시 반포면 동학사1로 462"
-    }
+    },
+    "url": "http://place.map.kakao.com/11096991",
+    "rs": true
   },
   "nax1091": {
     "desc": {
@@ -28338,7 +28260,9 @@
       "ko": "안동시 풍천면 전서로 206 구글 지오코딩",
       "en": "Google geocoding: 안동시 풍천면 전서로 206"
     },
-    "ja": "河回世界仮面博物館"
+    "ja": "河回世界仮面博物館",
+    "url": "http://place.map.kakao.com/17570153",
+    "ct": true
   },
   "nax1150": {
     "desc": {
@@ -28695,7 +28619,9 @@
     "src": {
       "ko": "이천시 백사면 도립리 구글 지오코딩",
       "en": "Google geocoding: 이천시 백사면 산수유마을"
-    }
+    },
+    "url": "http://place.map.kakao.com/21877191",
+    "ct": true
   },
   "nax1197": {
     "desc": {
@@ -28847,7 +28773,9 @@
     "src": {
       "ko": "고창군 공음면 학원농장길 158-6 구글 지오코딩",
       "en": "Google geocoding: 고창 학원농장"
-    }
+    },
+    "url": "http://place.map.kakao.com/8124918",
+    "rs": true
   },
   "nax1232": {
     "desc": {
@@ -29549,30 +29477,10 @@
       "en": "Address-based from the barrier-free site list"
     }
   },
-  "nax1411": {
-    "desc": {
-      "ko": "세계무술축제가 열리는 남한강변 공원.",
-      "en": "A riverside park that hosts the world martial arts festival."
-    },
-    "src": {
-      "ko": "열린관광지 목록 주소 기반 좌표",
-      "en": "Address-based from the barrier-free site list"
-    }
-  },
   "nax1412": {
     "desc": {
       "ko": "전통 장을 담그고 맛보는 발효 체험장.",
       "en": "A fermentation centre for traditional soy and paste."
-    },
-    "src": {
-      "ko": "열린관광지 목록 주소 기반 좌표",
-      "en": "Address-based from the barrier-free site list"
-    }
-  },
-  "nax1413": {
-    "desc": {
-      "ko": "옥정호 물길을 내려다보는 전망 언덕.",
-      "en": "A lookout hill over the Okjeong lake bends."
     },
     "src": {
       "ko": "열린관광지 목록 주소 기반 좌표",
@@ -29669,7 +29577,9 @@
     "src": {
       "ko": "한국관광 100선 기준 좌표",
       "en": "Korea Tourism Organization coordinates"
-    }
+    },
+    "url": "http://place.map.kakao.com/2065421924",
+    "ct": true
   },
   "nax1516": {
     "desc": {
@@ -29997,12 +29907,12 @@
   },
   "ywx7": {
     "desc": {
-      "ko": "청령포 건너편 곤충 표본관. 청령포 관람과 묶기 좋다.",
-      "en": "An insect collection across from Cheongnyeongpo, easily paired with the visit."
+      "ko": "동강생태공원 안 곤충 표본관. 동강생태정보센터와 묶어 보기 좋다.",
+      "en": "An insect collection inside Donggang Eco Park, easily paired with the Donggang Eco Information Center next door."
     },
     "src": {
-      "ko": "영월읍 청령포로 61 주소 기반 좌표 — 재검증 권장",
-      "en": "Address-based: Cheongnyeongpo-ro 61 (verify)"
+      "ko": "영월읍 동강로 716 동강생태공원 안 · 공개 자료 좌표",
+      "en": "Inside Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data"
     },
     "zh": "宁越昆虫博物馆",
     "ja": "寧越昆虫博物館"
@@ -30021,12 +29931,12 @@
   },
   "ywx9": {
     "desc": {
-      "ko": "어라연 들머리의 안내 시설. 트레킹 코스 상태와 래프팅 운항을 여기서 확인한다.",
-      "en": "The trailhead centre for Eorayeon — check path conditions and rafting operations here."
+      "ko": "동강생태공원 안의 전시관. 동강의 지형·지질과 물고기·새를 보여 주고 3D 가상 래프팅 체험관이 있다.",
+      "en": "An exhibition hall in Donggang Eco Park on the river's landforms, fish and birds, with a 3D virtual rafting ride."
     },
     "src": {
-      "ko": "영월읍 거운리 주소 기반 좌표 — 재검증 권장",
-      "en": "Address-based: Geoun-ri (verify)"
+      "ko": "영월읍 동강로 716 동강생태공원 · 공개 자료 좌표 — 재검증 권장",
+      "en": "Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data (verify)"
     },
     "zh": "东江生态信息中心",
     "ja": "東江生態情報センター"
@@ -32277,8 +32187,8 @@
       "en": "A single tree in open field, just below Saebyeol Oreum."
     },
     "src": {
-      "ko": "제주시 애월읍 봉성리 주소 기반 좌표",
-      "en": "Address-based: 제주시 애월읍 봉성리"
+      "ko": "제주시 한림읍 금악리 · 광산로 길 안내 기준 대략 위치 (반경 300m)",
+      "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location from road directions (300 m radius)"
     },
     "zh": "晓星岳独木",
     "ja": "セビョルオルムの一本木"
@@ -33258,15 +33168,6 @@
       "en": "Google geocoding: 35 Centumnam-daero, Haeundae-gu"
     }
   },
-  "ctmc9abb537": {
-    "desc": {
-      "ko": "효를 주제로 한 뿌리공원과 효문화진흥원 일대.",
-      "en": "Ppuri Park and the Hyo Culture Center, a park themed on filial piety."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
   "ctmde0a88d5": {
     "desc": {
       "ko": "대청댐 전망과 물 전시가 있는 홍보관.",
@@ -33407,15 +33308,6 @@
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
     }
   },
-  "ctmc1225c3e": {
-    "desc": {
-      "ko": "신정호 둘레 수변 산책길과 정원.",
-      "en": "Lakeside walking paths and gardens around Sinjeongho Lake."
-    },
-    "src": {
-      "ko": "시티투어 경유지(3개 노선) · 주소 기준 좌표"
-    }
-  },
   "ctm2daed0c7": {
     "desc": {
       "ko": "음봉면 온천 단지.",
@@ -33461,15 +33353,6 @@
       "ko": "시티투어 경유지(3개 노선) · 주소 기준 좌표"
     }
   },
-  "ctm79d8d2f1": {
-    "desc": {
-      "ko": "천일홍 축제가 열리는 꽃밭 정원.",
-      "en": "Flower farm where the globe amaranth festival is held."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
   "ctmc7a951da": {
     "desc": {
       "ko": "오성마을의 고택 복합문화공간.",
@@ -33477,15 +33360,6 @@
     },
     "src": {
       "ko": "시티투어 경유지(3개 노선) · 주소 기준 좌표"
-    }
-  },
-  "ctm468a27c7": {
-    "desc": {
-      "ko": "상관면 편백나무 숲길.",
-      "en": "Cypress forest trail in Sanggwan-myeon."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
     }
   },
   "ctm5079c8c8": {
@@ -33528,15 +33402,6 @@
     "desc": {
       "ko": "인흥마을의 고택과 능소화 돌담길.",
       "en": "Old houses and trumpet-vine stone walls of Inheung village."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
-  "ctm6ac41f30": {
-    "desc": {
-      "ko": "돌담길로 유명한 부계면 전통 마을.",
-      "en": "Traditional village in Bugye-myeon famed for its stone-wall lanes."
     },
     "src": {
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
@@ -33627,15 +33492,6 @@
     "desc": {
       "ko": "무왕 부부 능으로 전하는 백제 고분.",
       "en": "Baekje tombs said to belong to King Mu and his queen."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
-  "ctmc944883e": {
-    "desc": {
-      "ko": "북녘 땅을 마주하는 전망대.",
-      "en": "Observatory facing the land to the north."
     },
     "src": {
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
@@ -33762,15 +33618,6 @@
     "desc": {
       "ko": "의암호변 옛 어린이회관 문화공간.",
       "en": "Cultural venue in the former children's hall on Uiam Lake."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
-  "ctm1a44365c": {
-    "desc": {
-      "ko": "의암호 물레길 카누 체험.",
-      "en": "Canoe experience on the Mullegil of Uiam Lake."
     },
     "src": {
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
@@ -33929,15 +33776,6 @@
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
     }
   },
-  "ctme5d08768": {
-    "desc": {
-      "ko": "올림픽 개폐회식장 터의 기념관.",
-      "en": "Memorial hall on the site of the Olympic ceremonies stadium."
-    },
-    "src": {
-      "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
   "ctm7127f2a8": {
     "desc": {
       "ko": "청산리 전투 김좌진 장군의 생가.",
@@ -34085,15 +33923,6 @@
     },
     "src": {
       "ko": "시티투어 경유지(1개 노선) · 주소 기준 좌표"
-    }
-  },
-  "ctm7c8c30bb": {
-    "desc": {
-      "ko": "백마강 황포돛배가 뜨는 구드래 나루.",
-      "en": "Pier on the Baengma River where the yellow-sail boats depart."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
     }
   },
   "ctm62b622bb": {
@@ -34267,28 +34096,10 @@
       "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
     }
   },
-  "ctm0930aa75": {
-    "desc": {
-      "ko": "계룡산 서쪽 자락의 고찰. 오리숲길.",
-      "en": "Old temple on the west side of Gyeryongsan with its forest approach."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
-    }
-  },
   "ctme8d0383c": {
     "desc": {
       "ko": "다산길 자전거길의 옛 중앙선 간이역.",
       "en": "Former Jungang Line station on the Dasan bike path."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
-    }
-  },
-  "ctm5a1f438c": {
-    "desc": {
-      "ko": "계룡산 남쪽의 백제 사찰과 중악단.",
-      "en": "Baekje-era temple on the south side of Gyeryongsan."
     },
     "src": {
       "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
@@ -34379,15 +34190,6 @@
     "desc": {
       "ko": "여름 연꽃으로 이름난 정촌면의 옛 연못.",
       "en": "Old lotus pond in Jeongchon-myeon famed for summer blooms."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
-    }
-  },
-  "ctm7c177739": {
-    "desc": {
-      "ko": "이반성면의 도립 수목원과 산림박물관.",
-      "en": "Provincial arboretum and forest museum in Ibanseong-myeon."
     },
     "src": {
       "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
@@ -34492,15 +34294,6 @@
       "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
     }
   },
-  "ctm396d139f": {
-    "desc": {
-      "ko": "내연산 12폭포 들머리의 고찰.",
-      "en": "Old temple at the entrance to the twelve waterfalls of Naeyeonsan."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
-    }
-  },
   "ctm197f9989": {
     "desc": {
       "ko": "동백지구의 호수 산책 공원.",
@@ -34541,15 +34334,6 @@
     "desc": {
       "ko": "로봇 테마파크와 전시관.",
       "en": "Robot theme park and exhibition halls."
-    },
-    "src": {
-      "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
-    }
-  },
-  "ctmf52d1536": {
-    "desc": {
-      "ko": "태안 앞바다 고려 선박 유물 전시관.",
-      "en": "Museum of Goryeo shipwreck finds from the Taean coast."
     },
     "src": {
       "ko": "한국관광공사 연관 관광지 · 주소 기준 좌표"
@@ -35512,15 +35296,6 @@
     },
     "src": {
       "ko": "국가유산 보물 소재지(보물 3건) · 주소 기준 좌표"
-    }
-  },
-  "ctm772c865b": {
-    "desc": {
-      "ko": "보물 묘법연화경·대방광불화엄경 정원본 등 3건을 소장한 불교 박물관.",
-      "en": "A Buddhist museum holding 3 Treasures, including a Lotus Sutra and a Zhenyuan-edition Avatamsaka Sutra."
-    },
-    "src": {
-      "ko": "국가유산 보물 소재지(보물 3건) · 주소 기준 좌표 · 대략 위치"
     }
   },
   "ctme3c1200e": {
@@ -38317,15 +38092,6 @@
     "desc": {
       "ko": "보물 영월 창절사를 간직한 영월의 사찰.",
       "en": "A temple in Yeongwol that holds a Treasure-designated heritage object."
-    },
-    "src": {
-      "ko": "국가유산 보물 소재지(보물 1건) · 주소 기준 좌표"
-    }
-  },
-  "ctma9af0303": {
-    "desc": {
-      "ko": "보물 영월 흥녕사지 징효대사탑비가 남아 있는 영월의 옛 절터.",
-      "en": "A former temple site in Yeongwol where a Treasure-designated stele remains."
     },
     "src": {
       "ko": "국가유산 보물 소재지(보물 1건) · 주소 기준 좌표"
@@ -42716,8 +42482,8 @@
   },
   "ctm8beb23f0": {
     "desc": {
-      "ko": "불당동에 있는 천안시의 공립 미술관이다.",
-      "en": "Cheonan's municipal art museum in Buldang-dong."
+      "ko": "동남구 성남면 천안예술의전당 안에 있는 천안시의 공립 미술관이다.",
+      "en": "Cheonan's municipal art museum inside the Cheonan Arts Center in Seongnam-myeon, Dongnam-gu."
     },
     "src": {
       "ko": "미술관 · 주소 기준 좌표 · 대략 위치"
@@ -43780,15 +43546,6 @@
     "desc": {
       "ko": "대천항 입구의 상설 수산시장으로 1층에서 활어·조개를, 2층 식당에서 회를 맛볼 수 있다.",
       "en": "A permanent seafood market at the entrance of Daecheon Port, with live fish and shellfish stalls below and restaurants upstairs."
-    },
-    "src": {
-      "ko": "전통시장 · 주소 기준 좌표 · 대략 위치"
-    }
-  },
-  "ctme26e0cbe": {
-    "desc": {
-      "ko": "1956년 동부시장으로 문을 연 충남 서북부 최대 규모의 전통시장이다.",
-      "en": "Opened in 1956 as Dongbu Market, the largest traditional market in northwestern Chungnam."
     },
     "src": {
       "ko": "전통시장 · 주소 기준 좌표 · 대략 위치"
@@ -49673,8 +49430,8 @@
   },
   "ctm6d0240cd": {
     "desc": {
-      "ko": "문무대왕면에 있는 어린이 체험 시설로 놀이와 자연 체험 공간을 갖추고 있다.",
-      "en": "A children's experience facility in Munmudaewang-myeon with play and nature-experience spaces."
+      "ko": "울산 동구 대왕암공원에 있는 어린이 체험 시설로 놀이와 자연 체험 공간을 갖추고 있다.",
+      "en": "A children's experience facility in Daewangam Park, Dong-gu, Ulsan, with play and nature-experience spaces."
     },
     "src": {
       "ko": "인기 관광지(방문 집중률) 명단 · 주소 기준 대략 위치"

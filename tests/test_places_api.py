@@ -17,7 +17,7 @@ except ImportError:          # fastapi·httpx2 가 없는 환경
 
 from pipeline import common
 
-CTM_ID = "ctmc9abb537"      # 효월드(뿌리공원), 추가 장소. 체류시간이 있어 일정에 들어간다
+CTM_ID = "ctm01279793"      # 사비나미술관, 추가 장소. 체류시간이 있어 일정에 들어간다
 
 
 @unittest.skipIf(api is None, "fastapi 가 없다(pip install -r requirements-api.txt httpx2)")

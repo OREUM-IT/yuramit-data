@@ -1,28 +1,51 @@
 drop,keep,reason,source,decidedAt
 bcx30,nax765,이름 혼용: 부산 아난티 · 힐튼 해안 = 아난티 코브(같은 주소 기장해안로 268-32),web 8a0804e (scripts/data/same-places.csv),2026-10-04
 ctm05623dd5,nax132,"종포해양공원 = 여수해양공원(공식 이름, 339m)",web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctm0930aa75,nax836,Android 앱 병합(같은 장소): 갑사 → 계룡산 갑사,android 1a77e1f text-fixes.json,2026-12-03
 ctm09ca51b6,nax1097,수기 장소가 기존 연관 관광지와 같은 이름(수기 좌표 4.3km 오차),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ctm0f3dbb84,ctt344,"아산 세계꽃식물원 = 세계꽃식물원(도시 접두, 2026-10-04 재점검)",web 44381d2 (scripts/data/same-places.csv),2026-10-04
+ctm1a44365c,ro489,Android 앱 병합(같은 장소): 물레길 카누 → 춘천중도물레길,android 1a77e1f text-fixes.json,2026-12-03
+ctm396d139f,nax229,Android 앱 병합(같은 장소): 보경사 → 내연산 보경사,android 1a77e1f text-fixes.json,2026-12-03
+ctm468a27c7,ctt281,Android 앱 병합(같은 장소): 공기마을 편백숲 → 공기마을 편백나무숲,android 1a77e1f text-fixes.json,2026-12-03
 ctm50ae6d50,ctt241,수기 장소가 기존 시티투어 경유지와 같은 이름(수기 좌표 1.2km 오차),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctm5a1f438c,nax1091,Android 앱 병합(같은 장소): 신원사 → 계룡산 신원사,android 1a77e1f text-fixes.json,2026-12-03
 ctm5b499227,ctt328,수기 장소가 기존 시티투어 경유지와 같은 이름(수기 좌표 1.0km 오차),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctm6ac41f30,ctt9,Android 앱 병합(같은 장소): 한밤마을 → 군위한밤마을 돌담길,android 1a77e1f text-fixes.json,2026-12-03
 ctm71ca2f54,ro573,"완도청해진유적 = 청해진 유적(장도)(수기 좌표, 2026-10-04 재점검)",web 44381d2 (scripts/data/same-places.csv),2026-10-04
+ctm772c865b,ctm5a7aaf92,Android 앱 병합(같은 장소): 목아불교박물관 → 목아박물관,android 1a77e1f text-fixes.json,2026-12-03
+ctm79d8d2f1,nax1161,Android 앱 병합(같은 장소): 나리농원 → 양주 나리공원,android 1a77e1f text-fixes.json,2026-12-03
+ctm7c177739,nax1054,Android 앱 병합(같은 장소): 경상남도수목원 → 경남수목원,android 1a77e1f text-fixes.json,2026-12-03
+ctm7c8c30bb,nax1073,Android 앱 병합(같은 장소): 구드래 선착장 → 백마강 황포돛배,android 1a77e1f text-fixes.json,2026-12-03
 ctm9a1fa7ea,nax1074,"부여 무량사 = 무량사(수기 좌표 5km 오차, 2026-10-04 재점검)",web 44381d2 (scripts/data/same-places.csv),2026-10-04
 ctma9291249,nax862,수기 장소가 기존 장소와 같은 이름(수기 좌표 7.4km 오차),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctma9af0303,ywx6,Android 앱 병합(같은 장소): 영월 흥녕사지 → 법흥사,android 1a77e1f text-fixes.json,2026-12-03
+ctmc1225c3e,nax656,Android 앱 병합(같은 장소): 신정호 정원 → 신정호수공원,android 1a77e1f text-fixes.json,2026-12-03
+ctmc944883e,ro42,Android 앱 병합(같은 장소): 강화평화전망대 → 강화제적봉 평화전망대,android 1a77e1f text-fixes.json,2026-12-03
+ctmc9abb537,nax22,Android 앱 병합(같은 장소): 효월드(뿌리공원) → 뿌리공원,android 1a77e1f text-fixes.json,2026-12-03
+ctme26e0cbe,ctt111,Android 앱 병합(같은 장소): 서산동부전통시장 → 서산동부전통시장 쌈지공원,android 1a77e1f text-fixes.json,2026-12-03
 ctme3e7cad6,ro10,이름 혼용: 하맹방해수욕장 = 맹방해변의 해수욕 구간(맹방해수욕장),web 8a0804e (scripts/data/same-places.csv),2026-10-04
+ctme5d08768,ctt283,Android 앱 병합(같은 장소): 평창동계올림픽기념관 → 2018평창동계올림픽대회 및 동계패럴림픽대회기념관,android 1a77e1f text-fixes.json,2026-12-03
 ctme6c9701c,rs119,이름 혼용: 정선랜드는 하이캐슬리조트 운영사 정선랜드(주)의 이름(같은 주소 하이원길 202). keep 이름은 place-fixes.csv에서 하이캐슬리조트로,web f29d82a (scripts/data/same-places.csv),2026-10-05
 ctme94cdb0e,ctt73,"화성융릉과건릉 = 융건릉(시티투어 수기 장소, 2026-10-04 재점검)",web fa305f8 (scripts/data/same-places.csv),2026-10-04
+ctmf52d1536,ctt234,Android 앱 병합(같은 장소): 국립태안해양유물전시관 → 태안해양유물전시관,android 1a77e1f text-fixes.json,2026-12-03
 ctmf71a4f00,ro520,이름 혼용: 선화당(보물)은 원주 강원감영 안의 건물. drop 좌표는 대략 위치,web 8a0804e (scripts/data/same-places.csv),2026-10-04
 ctmf81bd2bb,ro622,"전북특별자치도립미술관 = 전북도립미술관(시티투어 수기 장소, 2026-10-04 재점검)",web c7e7528 (scripts/data/same-places.csv),2026-10-04
+ctt132,nax1196,Android 앱 병합(같은 장소): 이천산수유마을 → 백사 산수유마을,android 1a77e1f text-fixes.json,2026-12-03
 ctt167,ctu41,오전약수관광지 = 오전약수탕(134m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctt171,nax1137,Android 앱 병합(같은 장소): 하회세계탈박물관 하회장터 → 하회세계탈박물관,android 1a77e1f text-fixes.json,2026-12-03
 ctt192,nax601,"이름 혼용: 임진각관광지 = 임진각 평화누리(300m, 100선 · 열린관광지는 keep으로)",web 8a0804e (scripts/data/same-places.csv),2026-10-04
 ctt29,nax766,대구 근대골목 = 대구중구골목투어 근대문화골목(2코스)(278m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctt317,nax656,Android 앱 병합(같은 장소): 신정호지방정원 → 신정호수공원,android 1a77e1f text-fixes.json,2026-12-03
 ctt7,bc10,부산 BIFF 광장 = BIFF광장(186m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ctt76,nax1513,Android 앱 병합(같은 장소): 제부도해상케이블카 서해랑 전곡정류장 → 제부도 해상케이블카,android 1a77e1f text-fixes.json,2026-12-03
 ctt8,bcx16,"유엔기념공원 = UN기념공원 안내소(114m, 시티투어 경유지)",web b14f332 (scripts/data/same-places.csv),2026-10-04
 ctu62,nax831,수통골 = 계룡산국립공원 수통골(121m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ctu65,nax774,십리대숲 = 태화강국가정원 십리대숲(98m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 jdx50,jd2,이름 혼용: 김녕성세기해변 = 김녕해수욕장(같은 주소 구좌읍 김녕리),web 8a0804e (scripts/data/same-places.csv),2026-10-04
 kdx10,kd9,이름 혼용: 서울약령시 한의약박물관은 서울한방진흥센터 안(같은 주소 약령중앙로 26),web 8a0804e (scripts/data/same-places.csv),2026-10-04
 kdx47,kdx5,이름 혼용: 인사동 문화의거리 = 인사동(같은 인사동길),web 8a0804e (scripts/data/same-places.csv),2026-10-04
+nax1411,ro546,Android 앱 병합(같은 장소): 충주 세계무술공원 → 충주탄금공원(구 세계무술공원),android 1a77e1f text-fixes.json,2026-12-03
+nax1413,ro889,Android 앱 병합(같은 장소): 옥정호 외얏날 → 옥정호 붕어섬생태공원,android 1a77e1f text-fixes.json,2026-12-03
 nax451,ctt258,이름 혼용: 장항송림산림욕장은 2021년 장항송림자연휴양림으로 이름이 바뀜,web 8a0804e (scripts/data/same-places.csv),2026-10-04
 nax701,kdx26,같은 이름 서울숲(3m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 nax773,gjx8,경주 양남 주상절리 = 양남 주상절리 파도소리길(107m),web b14f332 (scripts/data/same-places.csv),2026-10-04
@@ -31,6 +54,7 @@ nax893,yw1,청령포 = 청령포 관음송(44m),web b14f332 (scripts/data/same-p
 nax952,ro722,이름 혼용: 진해루는 진해루해변공원 안(진해구 진희로 142). drop 좌표(웅천동로 21)는 4km 어긋남,web 8a0804e (scripts/data/same-places.csv),2026-10-04
 ro106,ywx1,"고씨굴 = 영월 고씨굴(1.9km, 입구 · 매표소 차이)",web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro11,nax628,삼척해수욕장 = 삼척해변(74m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ro110,nax1090,Android 앱 병합(같은 장소): 대한불교조계종 동학사 → 계룡산 동학사,android 1a77e1f text-fixes.json,2026-12-03
 ro121,nax193,무의도 하나개해수욕장 = 하나개해수욕장(55m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro122,nax1097,"공주 유구색동수국정원 = 유구색동수국정원(도시 접두, 2026-10-04 재점검)",web 44381d2 (scripts/data/same-places.csv),2026-10-04
 ro127,bcx6,흥국사·황령산 전망대 = 황령산전망쉼터(104m),web b14f332 (scripts/data/same-places.csv),2026-10-04
@@ -55,6 +79,7 @@ ro245,nax116,덕진공원 = 전주덕진공원(78m),web b14f332 (scripts/data/sa
 ro246,nax137,달아공원 = 통영달아공원 달아전망대(72m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro247,nax151,철원 노동당사 = 노동당사(3m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro248,nax149,고석정 = 고석정국민관광지(151m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ro251,nax217,Android 앱 병합(같은 장소): 국립해양유산연구소 → 국립해양유물전시관,android 1a77e1f text-fixes.json,2026-12-03
 ro258,nax674,밀양 얼음골 = 얼음골(243m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro261,jdx5,사려니숲길 = 한라산둘레길 사려니숲길(1.6km),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro278,nax409,우수영관광지 = 우수영국민관광지(27m),web b14f332 (scripts/data/same-places.csv),2026-10-04
@@ -66,12 +91,15 @@ ro346,nax34,레일바이크 (구절리~아우라지) = 정선레일바이크(202
 ro35,nax184,강화 전등사 = 전등사(44m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro355,nax504,사천 항공우주박물관 = 항공우주박물관(36m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro360,nax273,무령왕릉과 왕릉원 = 공주 무령왕릉과 왕릉원(13m),web b14f332 (scripts/data/same-places.csv),2026-10-04
+ro361,nax959,Android 앱 병합(같은 장소): 마금산원탕보양온천 → 마금산온천,android 1a77e1f text-fixes.json,2026-12-03
 ro365,nax1094,"공주 석장리박물관 = 석장리박물관(도시 접두, 2026-10-04 재점검)",web 44381d2 (scripts/data/same-places.csv),2026-10-04
 ro393,nax747,육백마지기 = 청옥산 육백마지기농장(238m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro4,bc4,광안리해변 · 광안대교 = 광안리해수욕장(27m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro49,kd4,"남산서울타워 = YTN서울타워(7m, N서울타워)",web b14f332 (scripts/data/same-places.csv),2026-10-04
+ro509,nax1231,Android 앱 병합(같은 장소): 넓은들 학원농장 → 학원농장 청보리밭,android 1a77e1f text-fixes.json,2026-12-03
 ro576,nax616,이천 테르메덴 = 테르메덴(42m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro620,nax108,이름 혼용: 수성유원지 = 수성못 일대(130m),web 8a0804e (scripts/data/same-places.csv),2026-10-04
+ro639,nax953,Android 앱 병합(같은 장소): 안민고개 벚꽃길 → 안민고개 전망대,android 1a77e1f text-fixes.json,2026-12-03
 ro64,nax671,명사십리해수욕장 = 신지명사십리해수욕장(339m),web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro657,nax425,"미륵사지 = 미륵사지석탑(186m, 사지 안 석탑)",web b14f332 (scripts/data/same-places.csv),2026-10-04
 ro659,nax608,고양 행주산성 = 행주산성(76m),web b14f332 (scripts/data/same-places.csv),2026-10-04

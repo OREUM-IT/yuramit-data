@@ -81,8 +81,8 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 
 | 파일 | 내용 | 쓰는 곳 |
 |---|---|---|
-| `places.json` | 장소 정본 v2: 원장 4,987행(active 4,855 · merged 90 · removed 42) | 백엔드 `/api/v1/places` 중계 (active 만, DB 적재 안 함) |
-| `place-aliases.json` · `places.manifest.json` | 합친 id → 남긴 id 90쌍 · 입력·산출 해시와 수 | API · 소비자 `DATA_VERSION.json` |
+| `places.json` | 장소 정본 v2: 원장 4,987행(active 4,827 · merged 118 · removed 42) | 백엔드 `/api/v1/places` 중계 (active 만, DB 적재 안 함) |
+| `place-aliases.json` · `places.manifest.json` | 합친 id → 남긴 id 118쌍 · 입력·산출 해시와 수 | API · 소비자 `DATA_VERSION.json` |
 | `web/*` · `analytics/*` | 웹·analytics 형식 장소 파일 | 웹 `pull-places`(6단계) · analytics `pull_places`(7단계) |
 | `datalab.json` | 지역×테마 강도 지수(TFI) 6개 지역 | 추천 가중치 |
 | `categories.json` | TourAPI 공식 분류 재분류 결과 | 카테고리 교정 |
@@ -107,7 +107,7 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 
 | | 상태 |
 |---|---|
-| 장소 정본 | 원장 4,987행 = active 4,855 + merged 90 + removed 42 (웹 전체 이력, `places/seed.json`) |
+| 장소 정본 | 원장 4,987행 = active 4,827 + merged 118 + removed 42 (시작값 4,855 + 90 + 42 는 웹 전체 이력 `places/seed.json`, 8단계에서 Android 앱 병합 28쌍) |
 | 데이터랩 TFI | 경주·거제·서울·제주·부산·영월 6개 지역 |
 | 앱 ↔ 데이터랩 검증 | 매칭률 47%, 순위상관 평균 +0.37 |
 | 체류시간 검증 | 123개 지역 |
@@ -117,7 +117,10 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 
 - 앱이 새로 넣은 1,938곳과 수기 추가 1,824곳의 TourAPI 재분류 (일일 호출 한도 1,000회라
   하루로는 안 된다). 이 장소들은 `catSource` 가 `app`·`manual` 이고 적어 둔 분류를 그대로 쓴다
-- Android 앱의 좌표·문구 고침 흡수(8단계). 지금 `places/fixes.csv` 에는 웹 고침만 있다
+- 좌표가 바뀐 장소의 `signgu` 재계산. 8단계에서 Android 좌표 1,207곳을 받았지만 `signgu`(카카오
+  coord2RegionCode 값)는 도시를 바꾼 2곳만 고쳤다. 나머지는 키가 있는 곳에서 다시 계산해야 한다
+- Android 앱 고침 중 웹 전용 층(9단계 웹 PR)과 장소가 아닌 위치 레코드(12단계). 판정은
+  `places/review/android-fixes.csv`·`android-text-fixes.csv` 에 있다
 
 ## 테스트
 
@@ -136,14 +139,19 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 | 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
 | TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
 | 웹(yuramit-frontend) 공개 데이터 | `places/` 시작값(장소 값·수기 표·공식 명단·고침 근거) | 공개 저장소의 공개 값만 옮겼다(`places/seed.json`) |
-| Overture Maps Foundation | 장소 좌표 고침의 근거 요약(`places/fixes.csv` 의 `evidence`). **4단계 시작값에는 Overture 근거가 없다** — Android 고침을 흡수하는 8단계에서 처음 생긴다 | 아래 참고 |
+| Overture Maps Foundation | 장소 좌표 고침의 근거 요약(`places/fixes.csv` 의 `evidence`). 8단계에서 흡수한 Android 좌표 고침 중 Overture 장소 데이터(places 테마, 릴리스 2026-09-23.1)와 대조한 고침 1,192행 | 아래 참고 |
 
-**Overture Maps.** 좌표 고침 근거(`evidence`)가 Overture 장소 데이터와 대조한 결과를
+**Overture Maps.** © Overture Maps Foundation, https://overturemaps.org — places 테마
+2026-09-23.1. 이 레포에는 Overture 데이터 자체(장소명·주소·좌표 원본)가 없고, 고침 행에 "Overture 와
+대조했다" 는 사실과 URL 만 있다. 고친 좌표 값은 Android 점검이 여러 근거(행정동 경계·Google 지도·
+웹 검색)로 정한 값이다.
+
+좌표 고침 근거(`evidence`)가 Overture 장소 데이터와 대조한 결과를
 가리키면 "Overture Maps Foundation 장소 데이터와 대조" 처럼 출처를 밝히고 URL
 (https://overturemaps.org)을 단다. Overture 장소명·주소 원문은 옮기지 않고 요약만
 적는다(CLAUDE.md 1번). Overture 데이터는 테마마다 라이선스가 다르다(CDLA-Permissive-2.0,
-ODbL 등). **어느 라이선스와 표기 문구가 적용되는지는 아직 확인하지 않았다** —
-`places/` 에 Overture 근거를 처음 넣기 전에 확인하고 이 절을 고친다(후속 과제: Overture
+ODbL 등). **어느 라이선스와 표기 문구가 적용되는지는 아직 확인하지 않았다** — 8단계에서
+위 표기로 먼저 넣었고, 확인 결과에 따라 이 절과 표기 문구를 고친다(후속 과제: Overture
 라이선스 확인). Overture 를 근거로 쓴 고침 행은 `source` 에 `overture <release>`(예: 2026-09-23.1)를,
 `evidence` 에 요약과 URL 을 적고, `places.manifest.json` 의 `externalSources` 에 릴리스를 더한다.
 

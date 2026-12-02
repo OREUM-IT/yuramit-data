@@ -8,7 +8,7 @@
 ## places.json — 장소 정본 (v2)
 
 `make places`(pipeline/place_build.py)가 장소 정본 입력(`places/`)에서 만든다. **v2 는 id 원장의
-모든 행을 담는다**: 지금 장소(active 4,855)와 같은 곳으로 합친 id(merged 90), 뺀 장소(removed 42),
+모든 행을 담는다**: 지금 장소(active 4,827)와 같은 곳으로 합친 id(merged 118), 뺀 장소(removed 42),
 합계 4,987행. 합치거나 뺀 행은 마지막으로 배포된 자기 값을 그대로 보관한다.
 `count` 는 **active 수**다. 백엔드는 DB에 적재하지 않고 `GET /v1/places` 응답을 `/api/v1/places` 로
 중계한다 — **`/v1/places` 는 active 만 돌려준다.**
@@ -21,7 +21,7 @@ v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 �
 ```json
 {
   "schemaVersion": 2,
-  "count": 4855,
+  "count": 4827,
   "places": [
     {
       "id": "gj2",
@@ -132,7 +132,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 
 ### place-aliases.json · places.manifest.json
 
-- `place-aliases.json`: `{drop: keep}` (90쌍, drop 순). 웹 `place-aliases.json` 과 같은 바이트
+- `place-aliases.json`: `{drop: keep}` (118쌍 = 웹 90 + Android 앱 병합 28, drop 순). 웹 투영 `web/planner/place-aliases.json` 과 같은 바이트
 - `places.manifest.json`: `inputsSha`(입력 파일 sha256 을 경로 순으로 합쳐 다시 sha256 — 빌드의
   정체성), `inputs`, `files{path: {sha256, rows}}`, `seed`(시작값 커밋), `counts`,
   `externalSources`, `generatedAt`. 소비자는 받은 태그·커밋과 이 값으로 `DATA_VERSION.json` 을 쓴다
@@ -160,7 +160,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 - 교정 규모: 재분류를 돌린 시점의 1,171곳 중 918곳 TourAPI 매칭 · 287곳이 변경 대상 · 그중
   **173곳만 반영**했다. 나머지는 신뢰도가 낮거나 계통 오류(숙박시설
   오매칭·먹자골목)가 있어 보류했다 — `reports/reclassify.md` 참고
-- **active 4,855곳의 `catSource` 는 `app` 2,861곳 · `manual` 1,824곳 · `tourapi` 170곳이다**
+- **active 4,827곳의 `catSource` 는 `app` 2,850곳 · `manual` 1,807곳 · `tourapi` 170곳이다**
   (교정 173곳 중 3곳은 합치거나 뺀 장소). 재분류 뒤에 들어온 장소는 아직 TourAPI 로 조회하지
   않았다. 일일 호출 한도가 1,000회라 하루에 다 못 돌린다. 적어 둔 분류를 그대로 쓴다
 - **`order` 로 정렬한다.** 이름순으로 다시 정렬하면 한국어와 영어에서 순서가
@@ -168,11 +168,11 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
   무관하게 맞추려면 `order` 오름차순을 쓰고, 목록 번호를 보여줘야 하면
   `listNo` 를 쓴다
 - **`popRank` 로 정렬하지 말 것.** 데이터랩을 받아 둔 6개 지역에만 있어서
-  active 4,855곳 중 173곳(3.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
+  active 4,827곳 중 173곳(3.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
   한 덩어리로 뒤에 밀려, 사실상 "데이터랩에 있나 없나"로 목록이 갈린다.
   **화면에는 `데이터랩 인기 3위` 같은 배지로 붙인다.** 지역 CSV 를 더 받으면
   한 지역당 18~44곳씩 는다
-- **전체 응답이 약 6MB 다**(active 4,855곳). `GET /v1/places` 는 `region` 으로 거르거나
+- **전체 응답이 약 6MB 다**(active 4,827곳). `GET /v1/places` 는 `region` 으로 거르거나
   `offset`·`limit` 으로 나눠 받는다. `count` 는 거른 뒤의 전체 수이고
   `places` 는 그중 잘라 보낸 조각이다
 - **`stayMin` 은 추정값이다.** 고유값이 21개뿐이고 99.9%가 10분 배수라,

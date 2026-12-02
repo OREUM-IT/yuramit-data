@@ -171,13 +171,29 @@ class MergeToolTest(unittest.TestCase):
         groups = {}
         for a in self.inp["allow"]["coord-duplicates"]:
             groups.setdefault(a["group"], []).append(a["id"])
-        for size in (3, 2):
-            g, ids = next((g, v) for g, v in sorted(groups.items()) if len(v) == size)
-            inp = copy.deepcopy(self.inp)
-            out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
-            left = [a["id"] for a in out["coordDuplicates"] if a["group"] == g]
-            self.assertEqual(left, [i for i in ids if i != ids[1]] if size > 2 else [])
-            self.assert_builds(inp, out)
+        g, ids = next((g, v) for g, v in sorted(groups.items()) if len(v) == 2)
+        # 2곳 묶음: 합치면 혼자 남은 묶음은 지운다
+        inp = copy.deepcopy(self.inp)
+        out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
+        self.assertEqual([a["id"] for a in out["coordDuplicates"] if a["group"] == g], [])
+        self.assert_builds(inp, out)
+        # 3곳 묶음(8단계에서 실제 3곳 묶음은 모두 합쳐졌다): 같은 권역의 셋째 장소를 같은 점으로
+        # 옮겨 묶음을 만든 뒤 합치면 drop 만 빠진다
+        inp = copy.deepcopy(self.inp)
+        rows = place_build.build(inp)
+        by = {r["id"]: r for r in rows}
+        grouped = {i for v in groups.values() for i in v}
+        third = next(r for r in rows if r["status"] == "active" and r["id"] not in grouped
+                     and r["macro"] == by[ids[0]]["macro"] and r["locKo"] == r["pickCity"])
+        spot = {"lat": by[ids[0]]["lat"], "lng": by[ids[0]]["lng"]}
+        inp["fixes"].append(fix.make_fix(rows, inp["fixes"], third["id"], "coord", spot, "시험",
+                                         "시험 · https://example.org", "accepted"))
+        inp["allow"]["coord-duplicates"].append({"group": g, "id": third["id"], "reason": "시험"})
+        self.assertIsNone(place_build.validate(inp))
+        out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
+        left = [a["id"] for a in out["coordDuplicates"] if a["group"] == g]
+        self.assertEqual(left, [ids[0], third["id"]])
+        self.assert_builds(inp, out)
 
     def test_nothing_is_written_when_result_fails(self):
         """합친 결과가 불변식을 통과하지 못하면 plan 은 멈추고 main 은 places/ 에 쓰지 않는다."""
@@ -237,7 +253,9 @@ class AddToolTest(unittest.TestCase):
         self.assertEqual(self.judge(ko="x", placeId="nax701"), ("기존(핀)", "kdx26"))
         self.assertEqual(self.judge(ko="x", placeId="nax40")[0], "오류")
         self.assertEqual(self.judge(ko="x", placeId="nope1")[0], "오류")
-        self.assertEqual(self.judge(region="대전", ko="효월드(뿌리공원)"), ("기존(id)", "ctmc9abb537"))
+        self.assertEqual(self.judge(region="서울", ko="사비나미술관"), ("기존(id)", "ctm01279793"))
+        # 계산한 id 가 실제로 합친 id(8단계 Android 앱 병합 ctmc9abb537 → nax22)면 남긴 장소
+        self.assertEqual(self.judge(region="대전", ko="효월드(뿌리공원)"), ("기존(별칭)", "nax22"))
         # 계산한 id 가 합친 id 면 남긴 장소(별칭), 같은 도시·이름의 뺀 장소면 묘비. 가짜 행으로 본다
         name = "판정 순서 시험 장소"
         cid = pm.manual_id("경주", name)
