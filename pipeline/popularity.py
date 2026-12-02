@@ -6,8 +6,8 @@
 산출: data/derived/popularity.json  — {장소id: 순위}
 
 **이건 정렬 키가 아니라 배지용이다.** 데이터랩을 받아 둔 지역만 순위가 있어서
-앱 장소 3,109곳 중 200여 곳에만 값이 붙는다. 이걸로 목록을 정렬하면 나머지
-93%가 "순위 없음" 하나로 뭉뚱그려져 뒤로 밀린다. 화면에 "데이터랩 인기 3위"
+앱 장소 3,109곳 중 173곳(5.6%)에만 값이 붙는다. 이걸로 목록을 정렬하면 나머지
+94%가 "순위 없음" 하나로 뭉뚱그려져 뒤로 밀린다. 화면에 "데이터랩 인기 3위"
 같은 배지를 다는 데만 쓴다.
 
 지역 CSV를 더 받을수록 커버리지가 는다(한 지역당 20~56곳). 받은 만큼만
@@ -15,6 +15,10 @@
 
 산출물은 커밋한다 — 원본 CSV 는 재배포할 수 없어서(CLAUDE.md 1번) 이 결과가
 없으면 다른 사람이 받은 데이터랩 없이는 다시 만들 수 없다.
+
+**그래서 원본이 없으면 아무것도 쓰지 않고 멈춘다(종료 코드 1).** 새로 클론한
+곳에는 원본이 없다. 예전에는 이때 빈 ranks 로 popularity.json 을 덮어썼고,
+`make all` 에서 뒤이어 도는 places 가 popRank 173곳을 전부 지웠다.
 """
 import json
 import os
@@ -55,21 +59,41 @@ def ranks():
     return out, per_region
 
 
+def source_regions():
+    """'인기관광지_전체.csv' 를 받아 둔 지역들. 비어 있으면 순위를 매길 원본이 없다."""
+    return [region for region, region_raw in datalab_regions()
+            if datalab_rows(region_raw, SRC)]
+
+
 def main():
+    # 원본부터 확인한다. 이 검사보다 앞에서는 아무 파일도 쓰지 않는다.
+    if not source_regions():
+        sys.exit(f"데이터랩 원본 '{SRC}' 이 data/datalab_raw/ 에 없습니다.\n"
+                 "  popularity.json 은 그대로 두고 멈춥니다 — 빈 순위로 덮어쓰면"
+                 " popRank 배지가 전부 사라집니다.\n"
+                 "  원본은 커밋하지 않으므로(CLAUDE.md 1번) 새로 클론한 곳에는 없습니다."
+                 " 받는 법: data/datalab_raw/README.md")
+
     total = len(extract())
     out, per_region = ranks()
-    os.makedirs(DERIVED, exist_ok=True)
-    dst = os.path.join(DERIVED, "popularity.json")
-    json.dump({"source": f"한국관광 데이터랩 {SRC}", "count": len(out),
-               "ranks": dict(sorted(out.items(), key=lambda kv: kv[1]))},
-              open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
     for region, n in sorted(per_region.items()):
         print(f"  {region:<6} 순위 붙은 장소 {n:>3}곳")
-    print(f"\n장소 {total}곳 중 {len(out)}곳에 순위 ({len(out) / total * 100:.1f}%)")
     if not out:
-        print("  ⚠️ 데이터랩 다운로드가 없습니다. data/datalab_raw/README.md 참고.\n"
-              "     popularity.json 을 비운 채 커밋하지 마세요 — 배지가 전부 사라집니다.")
+        sys.exit(f"원본은 있지만 앱 장소와 맞은 순위가 하나도 없습니다(장소 {total}곳).\n"
+                 "  popularity.json 은 그대로 두고 멈춥니다. 지역명 변환"
+                 "(data/mapping/regions.csv)과 앱 레포 경로(APP_REPO)를 확인하세요.")
+
+    os.makedirs(DERIVED, exist_ok=True)
+    dst = os.path.join(DERIVED, "popularity.json")
+    # 임시 파일에 다 쓴 뒤 바꿔 끼운다. 중간에 끊겨도 커밋된 파일이 반쪽이 되지 않는다.
+    tmp = dst + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"source": f"한국관광 데이터랩 {SRC}", "count": len(out),
+                   "ranks": dict(sorted(out.items(), key=lambda kv: kv[1]))},
+                  f, ensure_ascii=False, indent=1)
+    os.replace(tmp, dst)
+
+    print(f"\n장소 {total}곳 중 {len(out)}곳에 순위 ({len(out) / total * 100:.1f}%)")
     print(f"완료 → {dst}")
 
 
