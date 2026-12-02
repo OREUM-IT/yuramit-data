@@ -89,8 +89,12 @@ def rekey_cell(cell, drop, keep):
     return " ".join(new)
 
 
-def plan(inp, keep_id, drop_id, reason, source, date):
-    """합치기 결과(새 master·aliases·fixes·details·lists). 잘못된 요청이면 ValueError."""
+def plan(inp, keep_id, drop_id, reason, source, date, check=True):
+    """합치기 결과(새 master·aliases·fixes·details·lists). 잘못된 요청이면 ValueError.
+
+    check=False 는 여러 쌍을 잇달아 합치는 도구(place_tools.android)가 쓴다. 중간 상태는 검사하지
+    않고, 부른 쪽이 마지막에 한 번 place_build.validate 를 돌려야 한다.
+    """
     by = {r["id"]: r for r in inp["master"]}
     keep, drop = by.get(keep_id), by.get(drop_id)
     if keep is None or drop is None:
@@ -118,14 +122,15 @@ def plan(inp, keep_id, drop_id, reason, source, date):
                       "was": {k: cur[keep_id][k] for k in new}, "set": new,
                       "source": f"merge {drop_id}", "evidence": f"{drop_id} 를 합치며 옮긴 값: {reason}",
                       "precision": "", "status": "accepted", "decidedBy": "merge",
-                      "decidedAt": date})
+                      "decidedAt": date, "review": ""})
     details = dict(inp["details"])
     details[keep_id] = merge_detail(details.get(keep_id), details.get(drop_id))
     fixes.append({"fixId": max((f["fixId"] for f in fixes), default=0) + 1,
                   "id": drop_id, "field": "status", "was": {"status": "active"},
                   "set": {"status": "merged"}, "source": f"merge → {keep_id}",
                   "evidence": f"{keep_id} 로 합쳤다: {reason}", "precision": "",
-                  "status": "history", "decidedBy": "merge", "decidedAt": date})
+                  "status": "history", "decidedBy": "merge", "decidedAt": date,
+                  "review": ""})
     lists = {}
     for name, rows_ in inp["lists"].items():
         new_rows = []
@@ -147,7 +152,7 @@ def plan(inp, keep_id, drop_id, reason, source, date):
     dups = [a for a in dups if size[a["group"]] > 1]       # 혼자 남은 묶음은 묶음이 아니다
     out = {"master": master, "aliases": aliases, "fixes": fixes, "details": details,
            "lists": lists, "coordDuplicates": dups}
-    problem = place_build.validate(applied(inp, out))
+    problem = place_build.validate(applied(inp, out)) if check else None
     if problem:
         raise ValueError(f"합친 결과가 빌드·불변식을 통과하지 못해 쓰지 않습니다.\n{problem}")
     return out

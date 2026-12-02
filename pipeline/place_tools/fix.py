@@ -64,7 +64,7 @@ def make_fix(rows, fixes, pid, field, new, source, evidence, status="pending",
     return {"fixId": max((f["fixId"] for f in fixes), default=0) + 1, "id": pid,
             "field": field, "was": was, "set": new, "source": source.strip(),
             "evidence": evidence.strip(), "precision": precision, "status": status,
-            "decidedBy": by, "decidedAt": date or today()}
+            "decidedBy": by, "decidedAt": date or today(), "review": ""}
 
 
 def main(argv=None):
