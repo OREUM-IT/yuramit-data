@@ -150,7 +150,7 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 | 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
 | TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
 | 웹(yuramit-frontend) 공개 데이터 | `places/` 시작값(장소 값·수기 표·공식 명단·고침 근거) | 공개 저장소의 공개 값만 옮겼다(`places/seed.json`) |
-| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다 | 아래 참고. CDLA-Permissive-2.0 · Apache-2.0 — `NOTICE`, `LICENSES/` |
+| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 같은 좌표를 옮겨 적은 판정표 `places/review/android-fixes.csv` 의 `setLat`·`setLng`·`coord-over-1km.csv` 의 `androidLat`·`androidLng`·`kakaoAndroid`·`bed0775-13.csv` 의 `androidLat`·`androidLng`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다 | 아래 참고. CDLA-Permissive-2.0 · Apache-2.0 — `NOTICE`, `LICENSES/` |
 
 **Overture Maps.** © Overture Maps Foundation, https://overturemaps.org — places 테마
 2026-09-23.1. 8단계에서 흡수한 Android 좌표 고침 1,207행 중 1,192행이 Overture 를 근거로 썼다.
@@ -158,7 +158,9 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 - **좌표를 그대로 쓴 693행**: 고친 좌표가 Overture 장소 점 좌표 그 자체다(Android 자동 확인
   '제안점 0m 안에 Overture …' 680행, 근거 글에 적힌 Overture 점 좌표와 같은 값 13행).
   `source` 끝이 `overture 2026-09-23.1 point`, `evidence` 는 "좌표는 Overture Maps Foundation 장소 점
-  (places 2026-09-23.1) 그대로" 와 URL 이다. 이 좌표는 공개 레포의 `places/fixes.csv` 와
+  (places 2026-09-23.1) 그대로" 와 URL 이다. 이 좌표는 공개 레포의 `places/fixes.csv`(`set`, `evidence` 의
+  카카오맵 링크), 판정표 `places/review/android-fixes.csv`(`setLat`·`setLng`)·`coord-over-1km.csv`
+  (`androidLat`·`androidLng`·`kakaoAndroid`)·`bed0775-13.csv`(`androidLat`·`androidLng`), 그리고
   `data/derived/`(places.json·웹·analytics 투영)로 다시 배포된다
 - **대조만 한 499행**: 고친 좌표가 Overture 점 좌표와 같지 않다. 주소·행정동 경계·지도·웹 검색 같은
   근거로 정한 좌표를 Overture 장소와 견줘 확인했다(자동 확인 '제안점 N m 안' 35행처럼 Overture 점에서
@@ -179,7 +181,8 @@ Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)�
 라이선스를 모두 적는다(사용자 결정 2026-12-03).
 
 - 표기는 레포 루트 `NOTICE` 에 있다: 저작권 표기, 테마·릴리스, 가져온 것(좌표 값만. 이름·주소·카테고리
-  없음), 바꾼 것(2026-12-03 에 좌표를 `places/fixes.csv` 와 `data/derived/` 산출물에 흡수), 라이선스 이름과 URL
+  없음), 그 좌표가 들어 있는 파일(`places/fixes.csv`, 위 판정표 세 개, `data/derived/` 산출물), 바꾼 것
+  (2026-12-03 에 좌표를 `places/fixes.csv` 와 `data/derived/` 산출물에 흡수), 라이선스 이름과 URL
 - 라이선스 전문은 `LICENSES/CDLA-Permissive-2.0.txt`(SPDX license-list-data 원문)와
   `LICENSES/Apache-2.0.txt`(apache.org 원문)에 그대로 둔다. CDLA-Permissive-2.0 은 데이터를 공유할 때
   이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)

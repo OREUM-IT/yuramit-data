@@ -245,6 +245,33 @@ class AbsorbedResultTest(unittest.TestCase):
             manifest = json.load(fh)
         self.assertEqual(manifest["externalSources"]["overture"], src)
 
+    def test_notice_names_every_file_with_overture_points(self):
+        """Overture 장소 점 좌표(위도·경도 한 쌍이 한 줄에)가 들어 있는 places/·data/mapping/ 파일은 NOTICE 가
+        모두 이름으로 적는다(data/derived/ 산출물은 폴더로 적는다)."""
+        lngs = {}
+        for f in self.android:
+            if f["field"] == "coord" and f["status"] in pm.APPLIED and f["source"].endswith(" point"):
+                lngs.setdefault(pm.json_number(f["set"]["lat"]), set()).add(
+                    pm.json_number(f["set"]["lng"]))
+        num = re.compile(r"(?<![\d.])\d{2,3}\.\d+")
+        found = set()
+        for base in ("places", os.path.join("data", "mapping")):
+            for dirpath, _, names in os.walk(os.path.join(pm.ROOT, base)):
+                for n in names:
+                    path = os.path.join(dirpath, n)
+                    with open(path, encoding="utf-8") as fh:
+                        for line in fh:
+                            toks = set(num.findall(line))
+                            if any(lngs.get(t, set()) & toks for t in toks):
+                                found.add(os.path.relpath(path, pm.ROOT).replace(os.sep, "/"))
+                                break
+        self.assertEqual(found, {"places/fixes.csv", "places/review/android-fixes.csv",
+                                 "places/review/coord-over-1km.csv", "places/review/bed0775-13.csv"})
+        with open(os.path.join(pm.ROOT, "NOTICE"), encoding="utf-8") as fh:
+            notice = fh.read()
+        for rel in sorted(found) + ["data/derived/"]:
+            self.assertIn(rel, notice)
+
     def test_absorbed_rows_share_the_absorb_date(self):
         """새 행의 decidedAt 은 --date 하나(2026-12-03)다. 다시 돌릴 때 같은 날짜를 주면 같은 바이트."""
         dates = {f["decidedAt"] for f in self.inp["fixes"]
