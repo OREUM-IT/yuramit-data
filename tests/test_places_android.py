@@ -15,13 +15,18 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
   - Android 좌표를 받은 장소의 좌표 근거(src = sourceKo·sourceEn)는 그 고침의 출처·정밀도를 말한다(글자 고침이
     src 를 직접 고친 5곳은 그 글 그대로). 영어(sourceEn)는 있던 곳만 바꾸고 없던 곳은 null 그대로다
+  - [불변식] 그 문구(COORD_BASIS)는 지금 좌표가 문구에 맞는 Android 좌표 고침인 곳에만 있다 — 뒤에 좌표를
+    다시 고치면 src 도 고쳐야 한다(coord_basis_problems)
+  - NOTICE 가 fixes.csv 와 같은 수를 적고, Overture 점 좌표가 든 추적 파일을 모두 이름으로 적는다
   - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
 import copy
 import json
 import os
 import re
+import subprocess
 import unittest
+from collections import Counter
 from unittest import mock
 
 from pipeline import place_build, place_model as pm
@@ -32,6 +37,35 @@ TEXT_DECISIONS = {"accepted", "merged", "details", "cities", "projection", "defe
                   "deferred-12", "translations", "held", "rejected"}
 # Android 근거 원문에만 나오는 꼴(Overture 장소명 인용·신뢰도·내부 도구 이름)
 WHY_TRACES = re.compile(r"Overture '|conf 0\.|where\.py|ov\.py|\[자동 확인|\[검증 동의")
+
+
+def coord_basis_problems(places, fixes):
+    """COORD_BASIS 문구(좌표 근거 끝 조각)가 맞지 않는 장소. 문구는 그 Android 고침의 출처(Overture 점 그대로인가)·
+    정밀도를 말하므로, 지금 좌표(coordSource)가 그 출처·정밀도의 accepted Android 좌표 고침인 곳에만 있어야 한다.
+    나중 고침(place-fix·웹)이 좌표를 바꾸고 src 를 두면 문구가 새 좌표를 잘못 설명한다(docs/pipeline.md
+    coord-over-1km.csv 항목: 좌표를 다시 고치면 src 도 고친다). 한국어 문구는 sourceKo 에만, 영어 문구는 sourceEn
+    에만 있어야 한다. places: 산출물 places.json 의 장소(id·coordSource·sourceKo·sourceEn), fixes: fixes.csv 행."""
+    fx = {str(f["fixId"]): f for f in fixes}
+    phrases = []
+    for (point, precision), (ko, en) in android.COORD_BASIS.items():
+        phrases += [("sourceKo", ko, point, precision), ("sourceEn", en, point, precision)]
+    out = []
+    for p in places:
+        f = fx.get(str(p.get("coordSource")))
+        for key in ("sourceKo", "sourceEn"):
+            text = p.get(key) or ""
+            for own, phrase, point, precision in phrases:
+                if phrase not in text:
+                    continue
+                if own != key:
+                    out.append(f"{p['id']}: {key} 에 {own} 문구 「{phrase}」")
+                elif not (f is not None and f["field"] == "coord" and f["status"] == "accepted"
+                          and f["source"].startswith("android ")
+                          and f["source"].endswith(f"overture {android.OVERTURE_RELEASE} point") == point
+                          and f["precision"] == precision):
+                    out.append(f"{p['id']}: {key} 의 「{phrase}」 가 지금 좌표(coordSource "
+                               f"{p.get('coordSource')})의 고침 출처·정밀도와 맞지 않는다 — src 를 새 좌표의 근거로 고친다")
+    return out
 
 
 class AbsorbedResultTest(unittest.TestCase):
@@ -247,24 +281,40 @@ class AbsorbedResultTest(unittest.TestCase):
 
     def test_notice_names_every_file_with_overture_points(self):
         """Overture 장소 점 좌표(위도·경도 한 쌍이 한 줄에)가 들어 있는 places/·data/mapping/ 파일은 NOTICE 가
-        모두 이름으로 적는다(data/derived/ 산출물은 폴더로 적는다)."""
+        모두 이름으로 적는다(data/derived/ 산출물은 폴더로 적는다). 이 레포가 배포하는 파일만 본다 — git 이
+        추적하는 파일(git ls-files)이라, 추적하지 않거나 무시된 파일(편집기 사본, 내려받은 원본 등)이 있어도
+        결과가 바뀌지 않는다. 글자로 읽히지 않는 파일(바이너리)은 좌표 글이 없으므로 건너뛴다."""
         lngs = {}
         for f in self.android:
             if f["field"] == "coord" and f["status"] in pm.APPLIED and f["source"].endswith(" point"):
                 lngs.setdefault(pm.json_number(f["set"]["lat"]), set()).add(
                     pm.json_number(f["set"]["lng"]))
         num = re.compile(r"(?<![\d.])\d{2,3}\.\d+")
+        r = None
+        try:
+            r = subprocess.run(["git", "-C", pm.ROOT, "ls-files", "-z", "--", "places", "data/mapping"],
+                               capture_output=True)
+        except OSError:
+            pass
+        if r is None or r.returncode != 0:
+            if os.environ.get("CI"):
+                self.fail("CI 에서 git ls-files 를 돌리지 못했다(추적 파일 목록이 없으면 NOTICE 를 대조할 수 없다)")
+            self.skipTest("git 체크아웃이 아니라 추적 파일 목록을 구할 수 없다")
         found = set()
-        for base in ("places", os.path.join("data", "mapping")):
-            for dirpath, _, names in os.walk(os.path.join(pm.ROOT, base)):
-                for n in names:
-                    path = os.path.join(dirpath, n)
-                    with open(path, encoding="utf-8") as fh:
-                        for line in fh:
-                            toks = set(num.findall(line))
-                            if any(lngs.get(t, set()) & toks for t in toks):
-                                found.add(os.path.relpath(path, pm.ROOT).replace(os.sep, "/"))
-                                break
+        for rel in sorted(filter(None, r.stdout.decode("utf-8").split("\0"))):
+            path = os.path.join(pm.ROOT, *rel.split("/"))
+            if not os.path.isfile(path):         # 지웠지만 아직 커밋하지 않은 파일
+                continue
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    lines = fh.read().splitlines()
+            except UnicodeDecodeError:
+                continue
+            for line in lines:
+                toks = set(num.findall(line))
+                if any(lngs.get(t, set()) & toks for t in toks):
+                    found.add(rel)
+                    break
         self.assertEqual(found, {"places/fixes.csv", "places/review/android-fixes.csv",
                                  "places/review/coord-over-1km.csv", "places/review/bed0775-13.csv"})
         with open(os.path.join(pm.ROOT, "NOTICE"), encoding="utf-8") as fh:
@@ -326,6 +376,63 @@ class AbsorbedResultTest(unittest.TestCase):
                 p = out[r["id"]]
                 self.assertNotIn(p["sourceKo"].split(" · ")[-1], phrases_ko, r["id"])
                 self.assertNotIn((p["sourceEn"] or "").split(" · ")[-1], phrases_en, r["id"])
+
+    def test_coord_basis_phrase_only_on_its_android_fix(self):
+        """[불변식] 산출물(places.json)의 어느 장소(상태 무관)에서든 COORD_BASIS 문구는, 지금 좌표가 그 문구의
+        출처·정밀도에 맞는 accepted Android 좌표 고침인 곳에만 있다. 뒤에 사람이 좌표를 다시 고치고(place-fix)
+        src 를 그대로 두면 여기서 걸린다(문구가 sourceKo 1,202곳·sourceEn 214곳에 있어 빈 검사가 아니다)."""
+        with open(os.path.join(pm.DERIVED, "places.json"), encoding="utf-8") as fh:
+            places = json.load(fh)["places"]
+        self.assertEqual(coord_basis_problems(places, self.inp["fixes"]), [])
+        phrases_ko = [ko for ko, _ in android.COORD_BASIS.values()]
+        phrases_en = [en for _, en in android.COORD_BASIS.values()]
+        has = lambda p, key, ps: any(s in (p[key] or "") for s in ps)
+        self.assertEqual((sum(has(p, "sourceKo", phrases_ko) for p in places),
+                          sum(has(p, "sourceEn", phrases_en) for p in places)), (1202, 214))
+
+    def test_web_fixed_coord_basis_counts(self):
+        """지금 좌표가 웹 고침(seeded)인 active 265곳의 「좌표 기준」 끝 조각(docs/pipeline.md·contract.md 가 적은 수).
+        183곳은 웹이 좌표를 고치며 바꿔 쓴 근거(위키백과·공개 자료·관광공사 좌표)이고, 80곳은 아직 웹 시작값 꼴
+        (… 구글 지오코딩 · 대략 위치 · … 주소 기반/기준 좌표), 2곳은 카카오 좌표 · 한국관광 100선 기준 좌표다.
+        웹 이력(이 레포 밖)으로 본 것: 시작값 꼴 80곳 중 nax405 만 웹이 좌표를 고치며 끝 조각(주소 기준 좌표)을
+        덧붙였고, 나머지 79곳과 그 2곳(81곳)은 웹이 좌표만 고치고 src 를 두었다. 이 장소들의 src·좌표를 고치면
+        이 수와 문서를 같이 고친다."""
+        fx = {f["fixId"]: f for f in self.inp["fixes"]}
+        with open(os.path.join(pm.DERIVED, "places.json"), encoding="utf-8") as fh:
+            out = {p["id"]: p for p in json.load(fh)["places"]}
+        seed_style = re.compile(r"(구글 지오코딩|주소 기반 좌표|주소 기준 좌표)")
+        ends, seed_ids = Counter(), set()
+        for r in self.rows:
+            f = fx.get(r["coordSource"])
+            if r["status"] != "active" or f is None or not f["source"].startswith("web "):
+                continue
+            end = out[r["id"]]["sourceKo"].split(" · ")[-1]
+            m = seed_style.search(end)
+            ends[m.group(1) if m else end] += 1
+            if m or end == "대략 위치":
+                seed_ids.add(r["id"])
+        self.assertEqual(ends, Counter({"위키백과 좌표": 111, "공개 자료 좌표": 37, "관광공사 좌표": 35,
+                                        "구글 지오코딩": 31, "대략 위치": 29, "주소 기반 좌표": 13,
+                                        "주소 기준 좌표": 7, "카카오 좌표": 1, "한국관광 100선 기준 좌표": 1}))
+        self.assertEqual(len(seed_ids), 80)
+        self.assertIn("nax405", seed_ids)
+
+    def test_notice_counts_match_fixes(self):
+        """NOTICE 의 영어 본문과 한국어 요약이 fixes.csv 와 같은 수를 적는다: 흡수한 Android 좌표 고침 1,207행 중
+        Overture 를 근거로 쓴 1,192행 = Overture 점 그대로 693행 + 대조만 한 499행."""
+        coord = [f for f in self.android if f["field"] == "coord" and f["status"] == "accepted"]
+        ov = [f for f in coord if f" · overture {android.OVERTURE_RELEASE}" in f["source"]]
+        point = [f for f in ov if f["source"].endswith(" point")]
+        n = (len(coord), len(ov), len(point), len(ov) - len(point))
+        self.assertEqual(n, (1207, 1192, 693, 499))
+        with open(os.path.join(pm.ROOT, "NOTICE"), encoding="utf-8") as fh:
+            en, ko = (" ".join(part.split()) for part in fh.read().split("한국어 요약"))
+        for s in (f"{n[1]:,} of the {n[0]:,} absorbed Android coordinate fixes",
+                  f"{n[2]:,} fixes use an Overture", f"{n[3]:,} fixes were only checked"):
+            self.assertIn(s, en)
+        for s in (f"좌표 고침 {n[0]:,}행을 흡수했고, 그중 {n[1]:,}행이 Overture 장소를 근거로",
+                  f"{n[2]:,}행은 Overture 장소 점 좌표를 그대로", f"{n[3]:,}행은 Overture 장소와 대조만"):
+            self.assertIn(s, ko)
 
 
 class JudgeTest(unittest.TestCase):
@@ -501,6 +608,35 @@ class JudgeTest(unittest.TestCase):
             self.assertEqual("Overture" in ko and "Overture" in en, point, (ko, en))
             self.assertTrue(android.BASIS_KO.search(ko) and android.BASIS_EN.search(en), (ko, en))
         self.assertEqual(len(set(android.COORD_BASIS.values())), 4)
+
+    def test_coord_basis_problems_catch_a_later_coordinate_fix(self):
+        """관리 함정: Android 좌표를 받은 장소를 뒤에 사람이 다시 고치면(place-fix) coordSource 가 새 고침으로
+        바뀌지만 src 는 빌드가 바꾸지 않는다. coord_basis_problems 가 남은 COORD_BASIS 문구를 잡고, 끝 조각을 새
+        좌표의 근거로 고치면 통과한다. 출처·정밀도가 다른 문구, Android 고침이 없는 곳, 다른 언어 칸도 잡는다."""
+        rel = android.OVERTURE_RELEASE
+        fixes = [
+            {"fixId": 1, "id": "ro1", "field": "coord", "status": "accepted", "precision": "exact",
+             "source": f"android 0000000 coord-fixes#1 · overture {rel} point"},
+            {"fixId": 2, "id": "ro2", "field": "coord", "status": "accepted", "precision": "approx",
+             "source": f"android 0000000 coord-fixes#2 · overture {rel}"},
+            {"fixId": 3, "id": "ro1", "field": "coord", "status": "accepted", "precision": "",
+             "source": "user 2099-01-02 · review/coord-over-1km.csv"},
+        ]
+        ok = [{"id": "ro1", "coordSource": 1, "sourceKo": "가상 명단 · Overture 장소 좌표",
+               "sourceEn": "Imaginary list · Overture Maps place coordinates"},
+              {"id": "ro2", "coordSource": 2, "sourceKo": "가상 명단 · 앱 점검 기준 대략 위치", "sourceEn": None},
+              {"id": "ro3", "coordSource": None, "sourceKo": "가상 명단 · 카카오 좌표", "sourceEn": None}]
+        self.assertEqual(coord_basis_problems(ok, fixes), [])
+        moved = dict(ok[0], coordSource=3)                  # 다시 고친 좌표, src 는 그대로
+        self.assertEqual(len(coord_basis_problems([moved], fixes)), 2)
+        refixed = dict(moved, sourceKo="가상 명단 · 카카오 좌표", sourceEn="Imaginary list · Kakao coordinates")
+        self.assertEqual(coord_basis_problems([refixed], fixes), [])
+        for bad in (dict(ok[1], sourceKo="가상 명단 · Overture 장소 기준 대략 위치"),   # Overture 점이 아니다
+                    dict(ok[1], sourceKo="가상 명단 · 앱 점검 좌표"),                   # approx 고침이다
+                    dict(ok[2], sourceKo="가상 명단 · 앱 점검 좌표"),                   # Android 고침이 없다
+                    dict(ok[1], sourceEn="앱 점검 기준 대략 위치"),                     # 영어 칸에 한국어 문구
+                    dict(ok[0], sourceKo="App-checked coordinates")):                  # 한국어 칸에 영어 문구
+            self.assertTrue(coord_basis_problems([bad], fixes), bad)
 
     def test_plan_rewrites_coord_basis_unless_a_text_fix_set_it(self):
         """흡수가 좌표를 바꾼 장소의 src(좌표 기준)를 고침의 출처·정밀도로 바꾼다. 같은 흡수의 글자 고침이 src 를

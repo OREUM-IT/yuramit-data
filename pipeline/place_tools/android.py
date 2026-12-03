@@ -28,11 +28,11 @@
     고친 점을 반경으로 둔다는 문장. 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다
   - Overture: 고친 점이 Overture 장소 점 그대로인 고침(자동 확인 '제안점 0m', 근거에 적힌 Overture 점 좌표와
     같은 값)은 source 에 'overture <릴리스> point', 그 밖에 Overture 와 대조한 고침은 'overture <릴리스>'
-  - 좌표 근거(details src = places.json sourceKo·sourceEn, 웹 시트의 「좌표 기준」): 웹이 좌표를 고칠 때 src 의
+  - 좌표 근거(details src = places.json sourceKo·sourceEn, 웹 시트의 「좌표 기준」): 웹이 좌표를 고칠 때 대개 src 의
     좌표 근거 조각을 새 근거로 바꿔 쓴 것처럼, Android 좌표를 받은 장소는 근거 조각을 고침의 출처(Overture 점
     그대로인가)·정밀도로 정한 짧은 문구(COORD_BASIS)로 바꾸고 앞의 명단 조각은 둔다. 영어(en)는 있던 곳만
     바꾸고, 없던 곳은 없는 채로 둔다 — 웹·앱의 외국어 화면은 영어가 없으면 한국어 조각을 4개 언어 번역표
-    (translations/sources.json)로 옮기므로, 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 넣는다.
+    (translations/sources.json)로 옮기므로, 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 넣었다.
     Android 글자 고침이 src 를 직접 고친 곳(그 글이 새 좌표의 근거다)은 그대로 둔다
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
@@ -244,9 +244,11 @@ def overture_point(f):
 
 
 # ── 좌표 근거 (details src) ───────────────────────────────────────────────
-# 웹 시트 「좌표 기준」 줄의 글(places.json sourceKo·sourceEn). 웹은 좌표를 고칠 때 src 의 좌표 근거 조각을
-# 「위키백과 좌표」 같은 새 근거로 바꿔 썼다(앞의 명단 조각은 두었다). Android 좌표를 받은 장소도 그렇게 한다.
+# 웹 시트 「좌표 기준」 줄의 글(places.json sourceKo·sourceEn). 웹은 좌표를 고칠 때 대개 src 의 좌표 근거 조각을
+# 「위키백과 좌표」 같은 새 근거로 바꿔 썼다(앞의 명단 조각은 두었다. 좌표만 고치고 src 를 둔 곳도 있다 —
+# docs/pipeline.md). Android 좌표를 받은 장소는 이 도구가 그렇게 한다.
 # 근거는 고침의 구조화된 값(Overture 점 그대로인가 · precision)으로만 정한다 — Android 근거 원문은 쓰지 않는다.
+# 뒤에 그 장소의 좌표를 다시 고치면 사람이 src 도 고친다(tests/test_places_android.py coord_basis_problems 가 본다).
 # (Overture 점 그대로인가, precision) → (한국어, 영어)
 COORD_BASIS = {
     (True, "exact"): ("Overture 장소 좌표", "Overture Maps place coordinates"),
@@ -275,7 +277,7 @@ def coord_basis_src(src, point, precision):
     영어(en)는 있던 곳만 같은 방법으로 바꾸고, 없던 곳에는 적지 않는다. 웹·앱의 외국어 화면(sourceText)은
     `en ?? ko` 를 조각으로 나눠 번역표(translations/sources.json)로 옮긴다. 영어를 새로 적으면 중·일·스페인어
     화면이 번역표로 옮기던 한국어 조각(「한국관광공사 연관 관광지」 같은 명단, 좌표 근거) 대신 영어 문구만 보인다.
-    그래서 새 문구는 한국어 4개 · 영어 4개(영어가 있던 곳) 모두 9단계 웹이 sources.json 에 4개 언어로 넣는다."""
+    그래서 새 문구는 한국어 4개 · 영어 4개(영어가 있던 곳) 모두 9단계 웹이 sources.json 에 4개 언어로 넣었다."""
     ko, en = COORD_BASIS[(bool(point), precision)]
     src = dict(src or {})
     src["ko"] = " · ".join(_non_basis(src.get("ko"), BASIS_KO) + [ko])

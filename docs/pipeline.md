@@ -101,10 +101,16 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
   - 웹 파일과의 바이트 대조([시작값 동치])는 입력이 시작값 그대로(`seed.json` `inputsSha`)일 때만
     한다. 정상 작업으로 입력이 바뀐 뒤에는 웹 CI 의 pull·diff 가 같은 성질을 본다
 - 고침 근거(`evidence`)는 한 줄 요약과 URL 만 적는다(CLAUDE.md 1번)
-- 좌표를 고치면 `details.jsonl` 의 `src`(좌표 근거 = places.json `sourceKo`·`sourceEn`, 웹 시트의
+- 좌표를 고칠 때는 `details.jsonl` 의 `src`(좌표 근거 = places.json `sourceKo`·`sourceEn`, 웹 시트의
   「좌표 기준」 줄)도 끝 조각을 새 좌표를 얻은 방법으로 고친다(앞의 명단 조각은 둔다). 빌드와 `place-fix` 는
-  `src` 를 바꾸지 않는다 — 웹 고침(seeded)은 웹이 좌표와 함께 바꿔 썼고, Android 흡수는 `place-android` 가
-  같이 쓴다(아래 표 '좌표 근거')
+  `src` 를 바꾸지 않으므로 고치는 사람이 `details.jsonl` 을 같이 고친다(방법은 아래 `coord-over-1km.csv`
+  항목). Android 흡수는 `place-android` 가 같이 썼다(아래 표 '좌표 근거'). 지난 웹 고침(seeded)은 늘 그러지는
+  않았다: 지금 좌표가 웹 고침인 active 265곳 중 183곳은 웹이 좌표를 고치며 끝 조각을 `위키백과 좌표`(111) ·
+  `공개 자료 좌표`(37) · `관광공사 좌표`(35)로 바꿔 썼지만, 80곳은 끝 조각이 아직 웹 시작값 꼴
+  (`… 구글 지오코딩` 31 · `대략 위치` 29 · `… 주소 기반 좌표` 13 · `… 주소 기준 좌표` 7)이고 2곳은
+  `카카오 좌표` · `한국관광 100선 기준 좌표` 다. 웹 이력으로 보면 이 82곳 중 nax405(웹이 좌표를 고치며
+  `주소 기준 좌표` 를 덧붙였다)를 뺀 81곳은 웹이 좌표만 고치고 `src` 는 고치기 전 그대로 두었다 — 그 81곳의
+  「좌표 기준」 은 지금 좌표가 아니라 고치기 전 좌표를 얻은 방법일 수 있다. 이 레포는 웹 값을 그대로 두었다
 - `fixes.csv` 의 `review` 열은 사람 표본 확인 표시다: 빈칸, `needed`(아직 안 봄 — 값은 이미 적용한다),
   `done`(봤다). 빌드는 보지 않는다. 카카오맵으로 확인한 뒤 `done` 으로 바꾸고, 틀렸으면 그 장소에
   `place-fix` 로 새 고침을 더한다(행을 지우지 않는다)
@@ -112,7 +118,15 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
   다. 행마다 웹 값·Android 값(지금 정본 값)·거리·두 고침의 fixId·카카오맵 링크 두 개가 있고 `verdict` 열이
   비어 있다. 사람이 보고 `verdict` 에 판정(예: `android`·`web`·다른 값)을 적은 뒤 그 고침의 `review` 를
   `done` 으로 바꾸고, Android 값이 틀렸으면 `place-fix` 로 새 고침을 더한다.
-  `tests/test_places_review.py` 가 판정표를 `fixes.csv`·산출물과 대조한다
+  `tests/test_places_review.py` 가 판정표를 `fixes.csv`·산출물과 대조한다.
+  좌표를 다시 고치면 `src` 도 같이 고친다 — 그 장소의 `src` 끝 조각은 Android 고침의 출처·정밀도 문구
+  (`COORD_BASIS`: `Overture 장소 좌표` · `앱 점검 좌표` 등)라 새 좌표와 맞지 않는다. `places/details.jsonl` 의
+  그 id 행에서 `src.ko` 의 끝 조각만 새 좌표를 얻은 방법으로 바꾸고(카카오맵에서 찍었으면 `카카오 좌표`, 웹
+  값으로 되돌렸으면 흡수 전 `src` 의 끝 조각 — `git log -p -- places/details.jsonl` 에 있다), `src.en` 이
+  있으면 그 끝 조각도 같은 뜻의 영어로 바꾸며(예: `Kakao coordinates`. 없으면 넣지 않는다), 앞의 명단 조각은
+  둔 채 `make places` 로 다시 만든다. 외국어 화면이 옮길 수 있게 웹 번역표 `sources.json` 에 있는 한국어
+  문구를 쓴다(새 문구면 웹이 그 표에 4개 언어로 넣는다). 빠뜨리면 `tests/test_places_android.py` 가 지금
+  좌표가 그 문구에 맞는 Android 고침이 아닌데 `COORD_BASIS` 문구가 남은 장소로 잡는다
 
 #### Android 앱 고침 흡수 (`place_tools/android.py`, 8단계)
 
@@ -130,7 +144,7 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 | 장소가 아닌 위치 레코드 467행 | deferred(12단계) |
 | 좌표 정밀도 | 고친 점이 대략 위치인 76행만 `precision=approx`(검증 태그 '좌표 찾기: 대략 N m 안' 69행, 고친 점을 반경 N m 로 둔다는 문장 7행). 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다 |
 | Overture 를 쓴 좌표 1,192행 | 고친 좌표가 Overture 장소 점 그대로인 693행은 `source` 끝이 `overture 2026-09-23.1 point`, 대조만 한 499행은 `overture 2026-09-23.1`(README '외부 데이터 출처 표기') |
-| 좌표 근거(`details.jsonl` 의 `src`, 웹 시트 「좌표 기준」) | Android 좌표가 지금 좌표인 active 1,207곳 중 1,202곳은 `src` 끝의 좌표 근거 조각(웹 시작값의 `주소 기준 좌표` · `… 구글 지오코딩` · `대략 위치` 등)을 그 고침의 출처·정밀도 문구(`COORD_BASIS`)로 바꾸고 앞의 명단 조각은 둔다 — 웹이 좌표를 고치며 `위키백과 좌표` 등으로 바꿔 쓴 것과 같은 방법이다. Overture 점 그대로 686곳 `Overture 장소 좌표`와 approx 5곳 `Overture 장소 기준 대략 위치`, 그 밖 441곳 `앱 점검 좌표`와 approx 70곳 `앱 점검 기준 대략 위치`. 영어(`sourceEn`)는 웹 시작값에 영어가 있던 214곳만 같은 방법으로 끝 조각을 영어 문구(`Overture Maps place coordinates` 등)로 바꾸고, 영어가 없던 988곳은 비워 둔다. 웹·앱의 외국어 화면은 `sourceEn ?? sourceKo` 조각을 4개 언어 번역표(웹 `translations/data/sources.json`)로 옮기므로, 영어를 새로 적으면 중·일·스페인어 화면에 영어 문구가 나오고 번역되던 명단 조각(`한국관광공사 연관 관광지` 등)이 빠진다. 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 4개 언어로 넣는다(넣기 전에 이 데이터를 받으면 외국어 화면에서 그 조각이 빠진다). Android 글자 고침이 `src` 를 직접 고친 5곳(na4 · ywx7 · ywx9 · gjx20 · jdx72)은 그 글이 새 좌표의 근거라 둔다 |
+| 좌표 근거(`details.jsonl` 의 `src`, 웹 시트 「좌표 기준」) | Android 좌표가 지금 좌표인 active 1,207곳 중 1,202곳은 `src` 끝의 좌표 근거 조각(웹 시작값의 `주소 기준 좌표` · `… 구글 지오코딩` · `대략 위치` 등)을 그 고침의 출처·정밀도 문구(`COORD_BASIS`)로 바꾸고 앞의 명단 조각은 둔다 — 웹이 좌표를 고치며 `위키백과 좌표` 등으로 바꿔 쓴 것과 같은 방법이다. Overture 점 그대로 686곳 `Overture 장소 좌표`와 approx 5곳 `Overture 장소 기준 대략 위치`, 그 밖 441곳 `앱 점검 좌표`와 approx 70곳 `앱 점검 기준 대략 위치`. 영어(`sourceEn`)는 웹 시작값에 영어가 있던 214곳만 같은 방법으로 끝 조각을 영어 문구(`Overture Maps place coordinates` 등)로 바꾸고, 영어가 없던 988곳은 비워 둔다. 웹·앱의 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다. 그래서 영어를 새로 적으면 중·일·스페인어 화면에서 번역되던 한국어 명단 조각(`한국관광공사 연관 관광지` 등)이 빠진다. 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 en·zh·ja·es 로 넣었다(앱은 웹에서 받은 사본). 이 문구가 표에 없는 예전 웹·앱이 이 데이터를 받으면, 외국어 화면에서 영어가 없는 988곳은 그 한국어 문구가 빠지고 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다. Android 글자 고침이 `src` 를 직접 고친 5곳(na4 · ywx7 · ywx9 · gjx20 · jdx72)은 그 글이 새 좌표의 근거라 둔다 |
 | 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 18곳 중 원래 공식 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 nameEnSource 가 official 그대로라(판정표 메모) 그 앱 이름이 analytics English 열에 나간다. 둘지(출처 표기를 app 으로 바꿀지)는 사람이 정할 일로 보류돼 있다. 나머지 1곳(rs245)은 nameEnSource=app 이라 English 에 나가지 않는다 |
 | 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) 정본 공식 이름에 넣지 않는다. 이 고침이 가리킨 7곳(rs525 는 zh 만, rs186·rs46·rs138·rs508·rs215·rs548 은 zh·ja)의 공식 중일 이름 13개는 그 장소가 아니라 상위 시설(전시장·리조트 단지·해변 등)의 이름이었다. 사용자 결정(2026-12-03)대로 도구 표 `OFFICIAL_NAME_CLEAR` 에 따라 장소마다 고침 하나(fixId 1657~1663, `field=name`, `nameZh`·`nameJa` → `null`, accepted, decidedBy `user`)로 비우고, 앱 이름은 웹 번역 층(`translations/place-names.{zh,ja}.json`, 9단계 웹)에 둔다. 판정 `translations`(웹 번역 층에 흡수): 10단계가 Android text-fixes 에서 이 26행을 지운다. 표에 없는 앱 이름이 나오면 `held`(보류, Android 에 남긴다) |
 | 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge 규칙대로(값 옮기기·상세 빈 칸 채우기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값 4개(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)만 `MERGE_SKIP` 으로 빼고, 앱이 옮기지 않았지만 규칙대로 채운 같은 장소의 공식 중일 이름 3개(nax1090 zh·ja, nax1196 ja)와 함께 판정표 메모에 남긴다 |
