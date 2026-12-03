@@ -7,4 +7,5 @@
   merge   같은 장소 두 id 를 합친다
   fix     고침 한 줄을 fixes.csv 에 더한다(was 는 지금 산출값으로 채운다)
   audit   불변식과 병합 후보를 점검한다
+  android Android 앱 고침(좌표·글자·병합)을 판정해 흡수한다(8단계, 한 번)
 """

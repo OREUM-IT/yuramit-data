@@ -171,11 +171,13 @@ def write_details(details, order, path=DETAILS):
 # ── aliases.csv · fixes.csv ──────────────────────────────────────────────
 ALIAS_COLUMNS = ("drop", "keep", "reason", "source", "decidedAt")
 FIX_COLUMNS = ("fixId", "id", "field", "was", "set", "source", "evidence",
-               "precision", "status", "decidedBy", "decidedAt")
+               "precision", "status", "decidedBy", "decidedAt", "review")
 FIX_FIELDS = ("coord", "name", "region", "pickCity", "macro", "signgu", "cat",
               "badge", "text", "status")
 FIX_STATUSES = ("seeded", "history", "accepted", "pending", "rejected", "superseded")
 APPLIED = ("seeded", "accepted")     # 빌드가 적용하는 상태
+# review: 사람 표본 확인 표시. needed = 아직 안 봄(값은 적용한다), done = 봤다. 빌드는 보지 않는다
+FIX_REVIEWS = ("", "needed", "done")
 
 
 def read_aliases(path=ALIASES):
@@ -186,6 +188,7 @@ def read_fixes(path=FIXES):
     rows = read_csv_rows(path)
     for r in rows:
         r["fixId"] = int(r["fixId"])
+        r["review"] = r.get("review") or ""
         r["was"] = json.loads(r["was"]) if r["was"] else None
         r["set"] = json.loads(r["set"]) if r["set"] else None
     return rows

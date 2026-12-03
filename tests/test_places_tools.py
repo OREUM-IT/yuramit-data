@@ -15,6 +15,12 @@ from pipeline import place_build, place_model as pm
 from pipeline.place_tools import add, fix, ledger, merge, seed
 
 
+def android_clear():
+    """사용자 결정 2026-12-03 으로 공식 중일 이름을 비운 장소(place_tools.android.OFFICIAL_NAME_CLEAR)."""
+    from pipeline.place_tools import android
+    return sorted(android.OFFICIAL_NAME_CLEAR)
+
+
 class SerializeTest(unittest.TestCase):
     def test_js_json_numbers(self):
         self.assertEqual(pm.js_json({"a": 36, "b": 35.8923, "c": None, "d": [1, "가"]}),
@@ -100,6 +106,35 @@ class FixToolTest(unittest.TestCase):
                               "accepted")
         self.assertEqual(revive["was"], {"status": "removed"})
 
+    def test_official_zh_ja_name_fix(self):
+        """공식 중일 이름도 고침으로 고친다(field=name 의 nameZh·nameJa, 시작값은 details.jsonl zh·ja).
+        null 로 비우면 places.json·web names/{zh,ja}·place-details·analytics 中文 에서 빠지고, 다른 상세
+        키와 순서는 그대로다. details.jsonl 은 시작값이라 그대로 둔다."""
+        r = next(r for r in self.rows if r["status"] == "active" and r["nameZh"] and r["nameJa"]
+                 and r["id"] not in android_clear())
+        f = fix.make_fix(self.rows, self.inp["fixes"], r["id"], "name", {"nameZh": None},
+                         "시험", "요약 · https://example.org", "accepted")
+        self.assertEqual((f["was"], f["set"]), ({"nameZh": r["nameZh"]}, {"nameZh": None}))
+        inp = copy.deepcopy(self.inp)
+        inp["fixes"].append(f)
+        files, rows, _ = place_build.produce_from(inp)
+        got = next(x for x in rows if x["id"] == r["id"])
+        self.assertEqual((got["nameZh"], got["nameJa"]), (None, r["nameJa"]))
+        self.assertNotIn(r["id"], json.loads(files["web/names/zh.places.json"]))
+        self.assertIn(r["id"], json.loads(files["web/names/ja.places.json"]))
+        base = self.inp["details"][r["id"]]
+        det = json.loads(files["web/planner/place-details.json"])[r["id"]]
+        self.assertEqual(list(det), [k for k in base if k != "zh"])
+        self.assertEqual(inp["details"][r["id"]], base)           # 시작값은 그대로
+        v2 = next(p for p in json.loads(files["places.json"])["places"] if p["id"] == r["id"])
+        self.assertEqual((v2["nameZh"], v2["nameJa"]), (None, r["nameJa"]))
+        # 고친 이름이 없는 장소의 상세는 같은 객체 그대로(바이트가 바뀌지 않는다)
+        eff = place_build.effective_details(rows, inp["details"])
+        fixed = {x["id"] for x in inp["fixes"] if x["field"] == "name"
+                 and set(x["set"]) & set(place_build.NAME_DETAIL_KEYS) and x["status"] in pm.APPLIED}
+        self.assertEqual({k for k in eff if eff[k] is not inp["details"][k]}, fixed)
+        self.assertEqual(fixed, {r["id"], *android_clear()})
+
     def test_removal_record(self):
         """빼기 기록 행: master.csv 를 removed 로 바꾼 장소에 'active → removed' 를 남긴다."""
         args = (self.rows, self.inp["fixes"])
@@ -171,13 +206,29 @@ class MergeToolTest(unittest.TestCase):
         groups = {}
         for a in self.inp["allow"]["coord-duplicates"]:
             groups.setdefault(a["group"], []).append(a["id"])
-        for size in (3, 2):
-            g, ids = next((g, v) for g, v in sorted(groups.items()) if len(v) == size)
-            inp = copy.deepcopy(self.inp)
-            out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
-            left = [a["id"] for a in out["coordDuplicates"] if a["group"] == g]
-            self.assertEqual(left, [i for i in ids if i != ids[1]] if size > 2 else [])
-            self.assert_builds(inp, out)
+        g, ids = next((g, v) for g, v in sorted(groups.items()) if len(v) == 2)
+        # 2곳 묶음: 합치면 혼자 남은 묶음은 지운다
+        inp = copy.deepcopy(self.inp)
+        out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
+        self.assertEqual([a["id"] for a in out["coordDuplicates"] if a["group"] == g], [])
+        self.assert_builds(inp, out)
+        # 3곳 묶음(8단계에서 실제 3곳 묶음은 모두 합쳐졌다): 같은 권역의 셋째 장소를 같은 점으로
+        # 옮겨 묶음을 만든 뒤 합치면 drop 만 빠진다
+        inp = copy.deepcopy(self.inp)
+        rows = place_build.build(inp)
+        by = {r["id"]: r for r in rows}
+        grouped = {i for v in groups.values() for i in v}
+        third = next(r for r in rows if r["status"] == "active" and r["id"] not in grouped
+                     and r["macro"] == by[ids[0]]["macro"] and r["locKo"] == r["pickCity"])
+        spot = {"lat": by[ids[0]]["lat"], "lng": by[ids[0]]["lng"]}
+        inp["fixes"].append(fix.make_fix(rows, inp["fixes"], third["id"], "coord", spot, "시험",
+                                         "시험 · https://example.org", "accepted"))
+        inp["allow"]["coord-duplicates"].append({"group": g, "id": third["id"], "reason": "시험"})
+        self.assertIsNone(place_build.validate(inp))
+        out = merge.plan(inp, ids[0], ids[1], "시험", "test", "2026-12-02")
+        left = [a["id"] for a in out["coordDuplicates"] if a["group"] == g]
+        self.assertEqual(left, [ids[0], third["id"]])
+        self.assert_builds(inp, out)
 
     def test_nothing_is_written_when_result_fails(self):
         """합친 결과가 불변식을 통과하지 못하면 plan 은 멈추고 main 은 places/ 에 쓰지 않는다."""
@@ -212,6 +263,23 @@ class MergeToolTest(unittest.TestCase):
         changed = [k for k, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertEqual(len(changed), sum(1 for r in notes if r["id"] == drop))
 
+    def test_merge_does_not_carry_a_cleared_official_name(self):
+        """고침으로 비운 drop 의 공식 중일 이름(details.jsonl 에는 시작값이 남아 있다)은 keep 에 옮기지 않는다."""
+        rows = {r["id"]: r for r in place_build.build(self.inp)}
+        drop = next(i for i in android_clear() if rows[i]["status"] == "active")
+        self.assertIsNone(rows[drop]["nameZh"])
+        self.assertTrue(self.inp["details"][drop].get("zh"))     # 시작값
+        keep = next(i for i, r in rows.items() if r["status"] == "active"
+                    and r["macro"] == rows[drop]["macro"]
+                    and not (self.inp["details"].get(i) or {}).get("zh")
+                    and not (self.inp["details"].get(i) or {}).get("ja"))
+        inp = copy.deepcopy(self.inp)
+        out = merge.plan(inp, keep, drop, "시험", "test", "2026-12-02")
+        self.assertNotIn("zh", out["details"][keep])
+        self.assertNotIn("ja", out["details"][keep])
+        files = self.assert_builds(inp, out)
+        self.assertNotIn(keep, json.loads(files["web/names/zh.places.json"]))
+
     def test_merge_detail_fills_blanks_only(self):
         out = merge.merge_detail({"desc": {"ko": "k"}, "url": ""},
                                  {"desc": {"ko": "d", "en": "e"}, "url": "u", "ct": True})
@@ -237,7 +305,9 @@ class AddToolTest(unittest.TestCase):
         self.assertEqual(self.judge(ko="x", placeId="nax701"), ("기존(핀)", "kdx26"))
         self.assertEqual(self.judge(ko="x", placeId="nax40")[0], "오류")
         self.assertEqual(self.judge(ko="x", placeId="nope1")[0], "오류")
-        self.assertEqual(self.judge(region="대전", ko="효월드(뿌리공원)"), ("기존(id)", "ctmc9abb537"))
+        self.assertEqual(self.judge(region="서울", ko="사비나미술관"), ("기존(id)", "ctm01279793"))
+        # 계산한 id 가 실제로 합친 id(8단계 Android 앱 병합 ctmc9abb537 → nax22)면 남긴 장소
+        self.assertEqual(self.judge(region="대전", ko="효월드(뿌리공원)"), ("기존(별칭)", "nax22"))
         # 계산한 id 가 합친 id 면 남긴 장소(별칭), 같은 도시·이름의 뺀 장소면 묘비. 가짜 행으로 본다
         name = "판정 순서 시험 장소"
         cid = pm.manual_id("경주", name)

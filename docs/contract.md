@@ -8,7 +8,7 @@
 ## places.json — 장소 정본 (v2)
 
 `make places`(pipeline/place_build.py)가 장소 정본 입력(`places/`)에서 만든다. **v2 는 id 원장의
-모든 행을 담는다**: 지금 장소(active 4,855)와 같은 곳으로 합친 id(merged 90), 뺀 장소(removed 42),
+모든 행을 담는다**: 지금 장소(active 4,827)와 같은 곳으로 합친 id(merged 118), 뺀 장소(removed 42),
 합계 4,987행. 합치거나 뺀 행은 마지막으로 배포된 자기 값을 그대로 보관한다.
 `count` 는 **active 수**다. 백엔드는 DB에 적재하지 않고 `GET /v1/places` 응답을 `/api/v1/places` 로
 중계한다 — **`/v1/places` 는 active 만 돌려준다.**
@@ -21,7 +21,7 @@ v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 �
 ```json
 {
   "schemaVersion": 2,
-  "count": 4855,
+  "count": 4827,
   "places": [
     {
       "id": "gj2",
@@ -98,7 +98,7 @@ v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 �
 | `stayMin` | int \| null | 권장 체류시간(분) |
 | `hours` | string \| null | 운영시간. 자유 형식 문자열이라 파싱하지 말 것 |
 | `youtubeId` | string \| null | 연결된 영상 ID. 없으면 영상 없는 장소 |
-| `sourceKo` / `sourceEn` | string \| null | 좌표 근거 |
+| `sourceKo` / `sourceEn` | string \| null | 좌표 근거. 웹·앱 장소 시트의 「좌표 기준」 줄이다(`places/details.jsonl` 의 `src`). ` · ` 로 이은 조각으로, 앞은 장소가 들어온 명단(예: `국가유산 보물 소재지(보물 1건)`), 끝은 좌표를 얻은 방법(`주소 기준 좌표` · `위키백과 좌표` · `대략 위치` 등)이다. 좌표를 고칠 때 이 글도 같이 고치는 것이 규칙이지만(`docs/pipeline.md`) 지난 웹 고침은 늘 그러지 않았다: 지금 좌표가 웹 고침인 active 265곳 중 81곳은 웹이 좌표만 고치고 이 글은 고치기 전 그대로 두어, 끝 조각(`… 구글 지오코딩` · `대략 위치` · `… 주소 기반 좌표` 등)이 지금 좌표가 아니라 고치기 전 좌표를 얻은 방법일 수 있다. 8단계 Android 좌표가 지금 좌표인 active 1,202곳은 `sourceKo` 끝 조각이 그 고침의 출처·정밀도 문구다: Overture 장소 점 그대로면 `Overture 장소 좌표`(대략 위치면 `Overture 장소 기준 대략 위치`), 그 밖은 `앱 점검 좌표`(대략 위치면 `앱 점검 기준 대략 위치`). `sourceEn` 은 영어가 있던 214곳만 같은 방법으로 끝 조각을 `Overture Maps place coordinates` · `Approximate location from an Overture Maps place` · `App-checked coordinates` · `App-checked approximate location` 으로 바꾸고, 영어가 없던 988곳은 null 그대로다. Android 좌표를 받은 나머지 5곳은 Android 글자 고침이 쓴 근거 글이다. 한국어 화면은 `sourceKo`(없으면 `sourceEn`) 원문을 보인다. 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다(같은 조각은 한 번만 보이고, 남는 것이 없으면 그 줄을 숨긴다). 위 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 번역표에 en·zh·ja·es 로 넣었다. 이 문구가 표에 없는 예전 웹·앱에서는 영어가 없는 988곳의 외국어 화면에서 그 한국어 문구가 빠지고, 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다 |
 | `descKo` / `descEn` | string \| null | 장소 상세 설명. 한국어는 전부, 영어는 일부만 |
 | `imageUrl` / `imageCredit` | string \| null | 대표 사진과 출처. 183곳만 있다 |
 | `kakaoUrl` | string \| null | 카카오맵 장소 페이지. active 1,931곳 |
@@ -122,20 +122,23 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `auto` | bool | 자동 코스 후보. 규칙으로 다시 만들 수 없는 저장값이다 |
 | `yt` | bool | 영상 장소 표식 |
 | `signgu` | string | 5자리 시군구 코드 또는 `""` |
-| `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다) |
-| `nameEnSource` | string | `official`(원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역) |
+| `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다). 상위 시설 이름이 잘못 붙어 있던 7곳 13개는 고침으로 비웠다(null, 사용자 결정 2026-12-03) |
+| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 이 17곳을 English 에 둘지(출처 표기를 `app` 으로 바꿀지)는 사람이 정할 일로 보류돼 있다 |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
-| `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도 |
+| `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |
 | `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
 | `firstSeen` | string | 원장에 처음 들어간 날(웹 이력, 한국 시각) |
 | `origin` | object | `{kind: poc\|manual\|web-history, file, row, commit}` 장소가 들어온 곳 |
 
 ### place-aliases.json · places.manifest.json
 
-- `place-aliases.json`: `{drop: keep}` (90쌍, drop 순). 웹 `place-aliases.json` 과 같은 바이트
+- `place-aliases.json`: `{drop: keep}` (118쌍 = 웹 90 + Android 앱 병합 28, drop 순). 웹 투영 `web/planner/place-aliases.json` 과 같은 바이트
 - `places.manifest.json`: `inputsSha`(입력 파일 sha256 을 경로 순으로 합쳐 다시 sha256 — 빌드의
   정체성), `inputs`, `files{path: {sha256, rows}}`, `seed`(시작값 커밋), `counts`,
   `externalSources`, `generatedAt`. 소비자는 받은 태그·커밋과 이 값으로 `DATA_VERSION.json` 을 쓴다
+  - `externalSources.overture`: `{releases: {릴리스: 고침 수}, pointCoords: {릴리스: 고침 수}, theme, url}`.
+    `releases` 는 Overture 를 근거로 쓴 적용 고침 수, `pointCoords` 는 그중 고친 좌표가 Overture 장소 점
+    좌표 그대로인 고침 수다(`fixes.csv` source 끝이 `point`). `externalSources.android`: `{repo, commits}`
 
 ### web/* · analytics/* — 소비자 형식 투영
 
@@ -146,7 +149,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
-| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=공식 이름 또는 사람이 고친 이름(fixes.csv name 의 en, 앱이 만든 이름 제외), 둘 다 아니면 한국어 이름 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 나간다 — 둘지는 보류된 사용자 결정이다 |
 | `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의
@@ -160,7 +163,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 - 교정 규모: 재분류를 돌린 시점의 1,171곳 중 918곳 TourAPI 매칭 · 287곳이 변경 대상 · 그중
   **173곳만 반영**했다. 나머지는 신뢰도가 낮거나 계통 오류(숙박시설
   오매칭·먹자골목)가 있어 보류했다 — `reports/reclassify.md` 참고
-- **active 4,855곳의 `catSource` 는 `app` 2,861곳 · `manual` 1,824곳 · `tourapi` 170곳이다**
+- **active 4,827곳의 `catSource` 는 `app` 2,850곳 · `manual` 1,807곳 · `tourapi` 170곳이다**
   (교정 173곳 중 3곳은 합치거나 뺀 장소). 재분류 뒤에 들어온 장소는 아직 TourAPI 로 조회하지
   않았다. 일일 호출 한도가 1,000회라 하루에 다 못 돌린다. 적어 둔 분류를 그대로 쓴다
 - **`order` 로 정렬한다.** 이름순으로 다시 정렬하면 한국어와 영어에서 순서가
@@ -168,11 +171,11 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
   무관하게 맞추려면 `order` 오름차순을 쓰고, 목록 번호를 보여줘야 하면
   `listNo` 를 쓴다
 - **`popRank` 로 정렬하지 말 것.** 데이터랩을 받아 둔 6개 지역에만 있어서
-  active 4,855곳 중 173곳(3.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
+  active 4,827곳 중 173곳(3.6%)만 값이 있다. 정렬 키로 쓰면 나머지 94%가 "순위 없음"
   한 덩어리로 뒤에 밀려, 사실상 "데이터랩에 있나 없나"로 목록이 갈린다.
   **화면에는 `데이터랩 인기 3위` 같은 배지로 붙인다.** 지역 CSV 를 더 받으면
   한 지역당 18~44곳씩 는다
-- **전체 응답이 약 6MB 다**(active 4,855곳). `GET /v1/places` 는 `region` 으로 거르거나
+- **전체 응답이 약 6.1MB 다**(6,114,464바이트, 압축 없이, active 4,827곳 — `TestClient` 로 잰 값. `tests/test_places_api.py` 가 지금 응답과 같은지 본다). `GET /v1/places` 는 `region` 으로 거르거나
   `offset`·`limit` 으로 나눠 받는다. `count` 는 거른 뒤의 전체 수이고
   `places` 는 그중 잘라 보낸 조각이다
 - **`stayMin` 은 추정값이다.** 고유값이 21개뿐이고 99.9%가 10분 배수라,

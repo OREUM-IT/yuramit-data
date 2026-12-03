@@ -9,7 +9,8 @@ endif
 PY ?= python3
 
 .PHONY: all places place-check place-audit place-ledger place-seed place-add place-merge \
-        place-fix data-version legacy-extract popularity datalab staytime verify tourapi clean
+        place-fix place-android data-version legacy-extract popularity datalab staytime verify \
+        tourapi clean
 
 # tourapi 는 API 키와 호출 한도가 필요해서 all 에 넣지 않는다. 따로 돌린다.
 # popularity 는 places 보다 먼저 돈다 — places 가 그 결과를 popRank 로 붙인다.
@@ -45,6 +46,9 @@ place-merge: ## 같은 장소 합치기. KEEP=<id> DROP=<id> REASON="…"
 place-fix: ## 고침 한 줄. ID= FIELD= SET='{json}' SOURCE= EVIDENCE= (STATUS=accepted 기본 pending)
 	$(PY) -m pipeline.place_tools.fix --id $(ID) --field $(FIELD) --set '$(SET)' \
 	  --source "$(SOURCE)" --evidence "$(EVIDENCE)" --status $(or $(STATUS),pending)
+
+place-android: ## Android 앱 고침 판정·흡수(8단계, 한 번). ANDROID=<클론> [REF=<커밋>] [DATE=YYYY-MM-DD] (APPLY=1 이면 쓴다)
+	$(PY) -m pipeline.place_tools.android --android $(ANDROID) --ref $(or $(REF),HEAD) $(if $(DATE),--date $(DATE)) $(if $(APPLY),--apply)
 
 data-version: ## 소비자 DATA_VERSION.json 출력. CONSUMER=web|analytics TAG=places-vYYYY.MM.DD
 	$(PY) -m pipeline.place_tools.data_version --consumer $(CONSUMER) --tag $(TAG)

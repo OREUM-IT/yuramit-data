@@ -7,8 +7,8 @@
     "bf": true
   },
   "yw3": {
-    "lat": 37.1834,
-    "lng": 128.4652,
+    "lat": 37.183756,
+    "lng": 128.470497,
     "k100": false,
     "un": false,
     "bf": false
@@ -21,8 +21,8 @@
     "bf": true
   },
   "yw4": {
-    "lat": 37.2139,
-    "lng": 128.4339,
+    "lat": 37.205002,
+    "lng": 128.432228,
     "k100": false,
     "un": false,
     "bf": false
@@ -35,29 +35,29 @@
     "bf": false
   },
   "ywx10": {
-    "lat": 37.262,
-    "lng": 128.3299,
+    "lat": 37.222906,
+    "lng": 128.346977,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx11": {
-    "lat": 37.1743,
-    "lng": 128.4805,
+    "lat": 37.198444,
+    "lng": 128.486824,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx12": {
-    "lat": 37.2853,
-    "lng": 128.3571,
+    "lat": 37.297102,
+    "lng": 128.261086,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx13": {
-    "lat": 37.1841,
-    "lng": 128.4638,
+    "lat": 37.18315,
+    "lng": 128.46647,
     "k100": false,
     "un": false,
     "bf": false
@@ -77,50 +77,50 @@
     "bf": false
   },
   "ywx3": {
-    "lat": 37.1846,
-    "lng": 128.4634,
+    "lat": 37.185284,
+    "lng": 128.476891,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx4": {
-    "lat": 37.1836,
-    "lng": 128.4682,
+    "lat": 37.182001,
+    "lng": 128.461449,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx5": {
-    "lat": 37.2951,
-    "lng": 128.3609,
+    "lat": 37.273867,
+    "lng": 128.269279,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx6": {
-    "lat": 37.2571,
-    "lng": 128.3055,
+    "lat": 37.371687,
+    "lng": 128.26104,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx7": {
-    "lat": 37.174,
-    "lng": 128.4741,
+    "lat": 37.229027,
+    "lng": 128.506721,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx8": {
-    "lat": 37.1876,
-    "lng": 128.461,
+    "lat": 37.195082,
+    "lng": 128.454826,
     "k100": false,
     "un": false,
     "bf": false
   },
   "ywx9": {
-    "lat": 37.2,
-    "lng": 128.501,
+    "lat": 37.227785,
+    "lng": 128.505424,
     "k100": false,
     "un": false,
     "bf": false
@@ -168,22 +168,22 @@
     "bf": false
   },
   "kd7": {
-    "lat": 37.5343,
-    "lng": 127.0678,
+    "lat": 37.531744,
+    "lng": 127.066666,
     "k100": false,
     "un": false,
     "bf": false
   },
   "kd8": {
-    "lat": 37.5115,
-    "lng": 127.0595,
+    "lat": 37.509844,
+    "lng": 127.06179,
     "k100": false,
     "un": false,
     "bf": false
   },
   "kd9": {
-    "lat": 37.5825,
-    "lng": 127.0374,
+    "lat": 37.58053,
+    "lng": 127.03748,
     "k100": false,
     "un": false,
     "bf": false
@@ -259,8 +259,8 @@
     "bf": false
   },
   "kdx9": {
-    "lat": 37.5126,
-    "lng": 127.0589,
+    "lat": 37.510015,
+    "lng": 127.060315,
     "k100": false,
     "un": false,
     "bf": false
@@ -273,8 +273,8 @@
     "bf": false
   },
   "kdx12": {
-    "lat": 37.5106,
-    "lng": 126.9955,
+    "lat": 37.512022,
+    "lng": 126.998405,
     "k100": false,
     "un": false,
     "bf": false
@@ -294,8 +294,8 @@
     "bf": false
   },
   "kdx15": {
-    "lat": 37.5747,
-    "lng": 126.9857,
+    "lat": 37.576014,
+    "lng": 126.986732,
     "k100": false,
     "un": false,
     "bf": false
@@ -462,8 +462,8 @@
     "bf": false
   },
   "kdx39": {
-    "lat": 37.5138,
-    "lng": 126.9542,
+    "lat": 37.514824,
+    "lng": 126.938644,
     "k100": false,
     "un": false,
     "bf": false
@@ -497,15 +497,15 @@
     "bf": false
   },
   "kdx44": {
-    "lat": 37.5175,
-    "lng": 127.1145,
+    "lat": 37.52235,
+    "lng": 127.119461,
     "k100": false,
     "un": false,
     "bf": false
   },
   "kdx45": {
-    "lat": 37.5211,
-    "lng": 127.116,
+    "lat": 37.514751,
+    "lng": 127.127525,
     "k100": false,
     "un": false,
     "bf": false
@@ -532,8 +532,8 @@
     "bf": false
   },
   "kdx50": {
-    "lat": 37.5719,
-    "lng": 126.969,
+    "lat": 37.571352,
+    "lng": 126.968079,
     "k100": false,
     "un": false,
     "bf": false
@@ -588,8 +588,8 @@
     "bf": false
   },
   "kdx58": {
-    "lat": 37.5522,
-    "lng": 127.0053,
+    "lat": 37.552458,
+    "lng": 127.000633,
     "k100": false,
     "un": false,
     "bf": false
@@ -630,8 +630,8 @@
     "bf": false
   },
   "kdx64": {
-    "lat": 37.556,
-    "lng": 126.903,
+    "lat": 37.55611,
+    "lng": 126.906235,
     "k100": false,
     "un": false,
     "bf": false
@@ -672,8 +672,8 @@
     "bf": false
   },
   "kdx70": {
-    "lat": 37.5254,
-    "lng": 127.0357,
+    "lat": 37.527636,
+    "lng": 127.040558,
     "k100": false,
     "un": false,
     "bf": false
@@ -693,8 +693,8 @@
     "bf": false
   },
   "kdx73": {
-    "lat": 37.552,
-    "lng": 127.1289,
+    "lat": 37.558966,
+    "lng": 127.130981,
     "k100": false,
     "un": false,
     "bf": false
@@ -707,8 +707,8 @@
     "bf": false
   },
   "kdx75": {
-    "lat": 37.5663,
-    "lng": 126.8976,
+    "lat": 37.563875,
+    "lng": 126.893501,
     "k100": false,
     "un": false,
     "bf": false
@@ -742,8 +742,8 @@
     "bf": false
   },
   "jd4": {
-    "lat": 33.4602,
-    "lng": 126.4938,
+    "lat": 33.426134,
+    "lng": 126.505081,
     "k100": false,
     "un": false,
     "bf": false
@@ -819,15 +819,15 @@
     "bf": false
   },
   "jdx4": {
-    "lat": 33.3222,
-    "lng": 126.8355,
+    "lat": 33.324335,
+    "lng": 126.841705,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx5": {
-    "lat": 33.4176,
-    "lng": 126.6414,
+    "lat": 33.42277,
+    "lng": 126.626572,
     "k100": false,
     "un": false,
     "bf": true
@@ -840,8 +840,8 @@
     "bf": false
   },
   "jdx7": {
-    "lat": 33.386,
-    "lng": 126.496,
+    "lat": 33.391867,
+    "lng": 126.494751,
     "k100": true,
     "un": true,
     "bf": false
@@ -889,8 +889,8 @@
     "bf": false
   },
   "jdx14": {
-    "lat": 33.4939,
-    "lng": 126.4531,
+    "lat": 33.497953,
+    "lng": 126.453156,
     "k100": false,
     "un": false,
     "bf": false
@@ -938,15 +938,15 @@
     "bf": false
   },
   "jdx21": {
-    "lat": 33.5243,
-    "lng": 126.8586,
+    "lat": 33.526003,
+    "lng": 126.857674,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx22": {
-    "lat": 33.5261,
-    "lng": 126.8445,
+    "lat": 33.52352,
+    "lng": 126.863449,
     "k100": false,
     "un": false,
     "bf": false
@@ -973,15 +973,15 @@
     "bf": false
   },
   "jdx26": {
-    "lat": 33.253,
-    "lng": 126.6173,
+    "lat": 33.252436,
+    "lng": 126.623688,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx27": {
-    "lat": 33.2384,
-    "lng": 126.5432,
+    "lat": 33.239847,
+    "lng": 126.545532,
     "k100": false,
     "un": false,
     "bf": true
@@ -1029,8 +1029,8 @@
     "bf": false
   },
   "jdx34": {
-    "lat": 33.5209,
-    "lng": 126.5497,
+    "lat": 33.513483,
+    "lng": 126.548836,
     "k100": false,
     "un": false,
     "bf": false
@@ -1057,8 +1057,8 @@
     "bf": false
   },
   "jdx38": {
-    "lat": 33.456,
-    "lng": 126.494,
+    "lat": 33.469442,
+    "lng": 126.491142,
     "k100": false,
     "un": false,
     "bf": false
@@ -1078,29 +1078,29 @@
     "bf": false
   },
   "jdx41": {
-    "lat": 33.437,
-    "lng": 126.592,
+    "lat": 33.430651,
+    "lng": 126.596977,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx42": {
-    "lat": 33.447,
-    "lng": 126.636,
+    "lat": 33.439409,
+    "lng": 126.629692,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx43": {
-    "lat": 33.427,
-    "lng": 126.669,
+    "lat": 33.437445,
+    "lng": 126.667931,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx44": {
-    "lat": 33.503,
-    "lng": 126.713,
+    "lat": 33.5087,
+    "lng": 126.7157,
     "k100": false,
     "un": false,
     "bf": false
@@ -1113,43 +1113,43 @@
     "bf": false
   },
   "jdx46": {
-    "lat": 33.457,
-    "lng": 126.839,
+    "lat": 33.459961,
+    "lng": 126.831467,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx47": {
-    "lat": 33.464,
-    "lng": 126.832,
+    "lat": 33.47624,
+    "lng": 126.822945,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx48": {
-    "lat": 33.517,
-    "lng": 126.883,
+    "lat": 33.514147,
+    "lng": 126.899933,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx49": {
-    "lat": 33.55167,
-    "lng": 126.83029,
+    "lat": 33.533873,
+    "lng": 126.840416,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx51": {
-    "lat": 33.524,
-    "lng": 126.86,
+    "lat": 33.524984,
+    "lng": 126.860725,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx52": {
-    "lat": 33.43,
-    "lng": 126.926,
+    "lat": 33.434999,
+    "lng": 126.923157,
     "k100": false,
     "un": false,
     "bf": false
@@ -1162,36 +1162,36 @@
     "bf": false
   },
   "jdx54": {
-    "lat": 33.438,
-    "lng": 126.904,
+    "lat": 33.414968,
+    "lng": 126.894028,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx55": {
-    "lat": 33.325,
-    "lng": 126.833,
+    "lat": 33.327528,
+    "lng": 126.836418,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx56": {
-    "lat": 33.27554,
-    "lng": 126.71488,
+    "lat": 33.273321,
+    "lng": 126.703781,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx57": {
-    "lat": 33.247,
-    "lng": 126.562,
+    "lat": 33.245523,
+    "lng": 126.564377,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx58": {
-    "lat": 33.239,
-    "lng": 126.561,
+    "lat": 33.238404,
+    "lng": 126.55938,
     "k100": false,
     "un": false,
     "bf": false
@@ -1204,29 +1204,29 @@
     "bf": false
   },
   "jdx60": {
-    "lat": 33.25,
-    "lng": 126.413,
+    "lat": 33.252626,
+    "lng": 126.414383,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx61": {
-    "lat": 33.30253,
-    "lng": 126.29471,
+    "lat": 33.304441,
+    "lng": 126.299713,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx62": {
-    "lat": 33.30299,
-    "lng": 126.39282,
+    "lat": 33.303858,
+    "lng": 126.392426,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx63": {
-    "lat": 33.305,
-    "lng": 126.32,
+    "lat": 33.301928,
+    "lng": 126.319756,
     "k100": false,
     "un": false,
     "bf": false
@@ -1239,8 +1239,8 @@
     "bf": false
   },
   "jdx65": {
-    "lat": 33.323,
-    "lng": 126.267,
+    "lat": 33.331144,
+    "lng": 126.255829,
     "k100": false,
     "un": false,
     "bf": false
@@ -1267,29 +1267,29 @@
     "bf": false
   },
   "jdx69": {
-    "lat": 33.404,
-    "lng": 126.227,
+    "lat": 33.405268,
+    "lng": 126.228973,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx70": {
-    "lat": 33.321,
-    "lng": 126.268,
+    "lat": 33.339674,
+    "lng": 126.265671,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx71": {
-    "lat": 33.438,
-    "lng": 126.406,
+    "lat": 33.452467,
+    "lng": 126.408836,
     "k100": false,
     "un": false,
     "bf": false
   },
   "jdx72": {
-    "lat": 33.361,
-    "lng": 126.351,
+    "lat": 33.3522,
+    "lng": 126.3518,
     "k100": false,
     "un": false,
     "bf": false
@@ -1421,8 +1421,8 @@
     "bf": false
   },
   "bcx4": {
-    "lat": 35.0977,
-    "lng": 129.1237,
+    "lat": 35.100641,
+    "lng": 129.124443,
     "k100": false,
     "un": false,
     "bf": false
@@ -1435,8 +1435,8 @@
     "bf": false
   },
   "bcx6": {
-    "lat": 35.1571,
-    "lng": 129.08208,
+    "lat": 35.15798,
+    "lng": 129.082802,
     "k100": false,
     "un": false,
     "bf": false
@@ -1463,8 +1463,8 @@
     "bf": false
   },
   "bcx10": {
-    "lat": 35.0489,
-    "lng": 128.9666,
+    "lat": 35.047327,
+    "lng": 128.967491,
     "k100": false,
     "un": false,
     "bf": false
@@ -1484,15 +1484,15 @@
     "bf": false
   },
   "bcx13": {
-    "lat": 35.1022,
-    "lng": 129.0248,
+    "lat": 35.103239,
+    "lng": 129.026848,
     "k100": false,
     "un": false,
     "bf": false
   },
   "bcx14": {
-    "lat": 35.1006,
-    "lng": 129.0281,
+    "lat": 35.10168,
+    "lng": 129.02577,
     "k100": false,
     "un": false,
     "bf": false
@@ -1512,15 +1512,15 @@
     "bf": false
   },
   "bcx17": {
-    "lat": 35.1276,
-    "lng": 129.0968,
+    "lat": 35.129587,
+    "lng": 129.094597,
     "k100": false,
     "un": false,
     "bf": false
   },
   "bcx18": {
-    "lat": 35.2856,
-    "lng": 129.0689,
+    "lat": 35.283842,
+    "lng": 129.068779,
     "k100": false,
     "un": false,
     "bf": false
@@ -1610,8 +1610,8 @@
     "bf": false
   },
   "bcx32": {
-    "lat": 35.1546,
-    "lng": 129.13,
+    "lat": 35.154573,
+    "lng": 129.133034,
     "k100": false,
     "un": false,
     "bf": false
@@ -1694,8 +1694,8 @@
     "bf": false
   },
   "bcx45": {
-    "lat": 35.2223,
-    "lng": 129.0806,
+    "lat": 35.221081,
+    "lng": 129.082649,
     "k100": false,
     "un": false,
     "bf": false
@@ -1995,8 +1995,8 @@
     "bf": false
   },
   "gjx20": {
-    "lat": 35.8389,
-    "lng": 129.2887,
+    "lat": 35.836155,
+    "lng": 129.294121,
     "k100": false,
     "un": false,
     "bf": false
@@ -2282,8 +2282,8 @@
     "bf": false
   },
   "na4": {
-    "lat": 37.20682,
-    "lng": 128.83772,
+    "lat": 37.210897,
+    "lng": 128.816444,
     "k100": false,
     "un": false,
     "bf": false
@@ -2345,8 +2345,8 @@
     "bf": true
   },
   "na11": {
-    "lat": 37.5927,
-    "lng": 129.0908,
+    "lat": 37.602549,
+    "lng": 129.076454,
     "k100": false,
     "un": false,
     "bf": false
@@ -2387,8 +2387,8 @@
     "bf": false
   },
   "nax6": {
-    "lat": 37.0262,
-    "lng": 127.858,
+    "lat": 37.0172,
+    "lng": 127.866,
     "k100": false,
     "un": false,
     "bf": false
@@ -2401,8 +2401,8 @@
     "bf": false
   },
   "nax8": {
-    "lat": 37.4785,
-    "lng": 129.1568,
+    "lat": 37.479315,
+    "lng": 129.160103,
     "k100": false,
     "un": false,
     "bf": false
@@ -2450,8 +2450,8 @@
     "bf": false
   },
   "nax16": {
-    "lat": 37.4781,
-    "lng": 129.1538,
+    "lat": 37.47777,
+    "lng": 129.159477,
     "k100": false,
     "un": false,
     "bf": false

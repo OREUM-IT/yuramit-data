@@ -16,6 +16,8 @@
   - 좌표 = 처음 좌표(lat0·lng0) + fixes.csv 의 seeded·accepted 고침을 fixId 순으로.
     적용 직전 값이 was 와 다르면 실패한다(Android 는 조용히 건너뛰지만 정본은 멈춘다)
   - catFinal = 고침(field=cat) > TourAPI 교정(categories.json apply) > catApp
+  - 공식 중일 이름(nameZh·nameJa) = details.jsonl 의 zh·ja(시작값) + fixes.csv field=name 의 nameZh·nameJa
+    고침. 산출 상세(web place-details.json, places.json)는 고친 값을 쓴다(effective_details)
   - popRank = popularity.json. 합친 id(drop) 의 순위는 별칭을 풀어 keep 에 최솟값으로 붙는다
   - 불변식(place_checks)을 모두 통과해야 쓴다. 임시 파일에 쓴 뒤 바꿔 끼운다
   - --check 는 쓰지 않고 지금 data/derived 와 바이트가 같은지만 본다(CI 용)
@@ -39,15 +41,18 @@ CAT_KO = {"herit": "문화유산·전통체험", "heal": "힐링·생태·체험
 # 정본 장소가 이보다 적으면 입력이 깨진 것으로 본다(설계 '상태 분할': 4,800).
 MIN_EXPECTED = 4800
 
-# fixes.csv field → 고칠 수 있는 master 값
+# fixes.csv field → 고칠 수 있는 master 값. name 의 nameZh·nameJa 는 공식 중일 이름(시작값은 details.jsonl
+# 의 zh·ja)이다. null 로 고치면 공식 이름이 없는 것이 된다(잘못 붙은 공식 이름 비우기, 사용자 결정 2026-12-03)
 FIELD_KEYS = {
-    "coord": {"lat", "lng"}, "name": {"ko", "en"},
+    "coord": {"lat", "lng"}, "name": {"ko", "en", "nameZh", "nameJa"},
     "region": {"locKo", "pickCity", "macro", "regionEn"}, "pickCity": {"pickCity"},
     "macro": {"macro"}, "signgu": {"signgu"}, "cat": {"cat"},
     "badge": {"k100", "un", "bf", "vz"},
     "text": {"hrs", "min", "open", "close", "auto", "yt", "off", "n"},
     "status": {"status"},
 }
+
+NAME_DETAIL_KEYS = {"nameZh": "zh", "nameJa": "ja"}   # 행의 공식 중일 이름 ↔ details.jsonl 키
 
 INPUTS = ("places/master.csv", "places/details.jsonl", "places/aliases.csv", "places/fixes.csv",
           "places/web-layout.json", "data/mapping/cities.json",
@@ -176,7 +181,9 @@ def build(inp):
     if errors:
         raise BuildError("고침을 적용하지 못했습니다:\n  " + "\n  ".join(errors[:30]))
     # 사람이 고친 영어 이름(fixes.csv field=name 의 en, history 포함)은 analytics English 에 쓴다(1단계와 같게,
-    # 사용자 결정 2026-12-03). 지금 en 이 그 고침 값일 때만이다. 앱이 만든 영어 이름은 넣지 않는다
+    # 사용자 결정 2026-12-03). 지금 en 이 그 고침 값일 때만이다. 앱이 만든 고침은 여기에 세지 않는다 — 그래서
+    # nameEnSource=app 장소의 앱 이름은 나가지 않지만, official 장소의 en 을 Android 가 바꾼 17곳은 official 이라
+    # 나간다(둘지는 보류된 사용자 결정, project.py 머리 주석)
     human_en = human_en_names(inp["fixes"])
     for r in rows:
         r["catFinal"] = r["cat"]
@@ -194,6 +201,30 @@ def build(inp):
     for r in rows:
         r["popRank"] = best.get(r["id"]) if r["status"] == "active" else ranks.get(r["id"])
     return rows
+
+
+def effective_details(rows, details):
+    """details.jsonl 에 공식 중일 이름 고침(fixes.csv field=name 의 nameZh·nameJa)을 얹은 상세.
+
+    details.jsonl 의 zh·ja 는 시작값이다(master.csv 의 lat0·lng0 처럼 고침이 그 위에 얹힌다). 산출물
+    (web place-details.json, places.json)과 합치기(place-merge 의 mergeDetail)는 고친 값을 쓴다.
+    값이 바뀐 장소만 새 dict 로 바꾸고 다른 키와 그 순서는 그대로 둔다. 비운 이름(null)은 키를 뺀다."""
+    out = details
+    for r in rows:
+        base = details.get(r["id"]) or {}
+        change = {k: r[f] for f, k in NAME_DETAIL_KEYS.items() if base.get(k) != r[f]}
+        if not change:
+            continue
+        if out is details:
+            out = dict(details)
+        d = dict(base)
+        for k, v in change.items():
+            if v in (None, ""):
+                d.pop(k, None)
+            else:
+                d[k] = v
+        out[r["id"]] = d
+    return out
 
 
 def v2_record(r, d):
@@ -289,13 +320,14 @@ def validate(inp):
 def produce_from(inp):
     """load_inputs() 꼴의 입력 → (파일, 행, 입력). 불변식을 통과하지 못하면 BuildError."""
     rows = build(inp)
-    files = project.project(rows, inp["details"], inp["cities"], inp["layout"], inp["theme"])
+    details = effective_details(rows, inp["details"])
+    files = project.project(rows, details, inp["cities"], inp["layout"], inp["theme"])
     core = json.loads(files["web/planner/regions.core.json"])
     problems = check(rows, inp, core)
     ordered = sorted(rows, key=lambda r: r["order"])
     places = {"schemaVersion": 2,
               "count": sum(1 for r in rows if r["status"] == "active"),
-              "places": [v2_record(r, inp["details"].get(r["id"], {})) for r in ordered]}
+              "places": [v2_record(r, details.get(r["id"], {})) for r in ordered]}
     problems += chk.no_escape_literals(places)
     if problems:
         raise BuildError(f"불변식 {len(problems)}건 실패:\n  " + "\n  ".join(problems[:40]))
@@ -365,9 +397,38 @@ def manifest(files, rows, inp, root, previous=None):
             "datalab": {"file": "data/derived/popularity.json",
                         "places": len(inp["popularity"]["ranks"])},
             "signgu": "웹 build-signgu.mjs(카카오 coord2RegionCode) 값을 시작값으로 옮김",
+            **fix_sources(inp["fixes"]),
         },
         "generatedAt": gen,
     }
+
+
+def fix_sources(fixes):
+    """고침 출처 요약(manifest externalSources). source 의 'overture <릴리스>[ point]'·'android <커밋>' 을
+    센다. seeded·accepted(빌드가 적용한 고침)만 센다. overture 의 pointCoords 는 고친 좌표가 Overture
+    장소 점 좌표 그대로인 고침 수(source 끝이 point)다 — 그 좌표를 이 레포와 산출물이 다시 배포한다."""
+    over, points, android = Counter(), Counter(), Counter()
+    for f in fixes:
+        if f["status"] not in pm.APPLIED:
+            continue
+        for part in f["source"].split(" · "):
+            w = part.split()
+            if len(w) >= 2 and w[0] == "overture":
+                over[w[1]] += 1
+                if w[2:] == ["point"]:
+                    points[w[1]] += 1
+            if len(w) >= 2 and w[0] == "android":
+                android[w[1]] += 1
+    out = {}
+    if over:
+        out["overture"] = {"releases": dict(sorted(over.items())), "theme": "places",
+                           "url": "https://overturemaps.org"}
+        if points:
+            out["overture"]["pointCoords"] = dict(sorted(points.items()))
+    if android:
+        out["android"] = {"repo": "OREUM-IT/yuramit-android",
+                          "commits": dict(sorted(android.items()))}
+    return out
 
 
 def dirty_inputs(root):

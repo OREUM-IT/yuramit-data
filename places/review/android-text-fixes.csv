@@ -1,0 +1,441 @@
+row,file,target,name,keys,class,decision,fixId,note
+1,planner/regions.json,hubs/수원,수원버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+2,course/hubs.json,regionHubs/수원,수원버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+3,planner/regions.json,hubs/정선,정선버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+4,course/hubs.json,regionHubs/정선,정선버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+5,planner/regions.json,hubs/충주,충주공용버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+6,course/hubs.json,regionHubs/충주,충주공용버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+7,planner/regions.json,hubs/영월,영월시외버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+8,course/hubs.json,regionHubs/영월,영월시외버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+9,planner/regions.json,hubs/신안,목포종합버스터미널,busEn busKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+10,planner/tic.json,name=연안여객터미널 관광안내소 tel=032-518-3166,연안여객터미널 관광안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+11,planner/tic.json,name=옥천(부산)휴게소 안내소 tel=043-731-8521,옥천(부산)휴게소 안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+12,planner/tic.json,name=옥천(서울)휴게소 안내소 tel=043-731-8096,옥천(서울)휴게소 안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+13,planner/tic.json,name=시외버스터미널 관광안내소 tel=033-440-2575,시외버스터미널 관광안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+14,planner/tic.json,name=시외버스터미널안내소 tel=052-229-6353,시외버스터미널안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+15,planner/tic.json,name=지리산(고서)휴게소 tel=063-636-5880,지리산(고서)휴게소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+16,planner/tic.json,name=지리산(상) tel=063-6362-720,지리산(상),addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+17,planner/tic.json,name=금강철새조망대 tel=063-453-6273,금강철새조망대,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+18,planner/tic.json,name=고인돌안내소 tel=063-560-2715,고인돌안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+19,planner/tic.json,name=터미널 안내소 tel=063-281-2739,터미널 안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+20,planner/tic.json,name=사천(부산)휴게소 안내소 tel=055-854-6694,사천(부산)휴게소 안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+21,planner/tic.json,name=사천(순천)휴게소 안내소 tel=055-854-9480,사천(순천)휴게소 안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+22,planner/tic.json,name=의료관광안내센터(서울) tel=02-752-2102,의료관광안내센터(서울),addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+23,planner/tic.json,name=여객선터미널안내소 tel=055-642-8392,여객선터미널안내소,addr city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+24,planner/tic.json,name=제주종합관광안내소(부두) tel=064-758-7181,제주종합관광안내소(부두),addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+25,planner/tic.json,name=부산광역시관광협회 tel=051-463-3111,부산광역시관광협회,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+26,planner/tic.json,name=서울관광재단 tel=0237880800,서울관광재단,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+27,planner/tic.json,name=부산관광안내소(김해공항 국제선) tel=051-973-2800,부산관광안내소(김해공항 국제선),addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+28,planner/tic.json,name=부산관광안내소(김해공항 국내선) tel=051-973-4607,부산관광안내소(김해공항 국내선),addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+29,planner/tic.json,name=인천항국제여객터미널관광안내소 tel=032-834-1350,인천항국제여객터미널관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+30,planner/tic.json,name=전라남도관광협회 tel=061-285-0832,전라남도관광협회,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+31,planner/tic.json,name=부산역 부산관광안내소 tel=051-441-6565,부산역 부산관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+32,planner/tic.json,name=순천터미널관광안내소 tel=061-749-3839,순천터미널관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+33,planner/tic.json,name=광희시장안내소 tel=02-2233-2370,광희시장안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+34,planner/tic.json,name=속초 시외버스터미널 관광안내소 tel=033-639-2830,속초 시외버스터미널 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+35,planner/tic.json,name=삼척시립박물관 관광안내소 tel=033-575-0768,삼척시립박물관 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+36,planner/tic.json,name=죽서루 관광안내소 tel=033-575-1330,죽서루 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+37,planner/tic.json,name=춘천(부산방향) 안내소 tel=033-264-0393,춘천(부산방향) 안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+38,planner/tic.json,name=이천(통영)휴게소 tel=031-637-0987,이천(통영)휴게소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+39,planner/tic.json,name=보령종합터미널 관광안내소 tel=041-930-3869,보령종합터미널 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+40,planner/tic.json,name=기흥역 관광안내소 tel=031-274-0538,기흥역 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+41,planner/tic.json,name=공산성 안내소 tel=041-856-7700,공산성 안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+42,planner/tic.json,name=양주역관광안내소 tel=031-840-3357,양주역관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+43,planner/tic.json,name=창녕박물관 관광안내소 tel=055-530-1999,창녕박물관 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+44,planner/tic.json,name=창원중앙역 관광안내소 tel=055-289-8815,창원중앙역 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+45,planner/tic.json,name=창원의집관광안내소 tel=055-253-3695,창원의집관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+46,planner/tic.json,name=선운산 관광안내소 tel=063-560-8687,선운산 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+47,planner/tic.json,name=통일안보공원 관광안내소 tel=033-681-8378,통일안보공원 관광안내소,city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+48,planner/tic.json,name=고성군 화진포관광안내소 tel=033-680-3677,고성군 화진포관광안내소,city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+49,planner/tic.json,name=용촌관광교통안내소 tel=033-680-3676,용촌관광교통안내소,city,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+50,translations/addresses.en.json,강원특별자치도 삼척시 성내동 9-3,,강원특별자치도 삼척시 성내동 9-3,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+51,translations/addresses.en.json,강원특별자치도 삼척시 엑스포로 54,,강원특별자치도 삼척시 엑스포로 54,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+52,translations/addresses.en.json,강원특별자치도 속초시 동명동 261-16,,강원특별자치도 속초시 동명동 261-16,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+53,translations/addresses.en.json,강원특별자치도 춘천시 동내면 사암리 산 121-1,,강원특별자치도 춘천시 동내면 사암리 산 121-1,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+54,translations/addresses.en.json,강원특별자치도 화천군 화천읍 상승로 38-5,,강원특별자치도 화천군 화천읍 상승로 38-5,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+55,translations/addresses.en.json,경기 양주시 남방동 118-1,,경기 양주시 남방동 118-1,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+56,translations/addresses.en.json,경기 이천시 마장면 중부고속도로 82,,경기 이천시 마장면 중부고속도로 82,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+57,translations/addresses.en.json,경남 창녕군 창녕읍 창밀로 34,,경남 창녕군 창녕읍 창밀로 34,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+58,translations/addresses.en.json,경남 창원시 의창구 사림로16번길 59,,경남 창원시 의창구 사림로16번길 59,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+59,translations/addresses.en.json,경남 통영시 서호동 316,,경남 통영시 서호동 316,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+60,translations/addresses.en.json,서울 중구 마장로1길 21,,서울 중구 마장로1길 21,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+61,translations/addresses.en.json,인천 연수구 국제항만대로326번길 57,,인천 연수구 국제항만대로326번길 57,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+62,translations/addresses.en.json,인천 제물포구 연안부두로 70,,인천 제물포구 연안부두로 70,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+63,translations/addresses.en.json,전남광주통합특별시 순천시 장천동 18-22,,전남광주통합특별시 순천시 장천동 18-22,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+64,translations/addresses.en.json,전북특별자치도 군산시 성산면 철새로 120,,전북특별자치도 군산시 성산면 철새로 120,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+65,translations/addresses.en.json,전북특별자치도 전주시 덕진구 금암동,,전북특별자치도 전주시 덕진구 금암동,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+66,translations/addresses.en.json,제주특별자치도 제주시 임항로 111,,제주특별자치도 제주시 임항로 111,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+67,translations/addresses.en.json,충남 공주시 웅진로 280,,충남 공주시 웅진로 280,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+68,translations/addresses.en.json,충남 보령시 궁촌동 347,,충남 보령시 궁촌동 347,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+69,translations/addresses.en.json,충북 옥천군 옥천읍 매화리 251-4,,충북 옥천군 옥천읍 매화리 251-4,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+70,translations/addresses.en.json,충북 옥천군 옥천읍 옥천동이로 242-34,,충북 옥천군 옥천읍 옥천동이로 242-34,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+71,planner/tic.json,name=수원역 종합 관광안내소 tel=031-5191-4672,수원역 종합 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+72,planner/tic.json,name=포항역(동해선) 관광안내소 tel=054-270-5837,포항역(동해선) 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+73,planner/tic.json,name=김포공항관광정보센터 tel=02-2660-2486~7,김포공항관광정보센터,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+74,planner/tic.json,name=충주 공용버스터미널 관광안내소 tel=043-850-7329,충주 공용버스터미널 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+75,planner/tic.json,name=정방폭포 관광안내소 tel=064-732-1393,정방폭포 관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+76,planner/tic.json,name=논산역관광안내소 tel=041-730-4540,논산역관광안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+77,translations/addresses.en.json,경북 포항시 북구 흥해읍 포항역로 1,,경북 포항시 북구 흥해읍 포항역로 1,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+78,translations/addresses.en.json,서울 강서구 하늘길 38,,서울 강서구 하늘길 38,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+79,translations/addresses.en.json,제주특별자치도 서귀포시 칠십리로214번길 31,,제주특별자치도 서귀포시 칠십리로214번길 31,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+80,translations/addresses.en.json,충남 논산시 해월로 236-12,,충남 논산시 해월로 236-12,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+81,planner/stays.json,sns1,탑정호 권역 숙소,areaEn areaKo qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+82,planner/stays.json,sc2,충주호·수안보 온천 숙소,en ko,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+83,planner/stays.json,sss9,해미읍성 권역 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+84,planner/stays.json,ssc3,국립생태원 권역 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+85,planner/stays.json,sw2,수원역 권역 호텔,areaEn areaKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+86,planner/stays.json,sx19,주왕산 권역 숙소,areaEn areaKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+87,planner/stays.json,sy2,동강시스타 리조트,areaEn areaKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+88,planner/stays.json,sx4,조안면 강변 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+89,planner/stays.json,sx7,자작나무숲 권역 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+90,planner/places.json,rs432,하운드호텔 목포평화광장점,en,정본,accepted,1598,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+91,planner/places.json,rs503,호텔야자 목포평화광장점,en,정본,accepted,1599,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+92,planner/places.json,rs525,글로스터호텔 킨텍스,en,정본,accepted,1600,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+93,planner/places.json,rs186,바람의언덕 호텔&리조트,en,정본,accepted,1601,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+94,planner/places.json,rs46,하이원리조트 힐콘도,en,정본,accepted,1602,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+95,planner/places.json,rs138,하이원리조트 밸리콘도,en,정본,accepted,1603,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+96,planner/places.json,rs2,소노캄 델피노,en,정본,accepted,1604,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+97,planner/places.json,rs3,소노벨 델피노,en,정본,accepted,1605,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+98,planner/places.json,rs11,소노펠리체 빌리지 델피노,en,정본,accepted,1606,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+99,planner/places.json,rs508,상주은모래비치 오토캠핑장,en,정본,accepted,1607,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+100,planner/places.json,rs215,인제스피디움 호텔,en,정본,accepted,1608,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+101,planner/places.json,rs99,소노벨 천안,en,정본,accepted,1609,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+102,names/zh.json,rs525,글로스터호텔 킨텍스,rs525,웹 전용 층,translations,1657,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(킨텍스 전시장) 이름이라 fix 1657 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+103,planner/place-details.json,rs525,글로스터호텔 킨텍스,zh,웹 전용 층,translations,1657,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(킨텍스 전시장) 이름이라 fix 1657 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+104,names/zh.json,rs186,바람의언덕 호텔&리조트,rs186,웹 전용 층,translations,1658,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(바람의언덕 관광지) 이름이라 fix 1658 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+105,planner/place-details.json,rs186,바람의언덕 호텔&리조트,zh,웹 전용 층,translations,1658,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(바람의언덕 관광지) 이름이라 fix 1658 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+106,names/zh.json,rs46,하이원리조트 힐콘도,rs46,웹 전용 층,translations,1659,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1659 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+107,planner/place-details.json,rs46,하이원리조트 힐콘도,zh,웹 전용 층,translations,1659,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1659 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+108,names/zh.json,rs138,하이원리조트 밸리콘도,rs138,웹 전용 층,translations,1660,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1660 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+109,planner/place-details.json,rs138,하이원리조트 밸리콘도,zh,웹 전용 층,translations,1660,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1660 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+110,names/zh.json,rs508,상주은모래비치 오토캠핑장,rs508,웹 전용 층,translations,1661,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(상주은모래비치 해변) 이름이라 fix 1661 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+111,planner/place-details.json,rs508,상주은모래비치 오토캠핑장,zh,웹 전용 층,translations,1661,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(상주은모래비치 해변) 이름이라 fix 1661 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+112,names/zh.json,rs215,인제스피디움 호텔,rs215,웹 전용 층,translations,1662,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(인제스피디움 단지) 이름이라 fix 1662 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+113,planner/place-details.json,rs215,인제스피디움 호텔,zh,웹 전용 층,translations,1662,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(인제스피디움 단지) 이름이라 fix 1662 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+114,names/ja.json,rs186,바람의언덕 호텔&리조트,rs186,웹 전용 층,translations,1658,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(바람의언덕 관광지) 이름이라 fix 1658 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+115,planner/place-details.json,rs186,바람의언덕 호텔&리조트,ja,웹 전용 층,translations,1658,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(바람의언덕 관광지) 이름이라 fix 1658 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+116,names/ja.json,rs46,하이원리조트 힐콘도,rs46,웹 전용 층,translations,1659,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1659 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+117,planner/place-details.json,rs46,하이원리조트 힐콘도,ja,웹 전용 층,translations,1659,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1659 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+118,names/ja.json,rs138,하이원리조트 밸리콘도,rs138,웹 전용 층,translations,1660,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1660 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+119,planner/place-details.json,rs138,하이원리조트 밸리콘도,ja,웹 전용 층,translations,1660,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(하이원리조트 단지) 이름이라 fix 1660 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+120,names/ja.json,rs508,상주은모래비치 오토캠핑장,rs508,웹 전용 층,translations,1661,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(상주은모래비치 해변) 이름이라 fix 1661 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+121,planner/place-details.json,rs508,상주은모래비치 오토캠핑장,ja,웹 전용 층,translations,1661,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(상주은모래비치 해변) 이름이라 fix 1661 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+122,names/ja.json,rs215,인제스피디움 호텔,rs215,웹 전용 층,translations,1662,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(인제스피디움 단지) 이름이라 fix 1662 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+123,planner/place-details.json,rs215,인제스피디움 호텔,ja,웹 전용 층,translations,1662,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(인제스피디움 단지) 이름이라 fix 1662 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+124,translations/place-names.es.json,rs186,바람의언덕 호텔&리조트,rs186,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+125,translations/place-names.es.json,rs46,하이원리조트 힐콘도,rs46,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+126,translations/place-names.es.json,rs138,하이원리조트 밸리콘도,rs138,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+127,translations/place-names.es.json,rs2,소노캄 델피노,rs2,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+128,translations/place-names.es.json,rs3,소노벨 델피노,rs3,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+129,translations/place-names.es.json,rs11,소노펠리체 빌리지 델피노,rs11,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+130,translations/place-names.es.json,rs508,상주은모래비치 오토캠핑장,rs508,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+131,translations/place-names.es.json,rs215,인제스피디움 호텔,rs215,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+132,translations/place-names.es.json,rs99,소노벨 천안,rs99,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+133,planner/added-places.json,ctm8311c78e,어비계곡,locKo pickCity,정본,accepted,1610 1611,
+134,planner/added-places.json,ctm6d0240cd,대왕별 아이누리,locKo macro pickCity,정본,accepted,1612 1613,
+135,planner/places.json,nax321,물의정원,locKo pickCity,정본,accepted,1614,
+136,planner/place-details.json,ctm6d0240cd/desc,대왕별 아이누리,en ko,정본,details,,places/details.jsonl 에 직접 반영
+137,planner/place-details.json,ctm8beb23f0/desc,천안시립미술관,en ko,정본,details,,places/details.jsonl 에 직접 반영
+138,home/citytour.json,region=충주 name=충주시티투어,충주시티투어,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+139,home/citytour.json,region=김해 name=문화에반해,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+140,home/citytour.json,region=김해 name=역사에반해,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+141,home/citytour.json,region=김해 name=자연에반해,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+142,home/citytour.json,region=김해 name=김해에반해,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+143,home/citytour.json,region=안성 name=안성시티투어,안성시티투어,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+144,planner/regions.json,origins/pohangPort,포항여객선터미널 (울릉 항로),arrEn arrKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+145,course/hubs.json,origins/pohangPort,포항여객선터미널 (울릉 항로),arrEn arrKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+146,planner/regions.json,origins/mukhoPort,묵호항 여객선터미널 (울릉 항로),arrEn arrKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+147,course/hubs.json,origins/mukhoPort,묵호항 여객선터미널 (울릉 항로),arrEn arrKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+148,planner/regions.json,origins/hupoPort,후포항 여객터미널 (울릉 항로),arrEn arrKo arrLat arrLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+149,course/hubs.json,origins/hupoPort,후포항 여객터미널 (울릉 항로),arrEn arrKo arrLat arrLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+150,planner/regions.json,origins/gangneungPort,강릉항 여객터미널 (울릉 항로),arrEn arrKo arrLat arrLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+151,course/hubs.json,origins/gangneungPort,강릉항 여객터미널 (울릉 항로),arrEn arrKo arrLat arrLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+152,planner/ferry.json,routes/ulleung,,arr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+153,planner/ferry.json,routes/ulleung,,arr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+154,planner/regions.json,hubs/동해,동해종합버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+155,course/hubs.json,regionHubs/동해,동해종합버스터미널,busLat busLng,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+156,translations/addresses.en.json,울산 남구 화합로 133,,울산 남구 화합로 133,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+157,translations/addresses.en.json,전북특별자치도 남원시 아영면 광주대구고속도로 75,,전북특별자치도 남원시 아영면 광주대구고속도로 75,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+158,translations/addresses.en.json,전북특별자치도 남원시 아영면 광주대구고속도로 76,,전북특별자치도 남원시 아영면 광주대구고속도로 76,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+159,translations/addresses.en.json,경남 사천시 곤양면 서삼로 619,,경남 사천시 곤양면 서삼로 619,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+160,translations/addresses.en.json,경남 사천시 곤양면 묵실길 31-11,,경남 사천시 곤양면 묵실길 31-11,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+161,translations/addresses.en.json,경기 용인시 기흥구 중부대로 지하 460,,경기 용인시 기흥구 중부대로 지하 460,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+162,translations/addresses.en.json,전북특별자치도 고창군 아산면 선운사로 158-4,,전북특별자치도 고창군 아산면 선운사로 158-4,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+163,planner/tic.json,name=팔달문 안내소 tel=031-5191-2765,팔달문 안내소,addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+164,translations/addresses.en.json,경기 수원시 팔달구 정조로777번길 16,,경기 수원시 팔달구 정조로777번길 16,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+165,translations/addresses.en.json,충북 충주시 봉계1길 49,,충북 충주시 봉계1길 49,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+166,planner/places.json,rs245,아난티 코드,en,정본,accepted,1615,
+167,translations/place-names.en.json,rs245,아난티 코드,rs245,정본,projection,,웹 place-names.en.json 은 nameEnSource=app 장소의 en 을 투영한다. 같은 장소의 en 고침이 이 값을 만든다
+168,translations/place-names.es.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+169,translations/place-names.zh.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+170,translations/place-names.ja.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+171,planner/places.json,rs548,소노벨제주 신관,en,정본,accepted,1616,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+172,names/zh.json,rs548,소노벨제주 신관,rs548,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+173,planner/place-details.json,rs548,소노벨제주 신관,zh,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+174,names/ja.json,rs548,소노벨제주 신관,rs548,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+175,planner/place-details.json,rs548,소노벨제주 신관,ja,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
+176,translations/place-names.es.json,rs548,소노벨제주 신관,rs548,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+177,planner/places.json,ctt317,신정호지방정원,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+178,planner/added-places.json,ctmc1225c3e,신정호 정원,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+179,planner/place-aliases.json,ctt317,신정호지방정원,ctt317,정본,merged,,ctt317 → nax656
+180,planner/place-aliases.json,ctmc1225c3e,신정호 정원,ctmc1225c3e,정본,merged,,ctmc1225c3e → nax656
+181,planner/place-details.json,nax656,신정호수공원,ct url,정본,merged,,합친 ctt317 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+182,planner/added-places.json,ctmc944883e,강화평화전망대,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+183,planner/place-aliases.json,ctmc944883e,강화평화전망대,ctmc944883e,정본,merged,,ctmc944883e → ro42
+184,planner/place-details.json,ro42/desc,강화제적봉 평화전망대,en,정본,merged,,합친 ctmc944883e 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+185,planner/places.json,ro110,대한불교조계종 동학사,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+186,planner/place-aliases.json,ro110,대한불교조계종 동학사,ro110,정본,merged,,ro110 → nax1090 · 앱은 옮기지 않았지만 place-merge 규칙대로 옮긴 값: 상세 zh '东鹤寺（公州）'; 상세 ja '東鶴寺'
+187,planner/place-details.json,nax1090,계룡산 동학사,rs url,정본,merged,,합친 ro110 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+188,planner/places.json,ro251,국립해양유산연구소,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+189,planner/place-aliases.json,ro251,국립해양유산연구소,ro251,정본,merged,,ro251 → nax217 · keep 에 맞지 않아 옮기지 않은 drop 값(앱도 옮기지 않음): 상세 zh '国立海洋遗产研究所'(ro251 의 공식 중국어 이름은 국립해양유산연구소(연구소) 이름이다); 상세 ja '国立海洋遺産研究所'(ro251 의 공식 일본어 이름은 국립해양유산연구소(연구소) 이름이다)
+190,planner/place-details.json,nax217,국립해양유물전시관,rs url,정본,merged,,합친 ro251 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+191,translations/names.en.json,국립해양유산연구소,,국립해양유산연구소,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+192,planner/places.json,ro361,마금산원탕보양온천,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+193,planner/place-aliases.json,ro361,마금산원탕보양온천,ro361,정본,merged,,ro361 → nax959
+194,planner/places.json,nax959,마금산온천,vz,정본,merged,,합친 ro361 의 값 옮기기: place-merge 가 옮긴 값과 같은지 확인
+195,planner/place-details.json,nax959,마금산온천,rs url,정본,merged,,합친 ro361 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+196,planner/added-places.json,ctm1a44365c,물레길 카누,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+197,planner/place-aliases.json,ctm1a44365c,물레길 카누,ctm1a44365c,정본,merged,,ctm1a44365c → ro489
+198,planner/place-details.json,ro489/desc,춘천중도물레길,en,정본,merged,,합친 ctm1a44365c 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+199,planner/places.json,ro509,넓은들 학원농장,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+200,planner/place-aliases.json,ro509,넓은들 학원농장,ro509,정본,merged,,ro509 → nax1231
+201,planner/place-details.json,nax1231,학원농장 청보리밭,rs url,정본,merged,,합친 ro509 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+202,planner/places.json,nax1411,충주 세계무술공원,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+203,planner/place-aliases.json,nax1411,충주 세계무술공원,nax1411,정본,merged,,nax1411 → ro546
+204,planner/places.json,ro546,충주탄금공원(구 세계무술공원),bf hrs,정본,merged,,합친 nax1411 의 값 옮기기: place-merge 가 옮긴 값과 같은지 확인
+205,planner/place-details.json,ro546/desc,충주탄금공원(구 세계무술공원),en,정본,merged,,합친 nax1411 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+206,planner/places.json,ro639,안민고개 벚꽃길,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+207,planner/place-aliases.json,ro639,안민고개 벚꽃길,ro639,정본,merged,,ro639 → nax953
+208,planner/place-details.json,nax953,안민고개 전망대,rs url,정본,merged,,합친 ro639 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+209,planner/places.json,nax1413,옥정호 외얏날,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+210,planner/place-aliases.json,nax1413,옥정호 외얏날,nax1413,정본,merged,,nax1413 → ro889 · keep 에 맞지 않아 옮기지 않은 drop 값(앱도 옮기지 않음): hrs '상시 개방 · 무료'(옥정호 외얏날 전망 언덕의 운영 정보라 붕어섬생태공원 운영 정보가 아니다); 상세 desc.en 'A lookout hill over the Okjeong lake bends.'(외얏날 전망 언덕 설명이라 붕어섬생태공원 설명이 아니다)
+211,planner/places.json,ro889,옥정호 붕어섬생태공원,bf,정본,merged,,합친 nax1413 의 값 옮기기: place-merge 가 옮긴 값과 같은지 확인
+212,planner/place-details.json,na4/src,정선 하이원 스키장 / 워터월드,en ko,정본,details,,places/details.jsonl 에 직접 반영
+213,theme/extras.json,rescene-route/na4/src,정선 하이원 스키장 / 워터월드,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+214,planner/added-places.json,ctm396d139f,보경사,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+215,planner/place-aliases.json,ctm396d139f,보경사,ctm396d139f,정본,merged,,ctm396d139f → nax229
+216,planner/added-places.json,ctm0930aa75,갑사,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+217,planner/place-aliases.json,ctm0930aa75,갑사,ctm0930aa75,정본,merged,,ctm0930aa75 → nax836
+218,planner/added-places.json,ctm7c177739,경상남도수목원,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+219,planner/place-aliases.json,ctm7c177739,경상남도수목원,ctm7c177739,정본,merged,,ctm7c177739 → nax1054
+220,planner/added-places.json,ctm7c8c30bb,구드래 선착장,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+221,planner/place-aliases.json,ctm7c8c30bb,구드래 선착장,ctm7c8c30bb,정본,merged,,ctm7c8c30bb → nax1073
+222,planner/added-places.json,ctm5a1f438c,신원사,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+223,planner/place-aliases.json,ctm5a1f438c,신원사,ctm5a1f438c,정본,merged,,ctm5a1f438c → nax1091
+224,planner/added-places.json,ctm79d8d2f1,나리농원,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+225,planner/place-aliases.json,ctm79d8d2f1,나리농원,ctm79d8d2f1,정본,merged,,ctm79d8d2f1 → nax1161
+226,planner/added-places.json,ctma9af0303,영월 흥녕사지,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+227,planner/place-aliases.json,ctma9af0303,영월 흥녕사지,ctma9af0303,정본,merged,,ctma9af0303 → ywx6
+228,planner/added-places.json,ctm772c865b,목아불교박물관,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+229,planner/place-aliases.json,ctm772c865b,목아불교박물관,ctm772c865b,정본,merged,,ctm772c865b → ctm5a7aaf92
+230,home/citytour.json,region=대구 name=테마(야경 4~10월),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+231,home/citytour.json,region=대구 name=테마-전통5일장-군위전통시장,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+232,home/citytour.json,region=대구 name=테마-전통5일장-현풍백년도깨비시장,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+233,home/citytour.json,region=대구 name=테마-방방곡곡(사시사철),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+234,home/citytour.json,region=대구 name=테마-방방곡곡(군위군 돋보기),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+235,home/citytour.json,region=대구 name=테마-방방곡곡(낙동강),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+236,home/citytour.json,region=대구 name=테마-방방곡곡(팔공산),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+237,home/citytour.json,region=대구 name=도심순환코스(12개 정류장),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+238,home/citytour.json,region=대구 name=테마(야경 11~3월),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+239,home/citytour.json,region=천안 name=일요일,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+240,home/citytour.json,region=천안 name=토요일,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+241,home/citytour.json,region=천안 name=목요일,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+242,home/citytour.json,region=천안 name=화요일,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+243,home/citytour.json,region=태백 name=통리장 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+244,home/citytour.json,region=태백 name=황지자유시장 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+245,home/citytour.json,region=양산 name=양산시 가을 시티투어 (자연관광코스),양산시 가을 시티투어 (자연관광코스),url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+246,home/citytour.json,region=양산 name=양산시 가을 시티투어 (역사문화코스),양산시 가을 시티투어 (역사문화코스),url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+247,home/citytour.json,region=양산 name=2025 6월 시티투어,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+248,home/citytour.json,region=양산 name=봄꽃체험코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+249,home/citytour.json,region=정선 name=아리랑열차 연계형 시티투어2,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+250,home/citytour.json,region=정선 name=아리랑열차 연계형 시티투어 1,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+251,home/citytour.json,region=정선 name=와와정선 2층 투어버스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+252,home/citytour.json,region=군산 name=(박물관 출발) 고군산코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+253,home/citytour.json,region=군산 name=(익산역 출발) 고군산시간여행코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+254,home/citytour.json,region=군산 name=고군산시간여행코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+255,home/citytour.json,region=제천 name=제천관광택시,제천관광택시,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+256,home/citytour.json,region=태안 name=광역코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+257,home/citytour.json,region=태안 name=남부코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+258,home/citytour.json,region=태안 name=북부코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+259,home/citytour.json,region=태안 name=북부코스남부코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+260,home/citytour.json,region=평창 name=남부권 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+261,home/citytour.json,region=평창 name=북부권 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+262,home/citytour.json,region=양구 name=해안DMZ트래킹 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+263,home/citytour.json,region=양구 name=힐링산책코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+264,home/citytour.json,region=양구 name=방산나들이코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+265,home/citytour.json,region=곡성 name=압록권역 순환버스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+266,home/citytour.json,region=곡성 name=읍권 순환버스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+267,home/citytour.json,region=대전 name=가족여행,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+268,home/citytour.json,region=대전 name=야경,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+269,home/citytour.json,region=대전 name=힐링(장태산),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+270,home/citytour.json,region=대전 name=힐링(만인산),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+271,home/citytour.json,region=대전 name=역사문화(동춘당),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+272,home/citytour.json,region=대전 name=역사문화(효월드),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+273,home/citytour.json,region=대전 name=대덕특구탐방,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+274,home/citytour.json,region=대전 name=생태교육,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+275,home/citytour.json,region=대전 name=다크투어,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+276,home/citytour.json,"region=대전 name=광역투어(셋째주, 일)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+277,home/citytour.json,"region=대전 name=광역투어(셋째주, 토)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+278,home/citytour.json,"region=대전 name=광역투어(둘째주, 일)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+279,home/citytour.json,"region=대전 name=광역투어(둘째주, 토)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+280,home/citytour.json,"region=대전 name=광역투어(첫주, 일)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+281,home/citytour.json,"region=대전 name=광역투어(첫주, 토)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+282,home/citytour.json,region=대전 name=대청호코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+283,home/citytour.json,region=대전 name=남부코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+284,home/citytour.json,region=대전 name=언택트세이프(B),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+285,home/citytour.json,region=대전 name=언택트세이프(A),,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+286,home/citytour.json,"region=대전 name=광역투어(다섯째주, 일)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+287,home/citytour.json,"region=대전 name=광역투어(다섯째주, 토)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+288,home/citytour.json,"region=대전 name=광역투어(넷재주, 일)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+289,home/citytour.json,"region=대전 name=광역투어(넷재주, 토)",,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+290,home/citytour.json,region=대전 name=언택트세이프?,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+291,home/citytour.json,region=아산 name=인생네컷 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+292,home/citytour.json,region=아산 name=休캉스 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+293,home/citytour.json,region=아산 name=아산도심핫플코스,아산도심핫플코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+294,home/citytour.json,region=아산 name=예술맛집 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+295,home/citytour.json,region=아산 name=역사기행 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+296,home/citytour.json,region=서천 name=전라권코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+297,home/citytour.json,region=서천 name=광역코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+298,home/citytour.json,region=서천 name=힐링코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+299,home/citytour.json,region=서천 name=문화코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+300,home/citytour.json,region=홍천 name=홍천시티투어,홍천시티투어,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+301,home/citytour.json,region=나주 name=정기코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+302,home/citytour.json,region=단양 name=단양군시티투어,단양군시티투어,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+303,home/citytour.json,region=서울 name=EG투어버스 B코스,EG투어버스 B코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+304,home/citytour.json,region=서울 name=EG투어버스 A코스,EG투어버스 A코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+305,home/citytour.json,region=서울 name=EG투어버스 G코스,EG투어버스 G코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+306,home/citytour.json,region=서울 name=EG투어버스 F코스,EG투어버스 F코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+307,home/citytour.json,region=서울 name=EG투어버스 E코스,EG투어버스 E코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+308,home/citytour.json,region=서울 name=EG투어버스 D코스,EG투어버스 D코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+309,home/citytour.json,region=서울 name=EG투어버스 C코스,EG투어버스 C코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+310,home/citytour.json,region=서울 name=EG투어버스 L코스,EG투어버스 L코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+311,home/citytour.json,region=서울 name=EG투어버스 K 코스,,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+312,home/citytour.json,region=서울 name=EG투어버스 J코스,EG투어버스 J코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+313,home/citytour.json,region=서울 name=EG투어버스 I코스,EG투어버스 I코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+314,home/citytour.json,region=서울 name=EG투어버스 H코스,EG투어버스 H코스,url,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+315,planner/places.json,nax704,서울대공원,pickCity,정본,accepted,1617,
+316,planner/places.json,nax705,서울랜드,pickCity,정본,accepted,1618,
+317,planner/added-places.json,ctmcf709ca2,국립과천과학관,pickCity,정본,accepted,1619,
+318,planner/added-places.json,ctmdeefdf21,국립현대미술관 과천,pickCity,정본,accepted,1620,
+319,planner/regions.json,cities/과천,과천,lat lng,정본,cities,,data/mapping/cities.json 도시 좌표
+320,planner/tic.json,name=종합관광안내소(대전광역시) tel=042-861-1330,종합관광안내소(대전광역시),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+321,planner/tic.json,name=종합관광안내소(천지연) tel=064-732-1330,종합관광안내소(천지연),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+322,planner/tic.json,name=부산역 관광안내소 tel=051-441-6565,부산역 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+323,planner/tic.json,name=부산관광안내소 tel=051-441-6565,부산관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+324,planner/tic.json,name=부산관광안내소(부산역) tel=051-441-6565,부산관광안내소(부산역),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+325,planner/tic.json,name=김해공항 국제 안내소 tel=051-973-2800,김해공항 국제 안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+326,planner/tic.json,name=동회사관광안내소 tel=053-985-0980,동회사관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+327,planner/tic.json,name=태화강 관광안내소 tel=052-244-7717,태화강 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+328,planner/tic.json,name=한국관광공사 의료관광안내센터(KTO파트너스) tel=027522102,한국관광공사 의료관광안내센터(KTO파트너스),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+329,planner/tic.json,name=옥천(부산) tel=043-731-8521,옥천(부산),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+330,planner/tic.json,name=종합버스터미널 관광안내소 tel=061-749-3839,종합버스터미널 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+331,planner/tic.json,name=의료관광안내센터(인천),의료관광안내센터(인천),addr city tel,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+332,planner/tic.json,name=의료관광안내센터(부산),의료관광안내센터(부산),addr,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+333,translations/addresses.en.json,부산 부산진구 가야대로 787,,부산 부산진구 가야대로 787,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+334,planner/tic.json,name=월미도관광안내소 tel=032-765-4169,월미도관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+335,planner/tic.json,name=한남동 관광안내소(KATA) tel=02-794-5579,한남동 관광안내소(KATA),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+336,planner/tic.json,name=대왕암관광안내소 tel=052-233-7716,대왕암관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+337,planner/tic.json,name=진주성(KATA) tel=055-741-4095,진주성(KATA),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+338,planner/tic.json,name=서라벌관광정보센터 tel=054-777-1330,서라벌관광정보센터,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+339,planner/tic.json,name=약령시관광안내소 tel=053-661-3324,약령시관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+340,planner/tic.json,name=대구관광 정보센터 tel=053-627-8900,대구관광 정보센터,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+341,planner/tic.json,name=청원(서울) tel=043-237-8835,청원(서울),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+342,planner/tic.json,name=해맞이관광안내소 tel=033-635-2003,해맞이관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+343,planner/tic.json,name=강원도국제관광정보센타 tel=033-637-4504,강원도국제관광정보센타,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+344,planner/tic.json,name=영월군 종합관광안내소 tel=033-374-4215,영월군 종합관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+345,planner/tic.json,name=강릉역관광통역안내센터(KATA) tel=033-642-8692,강릉역관광통역안내센터(KATA),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+346,planner/tic.json,name=강원도 종합관광안내소 tel=033-640-4531,강원도 종합관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+347,planner/tic.json,name=강원도 종합 관광안내소(강릉),강원도 종합 관광안내소(강릉),tel,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+348,planner/tic.json,name=애버랜드 tel=031-321-9393,애버랜드,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+349,planner/tic.json,name=문경관광안내소 tel=054-550-6414,문경관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+350,planner/tic.json,name=아산외암마을 tel=041-540-2110,아산외암마을,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+351,planner/tic.json,name=울산공항관광안내소 tel=052-229-6351,울산공항관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+352,planner/tic.json,name=끼룩끼룩광안리YOU 관광안내소(수영관광안내소) tel=051-610-4848,끼룩끼룩광안리YOU 관광안내소(수영관광안내소),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+353,planner/tic.json,name=광안리 U관광안내소,광안리 U관광안내소,tel,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+354,planner/tic.json,name=김해공항-경상남도 관광안내소(국내선) tel=051-973-4527,김해공항-경상남도 관광안내소(국내선),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+355,planner/tic.json,name=가덕휴게소관광안내소(거제시소재) tel=051-711-3619,가덕휴게소관광안내소(거제시소재),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+356,planner/tic.json,name=목포시 버스터미널 관광안내소 tel=061-270-8501,목포시 버스터미널 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+357,planner/tic.json,name=목포역관광안내소(전남) tel=061-270-0000,목포역관광안내소(전남),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+358,planner/tic.json,name=무안군관광안내소 tel=061-453-1096,무안군관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+359,planner/tic.json,name=광한루 관광통역안내소(KATA) tel=063-632-1771,광한루 관광통역안내소(KATA),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+360,planner/tic.json,name=무주관광안내소 tel=063-324-2114,무주관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+361,planner/tic.json,name=사천시체험관광센터 tel=055-835-1023,사천시체험관광센터,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+362,planner/tic.json,name=만남의광장 관광안내소(사천) tel=055-832-9610,만남의광장 관광안내소(사천),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+363,planner/tic.json,name=김해종합관광안내소 tel=055-330-4447,김해종합관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+364,planner/tic.json,name=창원중앙역안내소 tel=055-289-8815,창원중앙역안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+365,planner/tic.json,name=회암사지안내소 tel=031-8082-5664,회암사지안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+366,planner/tic.json,name=조소앙기념관안내소 tel=031-8082-5664,조소앙기념관안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+367,planner/tic.json,name=통일동산 관광안내소 tel=031-940-8514,통일동산 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+368,planner/tic.json,name=헤리리 여행스테이션 tel=031-940-8514,헤리리 여행스테이션,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+369,planner/tic.json,name=창녕 영산호국공원 관광안내소 tel=055-530-1999,창녕 영산호국공원 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+370,planner/tic.json,name=경산 종합관광안내소 tel=054-854-1803,경산 종합관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+371,planner/tic.json,name=여수공항관광안내소 tel=061-690-2939,여수공항관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+372,planner/tic.json,name=구미 종합 관광안내소 tel=070-7766-7541,구미 종합 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+373,planner/tic.json,name=벽골제관광안내소 tel=063-540-4986,벽골제관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+374,planner/tic.json,name=신륵사 종합 관광안내소 tel=031-887-2868,신륵사 종합 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+375,planner/tic.json,name=서초 관광정보센터 (서초IQ) tel=02-762-8800,서초 관광정보센터 (서초IQ),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+376,planner/tic.json,name=인천 제1국제여객터미널 관광안내소(한국관광공사) tel=032-891-2030,인천 제1국제여객터미널 관광안내소(한국관광공사),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+377,planner/tic.json,name=인천 제1국제여객터미널 관광안내소(인천광역시) tel=032-891-2030,인천 제1국제여객터미널 관광안내소(인천광역시),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+378,planner/tic.json,name=인천 제2국제여객터미널 관광안내소(인천광역시) tel=032-761-3068,인천 제2국제여객터미널 관광안내소(인천광역시),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+379,planner/tic.json,name=인천 제2국제여객터미널 관광안내소(한국관광공사) tel=032-761-3068,인천 제2국제여객터미널 관광안내소(한국관광공사),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+380,planner/tic.json,name=인천 제2국제여객터미널 관광안내소(인천항만공사) tel=032-880-3220,인천 제2국제여객터미널 관광안내소(인천항만공사),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+381,planner/tic.json,name=인천 제1국제여객터미널 관광안내소(인천항만공사) tel=032-880-3210,인천 제1국제여객터미널 관광안내소(인천항만공사),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+382,planner/tic.json,name=테스트 tel=123456789,테스트,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+383,planner/tic.json,name=테스트기관 tel=02-1234-5678,테스트기관,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+384,planner/tic.json,name=테스트안내소 tel=02-729-9491,테스트안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+385,planner/tic.json,name=수정 관리자 tel=027299491,수정 관리자,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+386,planner/tic.json,name=삼척시청 관광안내소 tel=033-570-3546,삼척시청 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+387,planner/tic.json,name=오목대 관광안내소 - 폐관 tel=063-282-1335,오목대 관광안내소 - 폐관,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+388,planner/tic.json,name=전주 고속터미널 관광안내소 운영종료 tel=063-255-6949,전주 고속터미널 관광안내소 운영종료,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+389,planner/tic.json,name=덕진공원 관광통역안내소(KATA) - 폐관 tel=063-232-6293,덕진공원 관광통역안내소(KATA) - 폐관,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+390,planner/tic.json,name=충북 종합 관광안내소(미운영) tel=043-233-8430,충북 종합 관광안내소(미운영),drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+391,planner/tic.json,tel=054-634-3105,영주역 안내소( 2023. 8. 15 ~ 12. 31까지 영주역사 바닥공사로 인해 임시 휴업),name,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+392,translations/names.en.json,영주역 안내소,,영주역 안내소,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+393,planner/tic.json,name=장흥관광지안내소,장흥관광지안내소,addr city tel,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+394,translations/addresses.en.json,경기 양주시 장흥면 권율로 194,,경기 양주시 장흥면 권율로 194,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+395,planner/added-places.json,ctm6ac41f30,한밤마을,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+396,planner/place-aliases.json,ctm6ac41f30,한밤마을,ctm6ac41f30,정본,merged,,ctm6ac41f30 → ctt9
+397,planner/place-details.json,ctt9/desc,군위한밤마을 돌담길,en,정본,merged,,합친 ctm6ac41f30 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+398,planner/places.json,ctt76,제부도해상케이블카 서해랑 전곡정류장,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+399,planner/place-aliases.json,ctt76,제부도해상케이블카 서해랑 전곡정류장,ctt76,정본,merged,,ctt76 → nax1513
+400,planner/place-details.json,nax1513,제부도 해상케이블카,ct url,정본,merged,,합친 ctt76 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+401,planner/added-places.json,ctme26e0cbe,서산동부전통시장,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+402,planner/place-aliases.json,ctme26e0cbe,서산동부전통시장,ctme26e0cbe,정본,merged,,ctme26e0cbe → ctt111
+403,planner/place-details.json,ctt111/desc,서산동부전통시장 쌈지공원,en,정본,merged,,합친 ctme26e0cbe 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+404,planner/places.json,ctt111,서산동부전통시장 쌈지공원,en,정본,accepted,1621,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+405,planner/places.json,ctt132,이천산수유마을,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+406,planner/place-aliases.json,ctt132,이천산수유마을,ctt132,정본,merged,,ctt132 → nax1196 · 앱은 옮기지 않았지만 place-merge 규칙대로 옮긴 값: 상세 ja '利川山茱萸村'
+407,planner/place-details.json,nax1196,백사 산수유마을,ct url,정본,merged,,합친 ctt132 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+408,planner/places.json,ctt171,하회세계탈박물관 하회장터,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+409,planner/place-aliases.json,ctt171,하회세계탈박물관 하회장터,ctt171,정본,merged,,ctt171 → nax1137
+410,planner/place-details.json,nax1137,하회세계탈박물관,ct url,정본,merged,,합친 ctt171 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+411,planner/added-places.json,ctmf52d1536,국립태안해양유물전시관,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+412,planner/place-aliases.json,ctmf52d1536,국립태안해양유물전시관,ctmf52d1536,정본,merged,,ctmf52d1536 → ctt234
+413,planner/place-details.json,ctt234/desc,태안해양유물전시관,en,정본,merged,,합친 ctmf52d1536 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+414,planner/places.json,ctt234,태안해양유물전시관,en,정본,accepted,1622,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+415,planner/added-places.json,ctm468a27c7,공기마을 편백숲,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+416,planner/place-aliases.json,ctm468a27c7,공기마을 편백숲,ctm468a27c7,정본,merged,,ctm468a27c7 → ctt281
+417,planner/place-details.json,ctt281/desc,공기마을 편백나무숲,en,정본,merged,,합친 ctm468a27c7 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+418,planner/places.json,ctt281,공기마을 편백나무숲,en,정본,accepted,1623,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+419,planner/added-places.json,ctme5d08768,평창동계올림픽기념관,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+420,planner/place-aliases.json,ctme5d08768,평창동계올림픽기념관,ctme5d08768,정본,merged,,ctme5d08768 → ctt283
+421,planner/place-details.json,ctt283/desc,2018평창동계올림픽대회 및 동계패럴림픽대회기념관,en,정본,merged,,합친 ctme5d08768 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
+422,planner/places.json,ctt283,2018평창동계올림픽대회 및 동계패럴림픽대회기념관,en,정본,accepted,1624,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+423,planner/added-places.json,ctmc9abb537,효월드(뿌리공원),drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
+424,planner/place-aliases.json,ctmc9abb537,효월드(뿌리공원),ctmc9abb537,정본,merged,,ctmc9abb537 → nax22
+425,translations/place-names.es.json,ctt111,서산동부전통시장 쌈지공원,ctt111,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+426,theme/extras.json,kings-warden/ywx7/src,영월곤충박물관,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+427,planner/place-details.json,ywx7/src,영월곤충박물관,en ko,정본,details,,places/details.jsonl 에 직접 반영
+428,theme/extras.json,kings-warden/ywx7/desc,영월곤충박물관,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+429,planner/place-details.json,ywx7/desc,영월곤충박물관,en ko,정본,details,,places/details.jsonl 에 직접 반영
+430,theme/extras.json,kings-warden/ywx9/src,동강생태정보센터,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+431,planner/place-details.json,ywx9/src,동강생태정보센터,en ko,정본,details,,places/details.jsonl 에 직접 반영
+432,theme/extras.json,kings-warden/ywx9/desc,동강생태정보센터,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+433,planner/place-details.json,ywx9/desc,동강생태정보센터,en ko,정본,details,,places/details.jsonl 에 직접 반영
+434,theme/extras.json,rescene-route/gjx20/src,신라밀레니엄파크,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+435,planner/place-details.json,gjx20/src,신라밀레니엄파크,en ko,정본,details,,places/details.jsonl 에 직접 반영
+436,theme/extras.json,jeju-k-drama/jdx72/src,새별오름 나홀로나무,en ko,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
+437,planner/place-details.json,jdx72/src,새별오름 나홀로나무,en ko,정본,details,,places/details.jsonl 에 직접 반영
+438,planner/tic.json,name=거가대교 관광안내소 tel=051-711-3619,거가대교 관광안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+439,planner/tic.json,name=거가대교 내 가덕휴게소 안내소 tel=051-711-3619,거가대교 내 가덕휴게소 안내소,drop,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
+440,planner/regions.json,placeCounts,,가평 경주 고창 공주 과천 남양주 논산 대구 대전 목포 부여 서산 서울 아산 안동 양주 양평 여주 영월 완주 울산 이천 인천 임실 진주 창원 춘천 충주 태안 평창 포항 화성,정본,projection,,placeCounts 는 place_build 투영이 active pickCity 로 센다

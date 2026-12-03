@@ -16,9 +16,12 @@
 analytics 파일은 1단계(PR #31) 형식 그대로다: tour-places.csv 17열(UTF-8 BOM, CRLF),
 place_aliases.csv(BOM, LF), place_signgu.json, place_tombstones.csv(BOM, LF).
 사용자 결정: 카테고리는 catFinal(웹과 같음), 中文·日本語 열은 공식 이름만 둔다(앱 번역 이름은 웹 번역
-파일에만 있다). English 열은 1단계와 같게 공식 영어 이름(nameEnSource=official)이나 사람이 고친 영어 이름
+파일에만 있다). English 열은 1단계와 같게 nameEnSource=official 인 장소의 en 이나 사람이 고친 영어 이름
 (fixes.csv field=name 의 en, place_build.human_en_names)을 쓰고, 둘 다 아니면 한국어 이름을 쓴다(사용자 결정
-2026-12-03). 앱이 만든 영어 이름(nameEnSource=app, Android 고침이 고른 이름)은 이 규칙으로 더하지 않는다.
+2026-12-03). 앱(Android)이 만든 고침은 사람이 고친 이름으로 세지 않으므로 nameEnSource=app 장소의 앱 이름은
+나가지 않는다. 다만 nameEnSource 는 고침이 en 을 바꿔도 그대로라, official 장소의 en 을 Android 글자 고침이
+바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은
+앱이 고른 영어 이름이 English 열에 나간다. 이 17곳을 둘지는 사람이 정할 일로 보류돼 있다.
 """
 import csv
 import io
