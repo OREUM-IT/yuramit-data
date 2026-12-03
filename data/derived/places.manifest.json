@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "e025e965808ca01f76352c05cd96d2a0ff9693fc433f6bdc04254b93564e0439",
+  "inputsSha": "49d11584f220300b440717abee5df3bb58933c5d8eea3f1351b5355e6e63ed18",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -45,7 +45,7 @@
     },
     {
       "path": "places/details.jsonl",
-      "sha256": "e3530c6c958ae9ca1be7183b95dd1c08e128b0e491a8ae4b553caaa95c56a0ac",
+      "sha256": "ae83af696cceb90b6663d217bf8c7d2b8048676b9577b0ad3c8661e1c5061be9",
       "rows": 4987
     },
     {
@@ -116,7 +116,7 @@
       "rows": 118
     },
     "data/derived/places.json": {
-      "sha256": "5e020556824154acca23096739a2f3724ef79ae065a0bed3b031cf2c0754df56",
+      "sha256": "5b3cf65e420390c43fdf9a22ddc4e3a4c0e56fefe7c9876838fb10d112bbbf26",
       "rows": 4987
     },
     "data/derived/web/course/places.fields.json": {
@@ -140,7 +140,7 @@
       "rows": 118
     },
     "data/derived/web/planner/place-details.json": {
-      "sha256": "0037d96d81b7216e98445ad82fc3de8374439577ad1cedb3edd394a30b568079",
+      "sha256": "f9b4a1e7a8ed78e086c9e9c8b94501b0ddc6a4c63d9a309ce90c6f28a474e009",
       "rows": 4827
     },
     "data/derived/web/planner/place-ledger.json": {
@@ -216,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-03T04:35:29+00:00"
+  "generatedAt": "2026-12-03T05:13:37+00:00"
 }

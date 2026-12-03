@@ -14,7 +14,7 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
     이름 26행은 웹 번역 층에 흡수(translations)라 10단계가 Android 에서 지운다
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
   - Android 좌표를 받은 장소의 좌표 근거(src = sourceKo·sourceEn)는 그 고침의 출처·정밀도를 말한다(글자 고침이
-    src 를 직접 고친 5곳은 그 글 그대로)
+    src 를 직접 고친 5곳은 그 글 그대로). 영어(sourceEn)는 있던 곳만 바꾸고 없던 곳은 null 그대로다
   - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
 import copy
@@ -282,7 +282,8 @@ class AbsorbedResultTest(unittest.TestCase):
         """웹 시트 「좌표 기준」(places.json sourceKo·sourceEn)이 지금 좌표를 얻은 방법을 말한다. Android 좌표가
         지금 좌표인 active 1,207곳 중 1,202곳은 끝 조각이 고침의 출처·정밀도 문구(COORD_BASIS)이고, 앞 조각에
         옛 좌표 근거(주소 기준 좌표·지오코딩·대략 위치 등)가 남지 않았다. 나머지 5곳은 Android 글자 고침이 src 를
-        직접 고친 곳이라 그 글 그대로다."""
+        직접 고친 곳이라 그 글 그대로다. sourceEn 은 웹 시작값에 영어가 있던 214곳만 영어 문구로 끝나고, 영어가
+        없던 988곳은 null 그대로다(외국어 화면은 sourceKo 조각을 번역표 sources.json 으로 옮긴다)."""
         fx = {f["fixId"]: f for f in self.inp["fixes"]}
         by_text = {r["target"].split("/")[0] for r in self.text
                    if r["decision"] == "details" and r["target"].endswith("/src")}
@@ -291,7 +292,7 @@ class AbsorbedResultTest(unittest.TestCase):
             out = {p["id"]: p for p in json.load(fh)["places"]}
         phrases_ko = {ko for ko, _ in android.COORD_BASIS.values()}
         phrases_en = {en for _, en in android.COORD_BASIS.values()}
-        seen = changed = 0
+        seen = changed = no_en = 0
         for r in self.rows:
             f = fx.get(r["coordSource"])
             if r["status"] != "active" or f is None or not f["source"].startswith("android "):
@@ -304,11 +305,20 @@ class AbsorbedResultTest(unittest.TestCase):
                 continue
             point = f["source"].endswith(f"overture {android.OVERTURE_RELEASE} point")
             ko, en = android.COORD_BASIS[(point, f["precision"])]
-            self.assertEqual((ko_parts[-1], en_parts[-1]), (ko, en), r["id"])
+            self.assertEqual(ko_parts[-1], ko, r["id"])
             self.assertFalse([s for s in ko_parts[:-1] if android.BASIS_KO.search(s)], p["sourceKo"])
-            self.assertFalse([s for s in en_parts[:-1] if android.BASIS_EN.search(s)], p["sourceEn"])
+            if p["sourceEn"] is None:
+                no_en += 1
+            else:
+                self.assertEqual(en_parts[-1], en, r["id"])
+                self.assertFalse([s for s in en_parts[:-1] if android.BASIS_EN.search(s)], p["sourceEn"])
             changed += 1
-        self.assertEqual((seen, changed), (1207, 1202))
+        self.assertEqual((seen, changed, no_en), (1207, 1202, 988))
+        # 영어 문구는 영어가 있던 곳의 sourceEn 끝에만 있다(214곳). 한국어 문구는 sourceEn 에 없다
+        self.assertEqual(sum(1 for p in out.values()
+                             if (p["sourceEn"] or "").split(" · ")[-1] in phrases_en), 214)
+        self.assertFalse([p["id"] for p in out.values()
+                          if set((p["sourceEn"] or "").split(" · ")) & phrases_ko])
         # 웹 고침이 지금 좌표인 곳의 좌표 기준은 웹이 쓴 그대로다(새 문구가 없다)
         for r in self.rows:
             f = fx.get(r["coordSource"])
@@ -461,11 +471,13 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(rows[other]["nameZh"], by[other]["nameZh"])
 
     def test_coord_basis_src(self):
-        """좌표 근거 조각만 고침의 출처·정밀도 문구로 바꾸고 명단 조각은 둔다. 영어가 없던 곳도 영어를 적는다.
-        (지어낸 src. 앱 근거 글을 옮기지 않는다)"""
+        """좌표 근거 조각만 고침의 출처·정밀도 문구로 바꾸고 명단 조각은 둔다. 영어는 있던 곳만 바꾸고, 없던 곳에는
+        적지 않는다(외국어 화면이 한국어 조각을 번역표로 옮기므로). (지어낸 src. 앱 근거 글을 옮기지 않는다)"""
         cases = [
             ({"ko": "가상 명단(보기 2건) · 주소 기준 좌표 · 대략 위치"}, True, "exact",
-             {"ko": "가상 명단(보기 2건) · Overture 장소 좌표", "en": "Overture Maps place coordinates"}),
+             {"ko": "가상 명단(보기 2건) · Overture 장소 좌표"}),
+            ({"ko": "가상 명단 · 주소 기준 좌표", "en": None}, False, "approx",
+             {"ko": "가상 명단 · 앱 점검 기준 대략 위치", "en": None}),
             ({"ko": "가나군 다라면 마바리 구글 지오코딩", "en": "Google geocoding: 가나군 다라면 마바리"},
              False, "approx",
              {"ko": "앱 점검 기준 대략 위치", "en": "App-checked approximate location"}),
@@ -478,7 +490,7 @@ class JudgeTest(unittest.TestCase):
              True, "approx",
              {"ko": "가상 순위(20대 · 30대 1위) · Overture 장소 기준 대략 위치",
               "en": "Approximate location from an Overture Maps place"}),
-            (None, False, "exact", {"ko": "앱 점검 좌표", "en": "App-checked coordinates"}),
+            (None, False, "exact", {"ko": "앱 점검 좌표"}),
         ]
         for src, point, precision, want in cases:
             self.assertEqual(android.coord_basis_src(src, point, precision), want, src)
@@ -511,6 +523,15 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(det[b["id"]]["src"], text[0]["set"])
         self.assertEqual(det[c["id"]], self.inp["details"][c["id"]])
         self.assertEqual((out["coordBasis"], out["srcByText"]), ([a["id"]], [b["id"]]))
+        # 영어가 없던 장소에는 영어를 적지 않는다(명단 조각은 한국어로 두어 번역표가 옮긴다)
+        e = self.by["ctm02be4a85"]
+        old_e = inp["details"][e["id"]]["src"]
+        self.assertNotIn("en", old_e)
+        moved = self.fake(e["id"], cur(e), {"lat": e["lat"] + 0.001, "lng": e["lng"]})
+        out = android.plan(copy.deepcopy(inp), [moved], [], "0000000", "1999-01-02")
+        self.assertEqual(out["coordBasis"], [e["id"]])
+        self.assertEqual(out["details"][e["id"]]["src"],
+                         {"ko": " · ".join(old_e["ko"].split(" · ")[:-1] + ["앱 점검 좌표"])})
         # 다른 상세 키와 그 순서는 그대로다(웹 place-details.json 바이트)
         self.assertEqual(list(det[a["id"]]), list(self.inp["details"][a["id"]]))
         self.assertEqual({k: v for k, v in det[a["id"]].items() if k != "src"},

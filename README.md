@@ -169,10 +169,11 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 - 장소명·주소·카테고리 같은 Overture 원문은 옮기지 않는다(CLAUDE.md 1번). 옮긴 것은 위 좌표 값뿐이다
 - 산출물 `places.manifest.json` 의 `externalSources.overture` 에 릴리스별 고침 수(`releases`)와 점 좌표를
   그대로 쓴 수(`pointCoords`)를 적는다
-- 장소 시트의 「좌표 기준」(places.json `sourceKo`·`sourceEn`)은 점 좌표를 그대로 쓴 곳에서
-  `Overture 장소 좌표` / `Overture Maps place coordinates`(대략 위치면 `Overture 장소 기준 대략 위치`)로
-  출처를 밝힌다(691곳. 나머지 2곳은 Android 글자 고침이 쓴 근거 글). 대조만 한 고침과 Overture 를 쓰지 않은
-  Android 고침은 `앱 점검 좌표`(대략 위치면 `앱 점검 기준 대략 위치`)다(`docs/contract.md` `sourceKo`)
+- 장소 시트의 「좌표 기준」(places.json `sourceKo`)은 점 좌표를 그대로 쓴 곳에서 `Overture 장소 좌표`
+  (대략 위치면 `Overture 장소 기준 대략 위치`)로 출처를 밝힌다(691곳. 나머지 2곳은 Android 글자 고침이 쓴
+  근거 글). 대조만 한 고침과 Overture 를 쓰지 않은 Android 고침은 `앱 점검 좌표`(대략 위치면
+  `앱 점검 기준 대략 위치`)다. `sourceEn` 은 영어가 있던 곳만 `Overture Maps place coordinates` 같은 영어
+  문구로 바꾸고, 외국어 화면은 이 문구들을 웹 번역표(`sources.json`)로 옮긴다(`docs/contract.md` `sourceKo`)
 
 **라이선스.** Overture places 테마는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)이고,
 Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)는 Apache-2.0

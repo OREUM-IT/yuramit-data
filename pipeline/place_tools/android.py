@@ -30,8 +30,10 @@
     같은 값)은 source 에 'overture <릴리스> point', 그 밖에 Overture 와 대조한 고침은 'overture <릴리스>'
   - 좌표 근거(details src = places.json sourceKo·sourceEn, 웹 시트의 「좌표 기준」): 웹이 좌표를 고칠 때 src 의
     좌표 근거 조각을 새 근거로 바꿔 쓴 것처럼, Android 좌표를 받은 장소는 근거 조각을 고침의 출처(Overture 점
-    그대로인가)·정밀도로 정한 짧은 문구(COORD_BASIS)로 바꾸고 앞의 명단 조각은 둔다. Android 글자 고침이 src 를
-    직접 고친 곳(그 글이 새 좌표의 근거다)은 그대로 둔다
+    그대로인가)·정밀도로 정한 짧은 문구(COORD_BASIS)로 바꾸고 앞의 명단 조각은 둔다. 영어(en)는 있던 곳만
+    바꾸고, 없던 곳은 없는 채로 둔다 — 웹·앱의 외국어 화면은 영어가 없으면 한국어 조각을 4개 언어 번역표
+    (translations/sources.json)로 옮기므로, 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 넣는다.
+    Android 글자 고침이 src 를 직접 고친 곳(그 글이 새 좌표의 근거다)은 그대로 둔다
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
     앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
@@ -270,11 +272,15 @@ def _non_basis(text, basis):
 
 def coord_basis_src(src, point, precision):
     """Android 좌표를 받은 장소의 새 src. 좌표 근거 조각을 COORD_BASIS 문구로 바꾸고 명단 조각은 둔다.
-    영어가 없던 곳도 영어를 적는다(웹은 영어가 없으면 한국어 조각을 번역표로 옮기는데, 새 문구는 그 표에 없다)."""
+    영어(en)는 있던 곳만 같은 방법으로 바꾸고, 없던 곳에는 적지 않는다. 웹·앱의 외국어 화면(sourceText)은
+    `en ?? ko` 를 조각으로 나눠 번역표(translations/sources.json)로 옮긴다. 영어를 새로 적으면 중·일·스페인어
+    화면이 번역표로 옮기던 한국어 조각(「한국관광공사 연관 관광지」 같은 명단, 좌표 근거) 대신 영어 문구만 보인다.
+    그래서 새 문구는 한국어 4개 · 영어 4개(영어가 있던 곳) 모두 9단계 웹이 sources.json 에 4개 언어로 넣는다."""
     ko, en = COORD_BASIS[(bool(point), precision)]
     src = dict(src or {})
     src["ko"] = " · ".join(_non_basis(src.get("ko"), BASIS_KO) + [ko])
-    src["en"] = " · ".join(_non_basis(src.get("en"), BASIS_EN) + [en])
+    if src.get("en"):
+        src["en"] = " · ".join(_non_basis(src["en"], BASIS_EN) + [en])
     return src
 
 
@@ -795,8 +801,8 @@ def plan(inp, coord, text, commit, date):
             d["note"] = d["note"].replace("fixId 의 고침으로", f"fix {n} 으로")
 
     # 7) 좌표 근거(details src). 지금 좌표가 이 흡수의 Android 좌표 고침인 active 장소는 src 의 좌표 근거 조각을
-    #    그 고침의 출처·정밀도 문구(COORD_BASIS)로 바꾼다. Android 글자 고침이 src 를 고친 곳(3)은 그 글이 새
-    #    좌표의 근거라 둔다
+    #    그 고침의 출처·정밀도 문구(COORD_BASIS)로 바꾼다(영어는 있던 곳만). Android 글자 고침이 src 를 고친
+    #    곳(5)은 그 글이 새 좌표의 근거라 둔다
     coord_fix = {d["fixId"]: d for _, f, d in cj if f["file"] in PLANNER and d["decision"] == "accepted"}
     src_fixed = {d["detail"][0][0] for _, f, d in tj
                  if "detail" in d and list(d["detail"][0][1:]) == ["src"]}
