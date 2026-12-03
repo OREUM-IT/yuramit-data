@@ -66,8 +66,8 @@ class CourseSourceTest(unittest.TestCase):
         """파이프라인 공용 경로에 PoC 레포가 없다. legacy places.py 만 따로 둔다."""
         self.assertFalse(hasattr(common, "APP_REPO"))
         self.assertFalse(hasattr(common, "APP_HTML"))
-        with open(courses.__file__, encoding="utf-8") as fh:
-            self.assertNotIn("APP_REPO)", fh.read())
+        self.assertFalse(hasattr(courses, "APP_REPO"))
+        self.assertFalse(hasattr(courses, "APP_HTML"))
 
 
 class CourseMainTest(unittest.TestCase):
