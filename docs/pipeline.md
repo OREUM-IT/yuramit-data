@@ -3,16 +3,19 @@
 ## 구조
 
 ```
+places/                     장소 정본 입력(사람이 고친다) — 아래 '장소 정본' 절
 pipeline/
-├── common.py    경로·한글 정규화·지역명 변환·CSV 읽기   ← 공용
-├── places.py    앱 .dc.html      → places.json
-├── datalab.py   데이터랩 CSV     → datalab.json
-└── verify.py    두 쪽을 맞대어 검증 (산출물 없음, 콘솔 출력)
+├── common.py       경로·한글 정규화·지역명 변환·CSV 읽기·load_places()   ← 공용
+├── place_model.py  places/ 파일 형식, 웹과 같은 바이트를 내는 JSON 직렬화
+├── place_build.py  places/ → places.json v2 · web/* · analytics/*  (make places)
+├── place_checks.py 장소 정본 불변식(빌드와 테스트가 같이 쓴다)
+├── project.py      웹·analytics 형식 투영기 (여기에만 둔다)
+├── place_tools/    ledger · seed · add · merge · fix · audit
+├── places.py       (legacy) PoC .dc.html → data/cache/poc-places.json
+├── courses.py      코스 .dc.html  → courses.json (장소는 id 로 정본에 잇는다)
+├── datalab.py      데이터랩 CSV   → datalab.json
+└── verify.py       두 쪽을 맞대어 검증 (산출물 없음, 콘솔 출력)
 ```
-
-공용 로직은 반드시 `common.py` 에 둔다. 지역명 변환처럼 규칙이 미묘한 것을
-각 스크립트가 따로 들고 있으면, 한쪽만 고쳤을 때 결과가 조용히 어긋난다.
-실제로 그런 일이 있어서 모았다.
 
 ## 실행
 
@@ -25,18 +28,109 @@ python -m pipeline.datalab    # 개별. 패키지로 돌려야 common.py 를 찾
 
 ## 각 단계가 하는 일
 
-### places.py — 앱 HTML에서 장소 꺼내기
+### place_build.py — 장소 정본 빌드 (`make places`)
+
+PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키로 쓰는 층
+(`categories.json`·`popularity.json`), `data/mapping/{cities,region-shapes}.json` 만 읽어
+한 번에 만든다.
+
+| 산출 | 내용 |
+|---|---|
+| `places.json` | v2. 원장의 모든 행(active·merged·removed)과 `status`. `count` 는 active 수 |
+| `place-aliases.json` | 합친 id → 남긴 id |
+| `places.manifest.json` | 입력·산출 sha256, `inputsSha`(빌드의 정체성), 상태별 수 |
+| `web/*` | 웹 파일과 **바이트까지 같은** 투영. 웹이 그대로 복사한다 |
+| `analytics/*` | analytics `tour-places.csv`(17열) 등 |
+
+- 좌표 = 처음 좌표(`lat0`·`lng0`) + `fixes.csv` 의 seeded·accepted 고침(fixId 순).
+  **적용 직전 값이 `was` 와 다르면 실패한다**
+- 불변식(`place_checks.py`, 설계의 불변식 절)을 모두 통과해야 쓴다. 임시 파일에 쓴 뒤 바꿔 끼운다
+- active 가 `MIN_EXPECTED`(4,800) 미만이면 실패한다(입력이 깨진 것으로 본다)
+- 같은 입력이면 같은 바이트다. manifest 의 `generatedAt` 은 입력이 바뀔 때만 새로 적는다
+- `python -m pipeline.place_build --check` 는 쓰지 않고 커밋된 산출물과 같은지만 본다(CI)
+- 작업 트리에 커밋 안 된 입력이 있으면 로컬에서는 경고만, CI(`CI` 환경변수)에서는 멈춘다
+
+내부 리더(`staytime`·`common.region_prefixes`·`courses`·API)는 `common.load_places()` 로
+**active 만** 읽는다. `popularity`·`verify` 의 이름 매칭은 active 와 merged 를 쓰고(옛 이름으로
+적힌 데이터랩 행도 잡는다), 그 순위는 빌드가 별칭을 풀어 남긴 장소에 최솟값으로 붙인다.
+
+### 장소 정본 다루기 (`places/`)
+
+| 하려는 일 | 명령 |
+|---|---|
+| 수기 장소 표 더하기 | `make place-add CSV=<표> [APPLY=1]` → `make places` |
+| 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
+| 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` |
+| 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
+| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
+| 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
+
+- **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
+- 뺀 장소는 묘비 행(`status=removed`, 사유·날짜)으로 남긴다. 되살리기는
+  `place-fix FIELD=status SET='{"status":"active"}'` 로만 한다
+- active 가 아닌 장소에는 **새** accepted 고침을 넣을 수 없다. 합치기·빼기 전에 받은 고침은
+  그대로 두는데, 그 순서를 `fixes.csv` 의 상태 기록 행(`field=status`, `status=history`)의
+  fixId 로 가른다. `place-merge` 는 이 행을 스스로 남긴다. accepted 고침이 있는 장소를 뺄 때는
+  master.csv 를 고친 뒤 `place-fix ID=<id> FIELD=status SET='{"status":"removed"}' STATUS=history`
+  로 기록 행을 남긴다
+- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(PoC 코스 파일, `APP_REPO`)로 다시 잇기
+  전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
+- `place-add`·`place-merge`·`place-fix` 는 쓰기 전에 바뀐 입력으로 빌드·불변식을 돌리고,
+  통과하지 못하면 아무것도 쓰지 않는다. `place-merge` 는 같은 좌표 허용목록에서 drop 을 빼고,
+  `lists/*.csv` 를 원래 줄바꿈·BOM 그대로 다시 쓴다
+- `pending` 고침은 산출물에 영향이 없다. 사람이 판정해 상태를 `accepted` 로 바꾸면 빌드가 적용하고,
+  `rejected` 면 기록으로만 남는다. data bed0775(배포된 data API 의 좌표 13곳 정정)가 그 예다: 정본은 웹
+  좌표를 그대로 두고 bed0775 값을 pending 으로 남겼으며(사용자 결정 2026-12-03), 판정은
+  `places/review/bed0775-13.csv` 의 `verdict` 열에 적는다. 그래서 장소 정본(4단계)을 `develop` 에 머지하면
+  data API 가 그 장소들에 웹 값을 돌려준다(README '아직 없는 것'). `tests/test_places_bed0775.py` 가 판정표를
+  `fixes.csv`·산출물과 대조한다
+- `place-add` 판정 순서: placeId 핀 → 계산한 id → 별칭 → 묘비 → 같은 이름(1km 안, 밖이면
+  '확인 필요'로 멈춤) → 위치(250m, 1km+이름 겹침) → 신규(원장과 겹치면 `|n` 을 붙여 다시 계산)
+- `ledger`·`seed` 는 웹 **전체 이력**이 있어야 한다. 얕은 클론이면 멈춘다
+- 테스트가 원장을 지키는 방법(`tests/test_places_build.py`):
+  - 시작 원장 4,987행의 id·순서·order 해시를 `places/seed.json` `ledger` 와 비교한다. git 이력 없이 돈다
+  - 기준 커밋(`PLACES_BASE`, 없으면 `origin/develop` 갈림점)의 id 가 모두 원장에 있고 있던 행의
+    order 가 그대로인지 본다. PR CI 는 머지 커밋의 첫 부모를 받아 `PLACES_BASE` 로 넘기고,
+    CI 에서 기준을 못 구하면 테스트가 실패한다
+  - 웹 파일과의 바이트 대조([시작값 동치])는 입력이 시작값 그대로(`seed.json` `inputsSha`)일 때만
+    한다. 정상 작업으로 입력이 바뀐 뒤에는 웹 CI 의 pull·diff 가 같은 성질을 본다
+- 고침 근거(`evidence`)는 한 줄 요약과 URL 만 적는다(CLAUDE.md 1번)
+
+### places.py — (legacy) PoC HTML에서 장소 꺼내기
+
+`make legacy-extract`. 정본을 만들지 않는다. PoC HTML 을 다시 읽어 볼 때만 쓰고 결과는
+`data/cache/poc-places.json`(커밋 안 함)에 쓴다. 시작값 도구(`seed`)가 처음 좌표를 PoC
+f44eb97 과 대조할 때 `extract()` 를 부른다.
 
 앱은 장소 3,109곳을 정적 HTML 한 파일 안에 JS 객체 리터럴로 들고
 있다. JSON이 아니라서 파서를 쓸 수 없고, 앱을 실행하지 않고 읽어야 하므로
 정규식으로 파싱한다.
 
-깨지기 쉬운 방식이라, 추출 결과가 `MIN_EXPECTED`(1,000) 미만이면 **실패시킨다.**
+깨지기 쉬운 방식이라, 추출 결과가 PoC 기준 `MIN_EXPECTED`(3,000) 미만이면 **실패시킨다.**
 앱 포맷이 바뀌었을 때 조용히 일부만 빠지는 것이 가장 위험하기 때문이다.
 
 블록 탐색은 반드시 `const DATA` 뒤에서만 한다. `seoul:` `jeju:` 같은 키가
 `ORIGINS`·`REGION_HUB` 같은 다른 상수에도 있어서, 앞에서 걸리면 엉뚱한 블록을
 읽는다.
+
+### popularity.py — 인기관광지 순위(배지용)
+
+데이터랩 '인기관광지_전체.csv' 의 순위를 장소 정본(active·merged)에 붙여 `popularity.json` 을
+만든다. `make all` 에서 places 보다 먼저 돌고, places 가 이 결과를 `popRank` 로 붙인다
+(합친 id 의 순위는 남긴 장소에 최솟값으로).
+
+**원본이 없으면 아무 파일도 쓰지 않고 종료 코드 1로 멈춘다.** 원본은 커밋하지
+않아서 새로 클론한 곳에는 늘 없다. 예전에는 이때 빈 순위로 `popularity.json` 을
+덮어썼고, 뒤이어 도는 places 가 `popRank` 173곳을 지웠다. 원본은 있는데 맞는
+장소가 하나도 없을 때도 같은 이유로 멈춘다. 그래서 원본이 없는 곳에서는
+`make all` 이 여기서 멈춘다 — 정상이다.
+
+**원본이 일부 지역만 있어도 멈춘다.** 쓰기 전에 커밋된 `popularity.json` 과 지역별로
+순위 붙은 장소 수를 비교해, 줄어드는 지역이 하나라도 있으면 쓰지 않고 그 지역을
+'전 → 후' 로 알려 준다. 경주 원본만 받아 두고 돌리면 173곳이 28곳으로 줄고 나머지
+5개 지역 배지가 사라지기 때문이다. 같은 지역 안에서 장소가 바뀌기만 하고 수가
+같으면 막지 않는다. 새로 받은 순위에서 정말 빠진 곳이 있어 줄이는 것이 맞으면
+`python -m pipeline.popularity --allow-shrink` 로 쓴 뒤 나머지 단계를 돌린다.
 
 ### datalab.py — 지역×테마 강도(TFI)
 
@@ -90,10 +184,24 @@ python -m pipeline.datalab    # 개별. 패키지로 돌려야 common.py 를 찾
 지역을 추가하면 **기존 지역의 TFI 값도 바뀐다.** 평균이 기준이기 때문이며,
 정상 동작이다 (`docs/contract.md`).
 
+## 테스트
+
+```bash
+python -m unittest            # tests/ 전체. 표준 라이브러리만 쓴다
+```
+
+PR 을 열면 `.github/workflows/ci.yml` 이 같은 테스트, `place_build --check`(커밋된 산출물이
+입력과 같은지), API 기동 검증(`tests/smoke_api.py`, `cd.yml` 도 같은 스크립트)을 돌린다.
+장소 정본 불변식마다 테스트가 있다(`tests/test_places_*.py`). API 테스트는 fastapi 가 없으면
+건너뛴다. 테스트는 레포의 `data/` 를 고치지 않는다 —
+파이프라인을 실제로 돌려 보는 테스트는 임시 폴더에 옮겨서 돌린다.
+
 ## 새 스크립트를 추가할 때
 
 - 경로·정규화는 `common.py` 에서 가져온다. 새로 만들지 않는다
 - 산출물은 `data/derived/` 에 쓰고 `docs/contract.md` 에 스키마를 적는다
+- 원본이 없으면 산출물을 비운 채 쓰지 말고, 쓰기 전에 0이 아닌 종료 코드로 멈춘다.
+  커밋된 산출물이 원본을 대신하기 때문이다(`popularity.py` 참고)
 - 외부 API를 부르면 응답을 `data/cache/` 에 캐싱해서 중간에 끊겨도
   이어받게 한다. 캐시는 커밋하지 않는다
 - 키가 없으면 그 단계만 건너뛰고 나머지는 돌게 한다

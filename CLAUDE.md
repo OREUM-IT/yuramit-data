@@ -7,6 +7,7 @@
 | 지금 하려는 일 | 먼저 읽을 문서 |
 |---|---|
 | 파이프라인 스크립트 추가·수정 | `docs/pipeline.md` |
+| 장소 추가·합치기·좌표 고침(`places/`) | `docs/pipeline.md` '장소 정본 다루기' |
 | 산출 JSON 스키마 변경 | `docs/contract.md` |
 | 데이터랩 CSV 새 탭 쓰기 | `docs/datalab.md` |
 | 추천 계산(군집·테마 적합도) 수정 | `recommend/CLAUDE.md` |
@@ -21,7 +22,15 @@
 - 데이터랩 CSV는 제공처 이용조건상 재배포할 수 없고, **이 레포는 공개 저장소다**
 - `data/datalab_raw/` 는 `.gitignore` 가 전부 제외한다. 이 설정을 완화하지 않는다
 - TourAPI 응답 캐시(`data/cache/`)도 커밋하지 않는다. 재현 가능하다
-- 커밋되는 것은 `data/derived/` 의 계산 결과와 `data/mapping/` 의 변환표뿐이다
+- 커밋되는 것은 `data/derived/` 의 계산 결과, `data/mapping/` 의 변환표, 그리고
+  `places/` 의 장소 큐레이션 입력(원장·고침·명단·판정표처럼 사람이 고치는 파일)뿐이다
+- `places/` 에는 장소 값과 근거 요약만 둔다. 값은 웹 번들·공식 명단의 값과 사람이
+  채택한 고침 값이다 — 아직 출시 전인 `yuramit-android` 의 고침 좌표도 채택했으면
+  그 값을 그대로 둔다. 옮기지 않는 것은 값이 아니라 아래 원문이다.
+  고침의 근거(`evidence`)는 **한 줄 요약과 출처 URL만** 적는다
+  - private 레포(`yuramit-android` 등)의 근거 원문(why)은 옮기지 않는다. 요약해 새로 쓴다
+  - Overture 장소명·주소 원문과 데이터랩 원본 행도 옮기지 않는다
+  - Overture 를 근거로 쓰면 README 의 '외부 데이터 출처 표기' 를 따른다
 
 ### 2. API 키를 코드에 쓰지 않는다
 
@@ -62,7 +71,18 @@
 
 ## 커밋 전
 
-파이프라인을 고쳤으면 `make all` 이 끝까지 도는지 확인한다.
+`python -m unittest` 가 통과하는지 확인한다. PR CI(`.github/workflows/ci.yml`)가
+같은 테스트, 장소 산출물 확인, API 기동 검증을 돌린다.
+
+`places/` 를 고쳤으면 `make places` 로 산출물(`data/derived/places.json`·`web/*`·`analytics/*`·
+manifest)을 다시 만들고 같이 커밋한다(`make place-check` 로 확인). 장소 id 는 저장된 값이다 —
+다시 계산하거나 기존 id 를 바꾸지 않고, 원장 행을 지우지 않는다(합치기는 `place-merge`,
+빼기는 묘비 행).
+
+파이프라인을 고쳤으면 `make all` 이 끝까지 도는지 확인한다. `make all` 은 데이터랩
+원본(`data/datalab_raw/`)이 있어야 끝까지 돈다. 원본이 없거나 일부 지역만 있으면
+popularity 단계가 산출물을 건드리지 않고 멈추는데, 정상이다. 원본이 모자란 채로
+빈 산출물이나 줄어든 산출물을 커밋하지 않는다(줄이는 것이 맞을 때만 `--allow-shrink`).
 **산출물(`data/derived/`)은 이미지에 함께 구워진다.** 커밋하지 않으면 빈 서버가
 뜨므로, 코드와 결과를 항상 같이 커밋한다 (`docs/deploy.md`).
 산출물(`data/derived/`)이 바뀌었으면 함께 커밋한다 — 백엔드가 읽는 계약이라

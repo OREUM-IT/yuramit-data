@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "buildCmd": "make places",
+  "inputsSha": "5f5490fc2cd1f759f927ddd75d72db83c8eea7d2b7a9afc4cb7374bcef9a4f3e",
+  "inputs": [
+    {
+      "path": "data/derived/categories.json",
+      "sha256": "65d37a46b9b74e6d98d31dff84888995f783f4638cebf292791565f808b6ea44",
+      "rows": 1171
+    },
+    {
+      "path": "data/derived/popularity.json",
+      "sha256": "67c22fe5858ffb8ee045754d9bc9b07ad6e5b1ffb6828502558a3ace8a13e085",
+      "rows": 173
+    },
+    {
+      "path": "data/mapping/cities.json",
+      "sha256": "0aae88dafd9d3cf3cb0d522bdb209329d8ef569b83a53100dfd7270f99c1a925",
+      "rows": 6
+    },
+    {
+      "path": "data/mapping/region-shapes.json",
+      "sha256": "d79fcd162c892dfb71f5a09a39dadf4c4cb5da2d3d83520e7fb0eaefddaffbb3",
+      "rows": 7
+    },
+    {
+      "path": "places/aliases.csv",
+      "sha256": "1f7100a5484ce2bffa3843855ea4f1a4a9aada68dca04a0f4d25da6d8c23bcb9",
+      "rows": 90
+    },
+    {
+      "path": "places/allow/coord-duplicates.csv",
+      "sha256": "3ec3823dc77a6aa16a1e9e0c1325ec26db8a5420cbd9714c51dce021eb49d863",
+      "rows": 48
+    },
+    {
+      "path": "places/allow/pickcity.csv",
+      "sha256": "434627c866053868afd978ba33634d35edd5d154eeca4ef68d9dd861e5df5202",
+      "rows": 0
+    },
+    {
+      "path": "places/allow/region-shapes.csv",
+      "sha256": "434627c866053868afd978ba33634d35edd5d154eeca4ef68d9dd861e5df5202",
+      "rows": 0
+    },
+    {
+      "path": "places/details.jsonl",
+      "sha256": "13345c16da07bdd28992d85fbe69fe36718b5dea774adb3f74238427179670a6",
+      "rows": 4987
+    },
+    {
+      "path": "places/fixes.csv",
+      "sha256": "82b80e12d25c3e9307814b720653c04a0323e5e448cd82ff0d8e5f44c9f9cfc4",
+      "rows": 390
+    },
+    {
+      "path": "places/lists/k100.csv",
+      "sha256": "c92d79b7c544daeb73fe27b783e7cccd0f55458dce3418c91d76b5c2ac71f12c",
+      "rows": 100
+    },
+    {
+      "path": "places/lists/notes.csv",
+      "sha256": "e1270bdd01aa6d84cafade579c6c6c848f0dba8f23c3f54e9099a53fc665b9ba",
+      "rows": 11
+    },
+    {
+      "path": "places/lists/open-tourism.csv",
+      "sha256": "c6a65f9a885602ac0e752adf6e1de73ad10cbc857ef5796dce4c08a38b1a956c",
+      "rows": 211
+    },
+    {
+      "path": "places/lists/popular-manual.csv",
+      "sha256": "c25c3544f11423ebb48355f7c5b7dc5cc7bbb0742a6f700b5327ca5ed4798b05",
+      "rows": 100
+    },
+    {
+      "path": "places/lists/theme.csv",
+      "sha256": "ffea7ac508a068f25387b40a4dbc42ca61a5a98d2a1720d5f73261846bea2589",
+      "rows": 355
+    },
+    {
+      "path": "places/lists/unesco.csv",
+      "sha256": "ea964c658c2f7bd380d6a0941410b0116abaa5b638fc061c1b7358d3f51445bb",
+      "rows": 17
+    },
+    {
+      "path": "places/master.csv",
+      "sha256": "29cea158ff1df7edf20ef52b6506cfc975b349b142822e9e343bf76eb0c20552",
+      "rows": 4987
+    },
+    {
+      "path": "places/web-layout.json",
+      "sha256": "0aa0d6f2da21bdb68fadc99b9f968362a6f42773689bafa514ada610836d192d",
+      "rows": 3
+    }
+  ],
+  "files": {
+    "data/derived/analytics/place_aliases.csv": {
+      "sha256": "da6d1c3343c559fc26cb4fecc19d9e80d6a83a4d091b1377b84a0f3282387aeb",
+      "rows": 90
+    },
+    "data/derived/analytics/place_signgu.json": {
+      "sha256": "b487cf4d70b8a11de3bd5d4a46c82ddadf7f27bc1a9cccb96e70a1cee66e2da5",
+      "rows": 4855
+    },
+    "data/derived/analytics/place_tombstones.csv": {
+      "sha256": "e71ed5067a60e2821d0afc3e698f41289e5d5799c604f6de3ca2b1c75f3b9463",
+      "rows": 42
+    },
+    "data/derived/analytics/tour-places.csv": {
+      "sha256": "dba882493fcd921101d9481dabf4def164e8bf71cb928c318f9240eb7dd6b1d9",
+      "rows": 4855
+    },
+    "data/derived/place-aliases.json": {
+      "sha256": "4856f8296ccdd62b8a1eb077c94d92dbc884d4a18e9f67d12eac40527f15e7fb",
+      "rows": 90
+    },
+    "data/derived/places.json": {
+      "sha256": "0d110eafdd64e7f75435049b09d39f433a0e201b63e38be32f1b0ce0d61f1ae8",
+      "rows": 4987
+    },
+    "data/derived/web/course/places.fields.json": {
+      "sha256": "1698befd2ebdcadde43b65fdff42bc944753034a5dfebcbb43bab8130706e3e0",
+      "rows": 351
+    },
+    "data/derived/web/names/ja.places.json": {
+      "sha256": "26380f8007584772a4ec3e26da683140dd4f8d8d6759cd466993a9a8f4a270c4",
+      "rows": 906
+    },
+    "data/derived/web/names/zh.places.json": {
+      "sha256": "2ee2c7e452dd7b698613107aced91be9ba68c92eb96cc720a4a0e701d2d82054",
+      "rows": 789
+    },
+    "data/derived/web/planner/added-places.json": {
+      "sha256": "807c9ccf487d30453919fd708b5dd40431afc4a7c43d226681190f46442d33bc",
+      "rows": 1824
+    },
+    "data/derived/web/planner/place-aliases.json": {
+      "sha256": "4856f8296ccdd62b8a1eb077c94d92dbc884d4a18e9f67d12eac40527f15e7fb",
+      "rows": 90
+    },
+    "data/derived/web/planner/place-details.json": {
+      "sha256": "ca8dc5eee1e9743235eeebc1b12f3bda4b48aed47ebdc37eef64f3cd36494501",
+      "rows": 4855
+    },
+    "data/derived/web/planner/place-ledger.json": {
+      "sha256": "6362072d243837485d4913d43a0dea27b1d5540918dd8de1dd45361464fa609a",
+      "rows": 4987
+    },
+    "data/derived/web/planner/place-tombstones.json": {
+      "sha256": "99d2e58bb695e0ad374ff8bb3c938ca31e6366a771231626677a30a44ae3e888",
+      "rows": 42
+    },
+    "data/derived/web/planner/places.json": {
+      "sha256": "ee79512fde7257534870e32dd2f4792006e230e844674acb3a66a6f1106c6dbc",
+      "rows": 3031
+    },
+    "data/derived/web/planner/regions.core.json": {
+      "sha256": "4230ee1154f13bf40ba9da8e61560ad5e0b8f885ca4ec881b3bb40db5bec1c05",
+      "rows": 3
+    },
+    "data/derived/web/planner/signgu.json": {
+      "sha256": "022793e293fb0ed716c812e2aacd5991faa4a14ab4a92375eee54e4b9cad7aff",
+      "rows": 4855
+    },
+    "data/derived/web/translations/place-names.en.json": {
+      "sha256": "323f600ce8e3a0839bfa4448920b4f2f519edc00ef4b1e77e69c0749e1303ff9",
+      "rows": 1224
+    }
+  },
+  "seed": {
+    "web": "868ae228dbd00810be0908ccbe50b2943b77fd96",
+    "webFullHistory": true,
+    "data": "38a55ba0dd07d70cec782d11f484f8453771abeb",
+    "poc": "f44eb97"
+  },
+  "counts": {
+    "total": 4987,
+    "active": 4855,
+    "merged": 90,
+    "removed": 42,
+    "fixes": {
+      "history": 14,
+      "pending": 12,
+      "seeded": 364
+    },
+    "aliases": 90
+  },
+  "externalSources": {
+    "tourapi": {
+      "file": "data/derived/categories.json",
+      "rows": 1171,
+      "applied": 173
+    },
+    "datalab": {
+      "file": "data/derived/popularity.json",
+      "places": 173
+    },
+    "signgu": "웹 build-signgu.mjs(카카오 coord2RegionCode) 값을 시작값으로 옮김"
+  },
+  "generatedAt": "2026-12-02T14:01:45+00:00"
+}

@@ -40,35 +40,18 @@ jobs:
           set -e
           for f in data/derived/places.json data/derived/datalab.json \
                    data/derived/staytime.json data/derived/courses.json \
-                   data/derived/popularity.json; do
+                   data/derived/popularity.json data/derived/place-aliases.json \
+                   data/derived/places.manifest.json; do
             [ -s "$f" ] || { echo "산출물 없음: $f — make all 후 커밋하세요"; exit 1; }
           done
 
       - name: API 기동 검증
+        # ci.yml 과 cd.yml 이 같은 스크립트(tests/smoke_api.py)를 돈다. 검사를 더할 때는 그 파일만 고친다.
         run: |
           # httpx2 는 런타임이 아니라 TestClient 가 쓴다. 그래서 requirements-api.txt
           # 에는 넣지 않고 여기서만 설치한다 — 배포 이미지를 무겁게 만들 이유가 없다.
           pip install -q -r requirements-api.txt httpx2
-          python - <<'PY'
-          from fastapi.testclient import TestClient
-          from api.main import app
-          with TestClient(app) as c:
-              assert c.get("/health").json()["status"] == "ok"
-              assert c.get("/v1/tfi").status_code == 200
-              assert c.get("/v1/places").json()["count"] > 3000
-              assert c.get("/v1/courses").json()["count"] == 5
-              it = c.post("/v1/itinerary",
-                          json={"courseId": "jeju-k-drama-route", "days": 2})
-              assert it.json()["placed"] > 0
-              # 순서 최적화는 기본보다 나빠지면 안 된다 (원래 순서로 되돌린다)
-              base = c.post("/v1/itinerary",
-                            json={"courseId": "rescene-route", "days": 3}).json()
-              opt = c.post("/v1/itinerary",
-                           json={"courseId": "rescene-route", "days": 3,
-                                 "optimizeOrder": True}).json()
-              assert opt["placed"] >= base["placed"]
-          print("기동 검증 통과")
-          PY
+          python -m tests.smoke_api
 
       # 레포 루트에서 도는 위 검증은 이미지와 파일 구성이 달라서, 이미지에만
       # 없는 모듈을 못 잡는다. 실제로 pipeline/ 이 .dockerignore 로 빠져 있어
@@ -77,7 +60,8 @@ jobs:
         run: |
           set -e
           docker build -t smoke:local .
-          docker run -d --name smoke -p 8000:8000 smoke:local
+          # 운영과 같은 메모리 상한(docker-compose.yml mem_limit 400m)에서 뜨는지 본다
+          docker run -d --name smoke --memory=400m --memory-swap=400m -p 8000:8000 smoke:local
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
               echo "이미지 기동 확인 (${i}회째)"
@@ -85,6 +69,12 @@ jobs:
                 -H 'Content-Type: application/json' \
                 -d '{"courseId":"jeju-k-drama-route","days":2}' > /dev/null
               curl -fsS http://127.0.0.1:8000/v1/courses > /dev/null
+              # 합친 옛 id 는 200, 뺀 장소는 410 (원장에 있는 id 는 404 가 아니다)
+              curl -fsS -X POST http://127.0.0.1:8000/v1/itinerary \
+                -H 'Content-Type: application/json' -d '{"placeIds":["nax701"]}' > /dev/null
+              code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/v1/itinerary \
+                -H 'Content-Type: application/json' -d '{"placeIds":["nax40"]}')
+              [ "$code" = 410 ] || { echo "nax40 이 410 이 아니라 $code"; docker rm -f smoke; exit 1; }
               docker rm -f smoke
               exit 0
             fi

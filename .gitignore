@@ -7,3 +7,11 @@ venv/
 
 # TourAPI 응답 캐시 — 재현 가능하므로 커밋하지 않는다
 data/cache/
+
+# popularity.py 가 바꿔 끼우기 전에 쓰는 임시 파일 — 중간에 끊기면 남을 수 있다
+data/derived/*.tmp
+
+# 장소 정본 빌드가 바꿔 끼우기 전에 쓰는 임시 파일
+places/**/*.tmp
+data/derived/**/*.tmp
+data/mapping/*.tmp

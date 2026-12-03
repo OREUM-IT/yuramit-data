@@ -42,7 +42,9 @@ def _load(path, required=True):
 async def lifespan(_app):
     """기동 시 산출물을 메모리에 올린다. 없으면 여기서 죽어야 한다 —
     반쪽짜리로 떠서 빈 응답을 주는 것보다 배포가 실패하는 편이 낫다."""
-    _store["places"] = _load(os.path.join(DERIVED, "places.json"))
+    _index_places(_load(os.path.join(DERIVED, "places.json")),
+                  # 별칭은 꼭 있어야 한다. 없으면 옛 id 가 404 로 떨어진다(설계 ⑧)
+                  _load(os.path.join(DERIVED, "place-aliases.json")))
     _store["datalab"] = _load(os.path.join(DERIVED, "datalab.json"))
     _store["staytime"] = _load(os.path.join(DERIVED, "staytime.json"))
     _store["courses"] = _load(os.path.join(DERIVED, "courses.json"))
@@ -50,6 +52,53 @@ async def lifespan(_app):
     _store["calc2"] = _load(os.path.join(RECOMMEND, "calc2.json"), required=False)
     yield
     _store.clear()
+
+
+def _index_places(doc, aliases):
+    """places.json(v2: 원장 전 행) → active 목록과 id 찾기 표.
+
+    /v1/places 는 active 만 돌려준다. 원장에 있는 id 는 어떤 읽기 경로에서도 404 를
+    받지 않는다: merged 는 남긴 장소(keep)로 풀고, removed 는 410 과 사유를 준다.
+    """
+    rows = doc["places"]
+    _store["places"] = {**doc, "places": [p for p in rows
+                                          if p.get("status", "active") == "active"]}
+    ledger = {p["id"]: p for p in rows}
+    _store["ledger"] = ledger
+    _store["aliases"] = aliases
+    # 별칭이 깨졌으면 기동에서 죽는다(요청 때 KeyError 500 이 나는 것보다 낫다).
+    # drop 은 원장의 merged 행, keep 은 원장의 active 행이어야 하고, merged 행은 모두 별칭이 있어야 한다
+    bad = [f"{d} → {k}" for d, k in aliases.items()
+           if ledger.get(d, {}).get("status") != "merged"
+           or k not in ledger or ledger[k].get("status", "active") != "active"]
+    bad += [f"{p['id']} → (별칭 없음)" for p in rows
+            if p.get("status") == "merged" and p["id"] not in aliases]
+    if bad:
+        raise RuntimeError(f"별칭이 원장의 merged → active 가 아닙니다: {bad[:5]}")
+
+
+class PlaceGone(Exception):
+    """원장에서 뺀 장소(removed). 410 으로 답한다."""
+
+    def __init__(self, rows):
+        self.rows = rows
+
+
+def resolve_place(pid):
+    """장소 id → (active 장소, 풀린 id 또는 None). 모르는 id 는 (None, None).
+
+    merged 는 별칭을 풀어 남긴 장소를 준다. removed 는 PlaceGone 을 던진다.
+    """
+    row = _store["ledger"].get(pid)
+    if row is None:
+        return None, None
+    st = row.get("status", "active")
+    if st == "active":
+        return row, None
+    if st == "merged":
+        keep = _store["aliases"][pid]           # 기동 때 모든 merged 에 별칭이 있음을 확인했다
+        return _store["ledger"][keep], keep
+    raise PlaceGone([row])
 
 
 app = FastAPI(
@@ -65,22 +114,25 @@ app = FastAPI(
 def health():
     """배포 스크립트가 이걸 본다. 산출물이 다 올라왔는지까지 확인한다."""
     loaded = {k: _store.get(k) is not None
-              for k in ("places", "datalab", "staytime", "courses", "calc2")}
+              for k in ("places", "aliases", "datalab", "staytime", "courses", "calc2")}
     ready = loaded["places"] and loaded["datalab"] and loaded["courses"]
     return {"status": "ok" if ready else "degraded", "loaded": loaded}
 
 
 # ── 파이프라인 산출물 ─────────────────────────────────────────────────────
-@app.get("/v1/places", summary="장소 마스터 3,109곳")
+@app.get("/v1/places", summary="장소 정본(active 4,855곳)")
 def places(region: Optional[str] = None, course: Optional[str] = None,
            offset: int = 0, limit: Optional[int] = None):
     """`catApp`(앱 원본) 이 아니라 **`catFinal`** 을 쓴다. docs/contract.md 참고.
+
+    **active 장소만 돌려준다.** places.json v2 는 합친(merged)·뺀(removed) 장소 행도
+    담지만 목록에는 넣지 않는다. 옛 id 는 `/v1/itinerary` 가 풀어 준다.
 
     코스에 속한 장소에는 `courses` 가 붙는다 — `[{courseId, title, seq}, …]`.
     한 장소가 여러 코스에 나올 수 있어 배열이다. **순서대로 걷는 화면을 만들 때는
     `/v1/courses` 를 쓰는 편이 낫다** — 그쪽이 코스 단위로 정렬돼 있다.
 
-    전체를 거르지 않고 받으면 약 3MB 다. 화면에 뿌릴 때는 `region` 으로 거르거나
+    전체를 거르지 않고 받으면 약 5MB 다. 화면에 뿌릴 때는 `region` 으로 거르거나
     `offset`·`limit` 으로 나눠 받는 편이 낫다. `count` 는 거른 뒤의 전체 수이고
     `places` 는 그중 잘라 보낸 조각이다.
 
@@ -103,14 +155,16 @@ def places(region: Optional[str] = None, course: Optional[str] = None,
 
 
 def _course_membership():
-    """{장소 마스터 id: [{courseId, title, seq}, …]}. 매 요청 만들기엔 가벼우나
+    """{장소 정본 id: [{courseId, title, seq}, …]}. 매 요청 만들기엔 가벼우나
     코스가 바뀌지 않으므로 한 번만 만들어 둔다."""
     if "membership" not in _store:
         m = {}
         for c in _store["courses"]["courses"]:
             for p in c["places"]:
                 if p["placeId"]:
-                    m.setdefault(p["placeId"], []).append(
+                    # 코스를 다시 잇기 전(make courses)에 합친 id 가 남아 있어도 남긴 장소에 붙인다
+                    pid = _store["aliases"].get(p["placeId"], p["placeId"])
+                    m.setdefault(pid, []).append(
                         {"courseId": c["courseId"], "title": c["title"],
                          "seq": p["seq"]})
         for v in m.values():
@@ -123,8 +177,8 @@ def _course_membership():
 def courses(courseId: Optional[str] = None, withPlaces: bool = True):
     """앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터.
 
-    장소는 `seq` 오름차순으로 들어 있다. `placeId` 로 장소 마스터와 이어진다
-    (코스 파일과 마스터는 id 체계가 달라서 이름·좌표로 맞춘 것이다).
+    장소는 `seq` 오름차순으로 들어 있다. `placeId` 로 장소 정본과 이어진다
+    (코스 파일 id 가 곧 정본 id 다. 합친 id 는 남긴 장소로 이었다).
     목록만 필요하면 `withPlaces=false`.
     """
     rows = _store["courses"]["courses"]
@@ -177,7 +231,8 @@ class ItineraryRequest(BaseModel):
         None, description="코스 id. 주면 그 코스의 장소를 seq 순서로 쓴다",
         examples=["jeju-k-drama-route"])
     placeIds: Optional[List[str]] = Field(
-        None, description="장소 id 목록. courseId 대신 쓴다. **주는 순서가 곧 동선**")
+        None, description="장소 id 목록. courseId 대신 쓴다. **주는 순서가 곧 동선**. "
+                          "합친 옛 id 는 남긴 장소로 풀고(응답 resolvedIds), 뺀 장소면 410")
     days: int = Field(1, ge=1, le=10, description="여행 일수")
     mode: str = Field("transit", description="이동수단: transit · driving · own")
     depTime: str = Field("08:00", description="출발지 출발 시각")
@@ -211,6 +266,7 @@ def itinerary(req: ItineraryRequest):
     if not req.courseId and not req.placeIds:
         raise HTTPException(400, "courseId 또는 placeIds 중 하나는 있어야 합니다.")
 
+    resolved, duplicates = {}, []
     if req.courseId:
         hit = [c for c in _store["courses"]["courses"]
                if c["courseId"] == req.courseId]
@@ -218,11 +274,34 @@ def itinerary(req: ItineraryRequest):
             raise HTTPException(404, f"없는 코스입니다: {req.courseId}")
         items = list(hit[0]["places"])          # 이미 seq 순
     else:
-        master = {p["id"]: p for p in _store["places"]["places"]}
-        missing = [i for i in req.placeIds if i not in master]
+        items, missing, gone, seen = [], [], [], set()
+        for i in req.placeIds:                  # 준 순서가 곧 동선
+            try:
+                row, keep = resolve_place(i)
+            except PlaceGone as e:
+                gone += e.rows
+                continue
+            if row is None:
+                missing.append(i)
+                continue
+            if keep:
+                resolved[i] = keep
+            # 풀린 id 로 같은 장소는 처음 나온 것만 둔다(웹 course-store 와 같은 규칙).
+            # 옛 id 와 남긴 id 를 함께 저장한 계획이 같은 곳을 두 번 들르지 않게 한다
+            if row["id"] in seen:
+                duplicates.append(i)
+                continue
+            seen.add(row["id"])
+            items.append(row)
+        if gone:
+            # 원장에 있는 id 라 404 가 아니다. 뺀 까닭을 같이 준다(앱은 조용히 빼고 다시 부른다)
+            raise HTTPException(410, {
+                "message": "뺀 장소가 있습니다: " + ", ".join(g["id"] for g in gone[:5]),
+                "removed": [{"id": g["id"], "nameKo": g.get("nameKo"),
+                             "reason": g.get("removedReason"),
+                             "removedAt": g.get("removedAt")} for g in gone]})
         if missing:
             raise HTTPException(404, f"없는 장소 id: {', '.join(missing[:5])}")
-        items = [master[i] for i in req.placeIds]   # 준 순서가 곧 동선
 
     # 체류시간이 0인 장소(숙소 등)는 일정에 넣지 않는다 — 앱과 같은 규칙
     items = [p for p in items if stay_min(p) > 0]
@@ -245,6 +324,10 @@ def itinerary(req: ItineraryRequest):
     stay_sum = sum(r["stayMin"] for r in rows)
     return {
         "courseId": req.courseId,
+        # 합친 옛 id → 남긴 id. placeIds 로 옛 id 를 준 경우에만 값이 있다
+        "resolvedIds": resolved,
+        # 별칭을 풀어 보니 앞의 장소와 같아 뺀 placeIds 값(준 순서). 없으면 []
+        "duplicateIds": duplicates,
         "days": req.days, "mode": req.mode,
         "dayWindows": windows,
         # 순서를 실제로 바꿨는지. 원래 순서가 더 짧으면 켜도 False 다

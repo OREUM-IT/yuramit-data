@@ -1,24 +1,26 @@
 # -*- coding: utf-8 -*-
-"""앱의 .dc.html 에 하드코딩된 장소 3,109곳 → 장소 마스터 JSON.
+"""(legacy) PoC 앱 .dc.html 에 하드코딩된 장소 → 추출본 JSON.
 
-    python -m pipeline.places
+    python -m pipeline.places            # make legacy-extract
+
+**장소 정본은 이제 places/ 이고 `make places`(pipeline/place_build.py)가 만든다.**
+이 스크립트는 PoC HTML 을 다시 읽어 볼 때만 쓴다. 결과는 data/cache/poc-places.json
+(커밋하지 않는다)에 쓰고 data/derived/places.json 은 건드리지 않는다. 정본 시작값
+(place_tools/seed.py)이 PoC 처음 좌표를 대조할 때 extract() 를 부른다.
 
 앱은 정적 HTML 한 파일 안에 장소를 JS 객체 리터럴로 들고 있다.
-백엔드가 이걸 DB에 적재하려면 먼저 구조화된 형태로 꺼내야 한다. 그 추출이
-이 스크립트다.
-
 JS 리터럴이라 JSON 파서를 쓸 수 없고, 앱을 실행하지 않고 읽어야 하므로
 정규식으로 파싱한다. 앱의 포맷이 바뀌면 여기가 먼저 깨지도록 장소 수를
 검증해서, 조용히 일부만 빠지는 일이 없게 한다.
 
-산출: data/derived/places.json
+산출: data/cache/poc-places.json
 """
 import json
 import os
 import re
 import sys
 
-from .common import APP_HTML, DERIVED, NFC
+from .common import APP_HTML, CACHE, DERIVED, NFC
 
 # 앱이 쓰는 카테고리. 재분류 전 원본 값이다.
 APP_CATS = ("heal", "herit", "activity", "food", "sea", "stay")
@@ -31,8 +33,9 @@ CAT_KO = {"herit": "문화유산·전통체험", "heal": "힐링·생태·체험
           "activity": "테마파크·액티비티", "food": "로컬상권·먹거리",
           "sea": "해양·자연경관", "stay": "숙박"}
 
-# 앱 포맷이 바뀌어 파싱이 깨지면 알아차려야 한다. 이보다 적게 나오면 실패시킨다.
-# 앱은 2026-09-29 기준 3,109곳이다 (앱 레포 DATA.md, 맥도날드 9곳 삭제 뒤). 여유를 두고 3,000 으로 잡는다.
+# PoC 포맷이 바뀌어 파싱이 깨지면 알아차려야 한다. 이보다 적게 나오면 실패시킨다.
+# PoC 는 2026-09-29 기준 3,109곳이다 (앱 레포 DATA.md, 맥도날드 9곳 삭제 뒤). 여유를 두고 3,000 으로 잡는다.
+# 장소 정본(places.json v2)의 기준은 place_build.MIN_EXPECTED(4,800)다.
 MIN_EXPECTED = 3000
 
 
@@ -89,11 +92,14 @@ def pop_ranks():
     return json.load(open(path, encoding="utf-8"))["ranks"]
 
 
-def extract():
-    if not os.path.exists(APP_HTML):
-        sys.exit(f"앱 파일을 찾을 수 없습니다: {APP_HTML}\n"
+def extract(html=None):
+    """PoC HTML 에서 장소를 뽑는다. html 을 주면 그 파일을 읽는다(시작값 대조용)."""
+    path = html or APP_HTML
+    if not os.path.exists(path):
+        sys.exit(f"앱 파일을 찾을 수 없습니다: {path}\n"
                  f"APP_REPO 환경변수로 앱 레포 경로를 주세요.")
-    src = open(APP_HTML, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
 
     places = []
     for key, (region_ko, region_en, body) in _blocks(src).items():
@@ -177,10 +183,10 @@ def main():
     no_coord = [p for p in places if p["lat"] is None or p["lng"] is None]
     no_region = [p for p in places if not p["region"]]
 
-    os.makedirs(DERIVED, exist_ok=True)
-    dst = os.path.join(DERIVED, "places.json")
-    json.dump({"count": len(places), "places": places},
-              open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.makedirs(CACHE, exist_ok=True)
+    dst = os.path.join(CACHE, "poc-places.json")
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump({"count": len(places), "places": places}, f, ensure_ascii=False, indent=1)
 
     regions = {p["region"] for p in places if p["region"]}
     n_fix = sum(1 for p in places if p["catSource"] == "tourapi")

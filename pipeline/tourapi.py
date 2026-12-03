@@ -25,9 +25,8 @@ import re
 from collections import Counter
 from difflib import SequenceMatcher
 
-from .common import CACHE, DERIVED, NFC, REPORTS, norm_name
+from .common import CACHE, DERIVED, NFC, REPORTS, load_places, norm_name
 from .taxonomy import to_app_cat
-from .places import extract
 
 KEY = os.environ.get("TOURAPI_KEY", "")
 ENDPOINT = "https://apis.data.go.kr/B551011/KorService2/searchKeyword2"
@@ -482,8 +481,9 @@ def main():
                               "tourapi_codes.json")
     codes = json.load(open(codes_path, encoding="utf-8"))
 
-    places = extract()
-    print(f"앱 장소 {len(places)}곳을 TourAPI 로 조회합니다. "
+    # 장소 정본의 active 장소. 합치거나 뺀 장소는 조회하지 않는다
+    places = load_places()
+    print(f"장소 {len(places)}곳을 TourAPI 로 조회합니다. "
           f"(캐시: {os.path.join(CACHE, 'tourapi')})")
     rows, stopped = classify(places)
 
