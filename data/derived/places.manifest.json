@@ -108,7 +108,7 @@
       "rows": 42
     },
     "data/derived/analytics/tour-places.csv": {
-      "sha256": "1776b966d217b0eb5529c8649a5d631c9deb757c38755d9959525a965b81c811",
+      "sha256": "e08f708869047773c29c7a8a51ca2b0c20940d00b1ce5957d7baa8b684b87893",
       "rows": 4827
     },
     "data/derived/place-aliases.json": {

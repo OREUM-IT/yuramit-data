@@ -149,7 +149,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
-| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, English·中文·日本語=공식 이름만 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=공식 이름 또는 사람이 고친 이름(fixes.csv name 의 en, 앱이 만든 이름 제외), 둘 다 아니면 한국어 이름 |
 | `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의

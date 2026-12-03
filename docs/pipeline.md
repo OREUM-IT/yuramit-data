@@ -79,6 +79,12 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 - `place-add`·`place-merge`·`place-fix` 는 쓰기 전에 바뀐 입력으로 빌드·불변식을 돌리고,
   통과하지 못하면 아무것도 쓰지 않는다. `place-merge` 는 같은 좌표 허용목록에서 drop 을 빼고,
   `lists/*.csv` 를 원래 줄바꿈·BOM 그대로 다시 쓴다
+- `pending` 고침은 산출물에 영향이 없다. 사람이 판정해 상태를 `accepted` 로 바꾸면 빌드가 적용하고,
+  `rejected` 면 기록으로만 남는다. data bed0775(배포된 data API 의 좌표 13곳 정정)가 그 예다: 정본은 웹
+  좌표를 그대로 두고 bed0775 값을 pending 으로 남겼으며(사용자 결정 2026-12-03), 판정은
+  `places/review/bed0775-13.csv` 의 `verdict` 열에 적는다. 그래서 장소 정본(4단계)을 `develop` 에 머지하면
+  data API 가 그 장소들에 웹 값을 돌려준다(README '아직 없는 것'). `tests/test_places_bed0775.py` 가 판정표를
+  `fixes.csv`·산출물과 대조한다
 - `place-add` 판정 순서: placeId 핀 → 계산한 id → 별칭 → 묘비 → 같은 이름(1km 안, 밖이면
   '확인 필요'로 멈춤) → 위치(250m, 1km+이름 겹침) → 신규(원장과 겹치면 `|n` 을 붙여 다시 계산)
 - `ledger`·`seed` 는 웹 **전체 이력**이 있어야 한다. 얕은 클론이면 멈춘다
