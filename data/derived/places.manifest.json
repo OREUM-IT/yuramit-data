@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "49d11584f220300b440717abee5df3bb58933c5d8eea3f1351b5355e6e63ed18",
+  "inputsSha": "c9da276b366ec215daf58cbf2203eb2bbee11e197cc5a03029ba1fd2e9c9ea85",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/mapping/cities.json",
-      "sha256": "0764181a4eebf4d7ecc944d61db2e44fd75dbff0dd8400389ca55eda470efaaf",
+      "sha256": "5b6937972bf96d63076f1389b34d6970158ca3f56cdfc0b66fedb1c224c14342",
       "rows": 6
     },
     {
@@ -156,7 +156,7 @@
       "rows": 3020
     },
     "data/derived/web/planner/regions.core.json": {
-      "sha256": "c2b6180e9f7b1a3b6084431600afdb343688b7fb4d6247a5509dfd4ff5959479",
+      "sha256": "31422e26dce1159a87e94281cc1e4a41a5d2d8966f08685b6fb13e65ddfe4a14",
       "rows": 3
     },
     "data/derived/web/planner/signgu.json": {
@@ -216,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-03T05:13:37+00:00"
+  "generatedAt": "2026-12-03T23:41:50+00:00"
 }

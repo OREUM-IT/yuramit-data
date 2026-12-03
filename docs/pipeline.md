@@ -145,14 +145,14 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 | was 가 다른 1행(김유신장군묘) | 정본 값이 웹 고침 하나로 Android 의 was 에서 바뀐 것이라 was 를 지금 값으로 다시 잡아 accepted(354m) |
 | 불변식을 어기는 고침 | rejected(한국 좌표 범위 밖, 다른 권역 면 안). 하동 송림공원 1곳은 권역 면 경계 오차라 `allow/region-shapes.csv` 에 넣었다 |
 | 테마 사본 `course/places.json` 79행 | 78행은 같은 id 플래너 고침의 사본이라 superseded, kdx10 1행은 테마 층 소유 행이라 rejected(9단계 웹 테마 파일에 직접) |
-| 장소가 아닌 위치 레코드 467행 | deferred(12단계) |
+| 장소가 아닌 위치 레코드 467행 | deferred(12단계. 판정은 `places/review/android-locations.csv` — 아래 '장소가 아닌 위치 레코드') |
 | 좌표 정밀도 | 고친 점이 대략 위치인 76행만 `precision=approx`(검증 태그 '좌표 찾기: 대략 N m 안' 69행, 고친 점을 반경 N m 로 둔다는 문장 7행). 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다 |
 | Overture 를 쓴 좌표 1,192행 | 고친 좌표가 Overture 장소 점 그대로인 693행은 `source` 끝이 `overture 2026-09-23.1 point`, 대조만 한 499행은 `overture 2026-09-23.1`(README '외부 데이터 출처 표기') |
 | 좌표 근거(`details.jsonl` 의 `src`, 웹 시트 「좌표 기준」) | Android 좌표가 지금 좌표인 active 1,207곳 중 1,202곳은 `src` 끝의 좌표 근거 조각(웹 시작값의 `주소 기준 좌표` · `… 구글 지오코딩` · `대략 위치` 등)을 그 고침의 출처·정밀도 문구(`COORD_BASIS`)로 바꾸고 앞의 명단 조각은 둔다 — 웹이 좌표를 고치며 `위키백과 좌표` 등으로 바꿔 쓴 것과 같은 방법이다. Overture 점 그대로 686곳 `Overture 장소 좌표`와 approx 5곳 `Overture 장소 기준 대략 위치`, 그 밖 441곳 `앱 점검 좌표`와 approx 70곳 `앱 점검 기준 대략 위치`. 영어(`sourceEn`)는 웹 시작값에 영어가 있던 214곳만 같은 방법으로 끝 조각을 영어 문구(`Overture Maps place coordinates` 등)로 바꾸고, 영어가 없던 988곳은 비워 둔다. 웹·앱의 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다. 그래서 영어를 새로 적으면 중·일·스페인어 화면에서 번역되던 한국어 명단 조각(`한국관광공사 연관 관광지` 등)이 빠진다. 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 en·zh·ja·es 로 넣었다(앱은 웹에서 받은 사본). 이 문구가 표에 없는 예전 웹·앱이 이 데이터를 받으면, 외국어 화면에서 영어가 없는 988곳은 그 한국어 문구가 빠지고 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다. Android 글자 고침이 `src` 를 직접 고친 5곳(na4 · ywx7 · ywx9 · gjx20 · jdx72)은 그 글이 새 좌표의 근거라 둔다 |
 | 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 18곳 중 원래 공식 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 nameEnSource 가 official 그대로라(판정표 메모) 그 앱 이름이 analytics English 열에 나간다. 사용자 결정(2026-12-03)대로 웹과 같게 쓰고 출처 표기는 official 로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 상위 시설의 이름이라 앱 이름이 그것을 대신한다. 나머지 1곳(rs245)은 nameEnSource=app 이라 English 에 나가지 않는다 |
 | 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) 정본 공식 이름에 넣지 않는다. 이 고침이 가리킨 7곳(rs525 는 zh 만, rs186·rs46·rs138·rs508·rs215·rs548 은 zh·ja)의 공식 중일 이름 13개는 그 장소가 아니라 상위 시설(전시장·리조트 단지·해변 등)의 이름이었다. 사용자 결정(2026-12-03)대로 도구 표 `OFFICIAL_NAME_CLEAR` 에 따라 장소마다 고침 하나(fixId 1657~1663, `field=name`, `nameZh`·`nameJa` → `null`, accepted, decidedBy `user`)로 비우고, 앱 이름은 웹 번역 층(`translations/place-names.{zh,ja}.json`, 9단계 웹)에 둔다. 판정 `translations`(웹 번역 층에 흡수): 10단계가 Android text-fixes 에서 이 26행을 지운다. 표에 없는 앱 이름이 나오면 `held`(보류, Android 에 남긴다) |
 | 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge 규칙대로(값 옮기기·상세 빈 칸 채우기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값 4개(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)만 `MERGE_SKIP` 으로 빼고, 앱이 옮기지 않았지만 규칙대로 채운 같은 장소의 공식 중일 이름 3개(nax1090 zh·ja, nax1196 ja)와 함께 판정표 메모에 남긴다 |
-| 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(9단계 웹 PR 이 웹 파일에 직접 반영) · deferred-12 |
+| 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(9단계 웹 PR 이 웹 파일에 직접 반영) · deferred-12(12단계, `android-locations.csv`) |
 
 근거는 분류명(검증 태그를 짧게 바꾼 것)·이동 거리·카카오맵 링크만 적고, Overture 를 쓴 고침은
 `source` 에 `overture 2026-09-23.1[ point]`, `evidence` 에 https://overturemaps.org 를 단다(README '외부 데이터
@@ -161,16 +161,57 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 
 새 행의 `decidedAt` 은 `--date`(없으면 오늘, KST)다. 공식 중일 이름 비우기 고침만 사용자가 정한 날
 (`OFFICIAL_NAME_CLEAR_DATE`, 2026-12-03)이다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
-커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트까지 같다. manifest `generatedAt` 은 입력이 같으면 앞 값을 그대로 둔다):
+커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트까지 같다. manifest `generatedAt` 은 입력이 같으면 앞 값을 그대로 둔다).
+12단계가 흡수 뒤에 `data/mapping/cities.json` 의 도시 3곳과 `note` 를 바꿨으므로, 지금 HEAD 와 견주면 그
+차이만 나온다:
 
 ```bash
 git checkout 262ad91 -- places data/mapping/cities.json   # 흡수 전 입력으로(도구는 지금 것)
 python -m pipeline.place_tools.android --android <yuramit-android 클론> --ref 1a77e1f \
     --date 2026-12-03 --apply
 make places
-git diff --stat HEAD -- places data   # 아무것도 나오지 않는다
+git diff --stat HEAD -- places data   # 12단계 차이만: cities.json(note · 예산·신안·안산 좌표),
+                                      # web/planner/regions.core.json(세 도시 좌표), places.manifest.json(해시)
 git reset -q && git checkout -- places data   # 되돌리기
 ```
+
+#### 장소가 아닌 위치 레코드 (12단계, `places/review/android-locations.csv`)
+
+8단계가 미룬 Android 1a77e1f 고침 656건(좌표 판정표 `deferred` 467행 + 글자 판정표 `deferred-12` 189행)을
+사용자 결정(2026-12-03)대로 판정해 `places/review/android-locations.csv` 에 한 행씩 적었다. 8단계 판정표는
+고치지 않는다(위 재현이 그 판정표를 바이트까지 같게 만든다). 사람이 고치는 표라 도구가 쓰지 않는다.
+
+| 판정 | 행 | 내용 |
+|---|---|---|
+| `cities-accepted` | 3 | 도시 중심 예산·신안·안산(좌표 판정표 127·467·1422행). Android 값을 `data/mapping/cities.json` 에 넣었다. `make places` 가 `web/planner/regions.core.json` 으로 투영하고 웹이 `pull-places` 로 받는다 |
+| `web-12` | 652 | 관문·출발지(웹 `planner/regions.json` hubs·origins 와 그 사본 `course/hubs.json`)·전철역(`wide.json`)·관광안내소(`tic.json`, 번역표 `addresses.en.json`·`names.en.json`)·숙소 표본(`stays.json`)·배편(`ferry.json`). 웹이 소유하는 레코드라 12단계 웹 PR 이 웹 파일에 넣는다 |
+| `history` | 1 | 글자 판정표 191행(`names.en.json` 키 하나). 웹 값이 이미 같아 10단계에서 Android 가 지웠다 |
+
+- 열: `sheet`·`row`(8단계 판정표와 그 행 = 1a77e1f 의 고침 번호), `file`·`target`·`name`(8단계 판정표
+  그대로)·`keys`(고치는 칸. 글자 행은 8단계 판정표 그대로. 번역표 `addresses.en.json` 36행만 `target`·`keys` 를
+  비운다 — 아래), `wasLat`·`wasLng`·`setLat`·`setLng`(고치기 전·뒤 값), `distanceM`(좌표를 옮기는 고침의
+  이동 거리 m. 새로 넣는 좌표와 글자 고침은 빈칸), `overture`(좌표 고침이 Overture 장소 점 그대로면 `point`,
+  대조만 했으면 `compared`, 쓰지 않았으면 빈칸), `decision`, `verdict`(사람이 확인하면 적는다. 빈칸 = 아직 안 봄)
+- 값만 적고 Android 근거 글(why)은 옮기지 않는다(CLAUDE.md 1번). 값은 이 레포가 소유하는 도시 3행만
+  적는다. 웹 몫 행의 값은 12단계 웹 PR 이 웹 파일에 넣고 웹 NOTICE 에 출처를 적는다 — 그래서 이 레포의
+  Overture 범위에 새로 드는 것은 도시 3곳의 대조 좌표뿐이다(`NOTICE`)
+- 번역표 `addresses.en.json` 36행(관광안내소의 새 주소에 영어 주소를 다는 고침)은 `target`·`keys` 를 비우고
+  `sheet`·`row` 로만 찾는다. 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고(36개 중 33개는 웹 공개 데이터에
+  없다), 주소를 바꾼 안내소 고침이 Overture 를 근거로 썼다. Overture 주소 원문은 옮기지 않으므로(CLAUDE.md 1번)
+  이 표에 적지 않는다. 그 글은 웹이 받아 웹 NOTICE 에 출처를 적는다(사용자 결정 2026-12-03)
+- 웹 몫 좌표 중 웹 값과 1km 넘게 다른 것은 248행이고, 그중 관광안내소가 50km 넘게 옮기는 것은 14행이다
+  (`distanceM`). 사람 표본 확인 대상이다
+- 8단계 판정표 메모의 `places/locations.csv` 는 만들지 않았다. 장소가 아닌 위치 레코드는 웹이 계속 소유한다
+- `tests/test_places_locations.py` 가 본다: 미룬 행이 한 번씩(8단계 판정표와 같은 파일·대상·이름, 주소 키 행은
+  파일만), 주소 키 글이 어느 칸에도 없음, 판정 수 3·652·1, 도시 3행의 `set` = `cities.json` = `regions.core.json`,
+  웹 몫 행에 값이 없음, NOTICE 의 도시 문구와 `/v1/attribution` 의 수
+
+**도시 중심(`cities.json` 의 `cities.<도시>.lat·lng`).** 그 도시 장소들의 평균점이다. 평균점이 바다이거나 다른
+시군이면 시청·군청으로 둔다(사용자 결정 2026-12-03, `cities.json` `note`). 저장된 값이라 빌드가 다시 계산하지
+않는다 — 장소가 늘거나 옮겨도 그대로이고, 기준에 맞게 바꿀 때는 `cities.json` 을 고치고 `make places` 를 돌린다.
+선례는 8단계 과천(Android 글자 고침이 처음 넣은 좌표, 그 도시 장소들의 평균점)이고, 12단계의 예산·신안·안산은
+시청·군청 쪽 값이다. 도시 좌표는 웹 권역 지도의 도시 핀·지도 맞춤·도시 숙소 거리에 쓰인다. data API 는 도시
+좌표를 주지 않으므로 `/v1/attribution` 의 수(manifest `externalSources.overture`)는 장소 고침만 센다.
 
 ### places.py — (legacy) PoC HTML에서 장소 꺼내기
 

@@ -145,7 +145,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | 파일 | 웹·analytics 자리 | 비고 |
 |---|---|---|
 | `web/planner/{places,added-places,place-details,signgu,place-aliases,place-ledger,place-tombstones}.json` | `src/features/planner/data/` | 통째로 같은 바이트 |
-| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴) |
+| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴). `cities` 의 `lat`·`lng` 는 `data/mapping/cities.json` 의 도시 중심(그 도시 장소들의 평균점, 평균점이 바다이거나 다른 시군이면 시청·군청 — `docs/pipeline.md` '장소가 아닌 위치 레코드') |
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
@@ -214,7 +214,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 |---|---|
 | `sources[].attribution` | 화면에 그대로 보여 줄 표기 한 줄 |
 | `sources[].licenses[]` | SPDX id·이름·URL·적용 대상. 어느 좌표가 Foursquare 레코드에서 왔는지 기록하지 않았으므로 둘 다 적는다(NOTICE). `text` 는 전문 경로이고, 서버에 전문이 없으면 `null` |
-| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다 |
+| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다. 도시 중심 3곳(`data/mapping/cities.json` 예산·신안·안산, Overture 와 대조만 함)은 이 API 가 주지 않는 좌표라(웹 투영 `regions.core.json` 에만 있다) 세지 않고 `notice` 에만 적힌다 |
 | `notice` | 레포 루트 `NOTICE` 전문(영어 본문 + 한국어 요약) |
 
 `GET /v1/attribution/licenses/{spdx}` 는 `LICENSES/<spdx>.txt` 원문을 `text/plain` 으로 준다(없는 id 는 404).

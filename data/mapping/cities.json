@@ -1,5 +1,5 @@
 {
-  "note": "유람잇 도시 등록부. 권역(regions)·도시(cities: en·lat·lng)·도시 이름(names)은 웹 regions.json · scripts/data/city-names.csv · manual-regions.json 에서 옮겼다. countOrder 는 웹 regions.json placeCounts 의 키 순서다(새 도시는 끝에 붙는다). 관문·출발지(hubs·origins)는 12단계까지 웹에 둔다.",
+  "note": "유람잇 도시 등록부. 권역(regions)·도시(cities: en·lat·lng)·도시 이름(names)은 웹 regions.json · scripts/data/city-names.csv · manual-regions.json 에서 옮겼다. countOrder 는 웹 regions.json placeCounts 의 키 순서다(새 도시는 끝에 붙는다). 도시 좌표(lat·lng)는 도시 중심이다: 그 도시 장소들의 평균점으로 두고, 평균점이 바다이거나 다른 시군이면 시청·군청으로 둔다(사용자 결정 2026-12-03). 저장된 값이라 빌드가 다시 계산하지 않는다. 과천(8단계)은 그 도시 장소들의 평균점이고, 예산·신안·안산(12단계)은 시청·군청 쪽 값이다 — 넷 다 Android 고침을 받은 값이다(판정표 places/review/android-text-fixes.csv · android-locations.csv). 관문·출발지(hubs·origins) 같은 장소가 아닌 위치 레코드는 웹이 소유한다(12단계 사용자 결정).",
   "regions": [
     {
       "key": "capital",
@@ -303,8 +303,8 @@
     },
     "안산": {
       "en": "Ansan",
-      "lat": 37.2742,
-      "lng": 126.6817
+      "lat": 37.321898,
+      "lng": 126.832283
     },
     "안양": {
       "en": "Anyang",
@@ -541,8 +541,8 @@
     },
     "예산": {
       "en": "Yesan",
-      "lat": 36.6678,
-      "lng": 126.7331
+      "lat": 36.680811,
+      "lng": 126.844681
     },
     "충주": {
       "en": "Chungju",
@@ -902,8 +902,8 @@
     },
     "신안": {
       "en": "Sinan",
-      "lat": 34.8352,
-      "lng": 125.9663
+      "lat": 34.833376,
+      "lng": 126.351364
     },
     "부안": {
       "en": "Buan",

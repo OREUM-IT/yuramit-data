@@ -5,10 +5,13 @@ This repository redistributes coordinate values that come from Overture Maps
 data. The notice below applies to those values wherever they appear in this
 repository:
   - places/fixes.csv (`set`, and the Kakao Map links in `evidence`);
+  - data/mapping/cities.json (`lat`, `lng` of the cities Yesan, Sinan and
+    Ansan);
   - the review sheets places/review/android-fixes.csv (`setLat`, `setLng`),
     places/review/coord-over-1km.csv (`androidLat`, `androidLng` and the
-    `kakaoAndroid` link) and places/review/bed0775-13.csv (`androidLat`,
-    `androidLng`);
+    `kakaoAndroid` link), places/review/bed0775-13.csv (`androidLat`,
+    `androidLng`) and places/review/android-locations.csv (`setLat`,
+    `setLng`);
   - the outputs built from them under data/derived/ (places.json, web/* and
     analytics/* projections).
 
@@ -32,17 +35,28 @@ What was taken
     - 499 fixes were only checked against Overture places; their coordinates
       are not Overture point coordinates
       (`source` ends with "overture 2026-09-23.1").
+  Since step 12 (2026-12-03) the city-center coordinates of 3 cities (Yesan,
+  Sinan and Ansan) in data/mapping/cities.json also come from Android
+  coordinate fixes. All 3 were only checked against Overture places; none of
+  them is an Overture place point coordinate.
 
 What changed
   On 2026-12-03 these coordinates were absorbed into places/fixes.csv as
   accepted coordinate fixes, and the build (`make places`) wrote them into
   data/derived/ (places.json, web/* and analytics/* projections). The review
   sheets under places/review/ listed above repeat the same values next to the
-  earlier coordinates so that people can check them. Consumers of
-  this repository (yuramit-frontend, yuramit-analytics, the data API) copy or
-  serve those outputs. The data API also serves this notice and the license
-  texts (GET /v1/attribution). The counts are also recorded in
-  data/derived/places.manifest.json under externalSources.overture.
+  earlier coordinates so that people can check them. In step 12 (also
+  2026-12-03) the 3 city-center coordinates were written into
+  data/mapping/cities.json, the build wrote them into
+  data/derived/web/planner/regions.core.json, and the review sheet
+  places/review/android-locations.csv repeats them next to the earlier
+  values. Consumers of this repository (yuramit-frontend, yuramit-analytics,
+  the data API) copy or serve those outputs. The data API also serves this
+  notice and the license texts (GET /v1/attribution). The counts are also
+  recorded in data/derived/places.manifest.json under
+  externalSources.overture. The data API does not serve city coordinates, so
+  the counts in GET /v1/attribution and in the manifest cover the place
+  coordinate fixes only.
 
 License
   The Overture Maps places theme is licensed under the
@@ -73,7 +87,12 @@ License
 https://overturemaps.org). 2026-12-03 에 Android 앱 좌표 고침 1,207행을 흡수했고, 그중 1,192행이
 Overture 장소를 근거로 썼다: 693행은 Overture 장소 점 좌표를 그대로 썼고(places/fixes.csv source 끝이
 "overture 2026-09-23.1 point"), 499행은 Overture 장소와 대조만 해 그 좌표가 Overture 점 좌표가 아니다
-(source 끝이 "overture 2026-09-23.1"). 옮긴 것은 좌표 값뿐이다(이름·주소·카테고리 없음).
+(source 끝이 "overture 2026-09-23.1"). 12단계(2026-12-03)에는 data/mapping/cities.json 의
+도시 중심 3곳(예산·신안·안산) 좌표도 Android 좌표 고침에서 받았다(판정표
+places/review/android-locations.csv 의 setLat·setLng, 산출물 web/planner/regions.core.json). 셋 다
+Overture 장소와 대조만 했고 Overture 점 좌표가 아니다. data API 는 도시 좌표를 주지 않으므로
+GET /v1/attribution 과 manifest 의 수는 장소 좌표 고침만 센다. 옮긴 것은 좌표 값뿐이다
+(이름·주소·카테고리 없음).
 라이선스는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)과, Foursquare 에서 온 레코드에
 붙는 Apache-2.0(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare 에서
 왔는지 기록하지 않았으므로 둘 다 적는다. 전문은 LICENSES/ 에 있다. OpenStreetMap 데이터가 없어
