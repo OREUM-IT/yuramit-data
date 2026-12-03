@@ -349,8 +349,9 @@ CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 전문을 함께
 
 ## courses.json — 영상 IP 코스와 순서
 
-앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터. 코스별
-`.dc.html` 5개에서 뽑는다 — 장소 정본(`places.json`)에는 **순서가 없다.**
+앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터. 코스 원천
+`places/courses.jsonl`(PoC 코스별 `.dc.html` 5개에서 뽑아 둔 값, 72행)에서 `make courses` 로 만든다 —
+장소 정본(`places.json`)에는 **순서가 없다.** `file` 은 그 값이 나온 PoC 코스 파일 이름이다.
 
 ```json
 {
@@ -382,7 +383,7 @@ CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 전문을 함께
 | `places[].seq` | **코스 안에서의 순번.** 이 순서대로 걷는다 |
 | `places[].placeId` | 장소 정본(`places.json`)의 active `id`. 코스 파일 id 가 곧 정본 id 다(72곳 모두 `coursePlaceId == placeId`). 합친 id 는 남긴 장소로 잇는다 |
 | `places[].catFinal` | 마스터의 교정 카테고리를 그대로 쓴다 |
-| `places[].videoTitle` · `sceneKo` | 영상 제목과 장면. **코스 파일에만 있다** |
+| `places[].videoTitle` · `sceneKo` | 영상 제목과 장면. **코스 원천에만 있다**(없으면 `null`) |
 
 ### 주의
 

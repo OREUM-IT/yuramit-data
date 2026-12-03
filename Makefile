@@ -1,6 +1,6 @@
 # 파이프라인 진입점. `make all` 하나로 전체가 돈다.
 #
-# .env 가 있으면 읽어서 APP_REPO·TOURAPI_KEY 를 넘긴다.
+# .env 가 있으면 읽어서 TOURAPI_KEY(와 legacy-extract 가 쓰는 APP_REPO)를 넘긴다.
 ifneq (,$(wildcard .env))
 include .env
 export
@@ -59,7 +59,7 @@ legacy-extract: ## (legacy) PoC HTML → data/cache/poc-places.json. 정본에�
 popularity: data/derived/places.json ## 데이터랩 인기관광지 순위 → 장소 배지 (정렬 키 아님)
 	$(PY) -m pipeline.popularity
 
-courses:  ## 코스 .dc.html → 순서가 있는 장소 목록
+courses:  ## 코스 원천(places/courses.jsonl) → 순서가 있는 장소 목록(PoC 레포 없이 돈다)
 	$(PY) -m pipeline.courses
 
 datalab:  ## 데이터랩 CSV → 지역×테마 강도(TFI)

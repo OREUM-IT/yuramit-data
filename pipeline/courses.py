@@ -1,108 +1,64 @@
 # -*- coding: utf-8 -*-
 """영상 IP 코스 5개 → 순서가 있는 장소 목록 JSON.
 
-    python -m pipeline.courses
+    python -m pipeline.courses          # make courses
 
 앱의 핵심 화면이 "영상 속 장소를 순서대로 따라 걷기"라, 코스마다 **장소의 순번**이
-있어야 한다. 그 정보는 `Tour Planner.dc.html`(전체 장소 목록)이 아니라 코스별
-`.dc.html` 5개에 따로 들어 있다.
+있어야 한다. 장소 정본(places.json)에는 순서가 없어서 코스는 따로 원천을 둔다.
 
-  장소 정본(places/)       전체 장소 — data/derived/places.json (make places)
-  Jeju K-Drama Route     그 코스의 순서 — 장소 id 는 정본과 같은 체계(jd1·jd2…)
+  장소 정본(places/)        전체 장소 — data/derived/places.json (make places)
+  코스 원천 places/courses.jsonl  코스마다 장소의 순서 — 장소 id 는 정본과 같은 체계(jd1·jd2…)
+
+코스 원천은 한 줄에 코스 장소 하나다: courseId·title·file(코스 화면) + seq·block·coursePlaceId·
+nameKo·nameEn·catApp·lat·lng·stayMin·hours·youtubeId·videoTitle·sceneKo(코스 파일 값). 예전에는
+PoC 앱(Tour-Navigator-App)의 코스별 `.dc.html` 5개를 APP_REPO 에서 읽었다. 2026-12-03 에 커밋된
+courses.json 에서 이 값들만 그대로 옮겨(72행) PoC 레포 없이 돈다 — 같은 입력이면 courses.json 이
+바이트까지 같다(tests/test_courses.py). 빈 문자열과 null 이 섞여 있어(youtubeId '' 1곳, videoTitle·
+sceneKo null 23곳) CSV 가 아니라 JSONL 이다. 장소 정본 빌드의 입력이 아니므로 inputsSha 와 무관하다.
 
 코스 파일의 id 는 정본 id 와 같다(72곳 모두 coursePlaceId == placeId). 그래서 id 로
 바로 잇는다. 합친 id 는 별칭(place-aliases.json)을 풀어 남긴 장소로 잇는다.
-예전에는 id 체계가 다르다고 보고 이름·좌표로 맞췄다.
 
 산출: data/derived/courses.json
 """
 import json
 import os
-import re
 import sys
 
-from .common import APP_REPO, DERIVED, NFC, load_place_aliases, load_places
+from .common import DERIVED, ROOT, load_place_aliases, load_places
 
-# (파일명, 코스 표시 이름). 파일명이 곧 앱의 화면 단위다.
-COURSE_FILES = [
-    ("Kings Warden Route", "왕과 사는 남자"),
-    ("KPop Demon Hunters Route", "케이팝 데몬 헌터스"),
-    ("RESCENE Route", "RESCENE"),
-    ("Jeju K-Drama Route", "제주 K-Drama"),
-    ("Busan Cinema Route", "부산 영화 기행"),
-]
+SOURCE = os.path.join(ROOT, "places", "courses.jsonl")
 
-# 코스 파일 포맷이 바뀌면 조용히 일부만 빠지지 않도록 최소 개수를 건다.
+# 코스 원천 한 줄의 키. 앞 셋은 코스, 나머지는 courses.json places[] 에 이 순서로 나간다
+COURSE_KEYS = ("courseId", "title", "file")
+PLACE_KEYS = ("seq", "block", "coursePlaceId", "nameKo", "nameEn", "catApp", "lat", "lng",
+              "stayMin", "hours", "youtubeId", "videoTitle", "sceneKo")
+
+# 원천이 잘못 줄어 조용히 일부만 빠지지 않도록 최소 개수를 건다.
 MIN_PER_COURSE = 3
 
 
-def _place_blocks(src):
-    """DATA 안의 **모든** 지역 블록에서 places:[ … ] 본문을 꺼낸다.
+def read_courses(path=None):
+    """코스 원천 → [{courseId, title, file, places: [...]}] (파일에 처음 나온 코스 순서).
 
-    코스가 한 지역에만 있는 줄 알고 첫 블록만 읽었더니 RESCENE 이 7곳만 잡혔다.
-    실제로는 경주·거제·전국 3개 블록에 걸쳐 있다. 코스는 여러 지역을 지날 수 있다.
-
-    DATA 에는 장소 블록 말고 화면 문구 블록(ui·sub·all…)도 같이 있다.
-    `ko:` 로 시작하고 그 안에 `places:[` 가 있는 것만 장소 블록이다.
+    장소는 seq 오름차순(같은 seq 는 파일 순서 그대로)이다. 키가 모자라거나 남으면 멈춘다.
     """
-    at = src.find("const DATA")
-    if at < 0:
-        return []
-    out = []
-    for m in re.finditer(r"\n  (\w+):\s*\{ko:'([^']*)'", src[at:]):
-        head = at + m.end()
-        # 다음 블록이 시작되기 전에 places:[ 가 있어야 장소 블록이다
-        nxt = src.find("\n  ", head)
-        try:
-            s0 = src.index("places:[", head) + len("places:[")
-        except ValueError:
-            continue
-        if nxt != -1 and s0 > src.find("places:[", head) + 1000000:
-            continue
-        depth, i = 1, s0
-        while depth and i < len(src):
-            if src[i] == "[":
-                depth += 1
-            elif src[i] == "]":
-                depth -= 1
-            i += 1
-        out.append((m.group(1), NFC(m.group(2)), src[s0:i - 1]))
-    return out
-
-
-def parse_course(path):
-    src = open(path, encoding="utf-8").read()
-    out = []
-    for block_key, block_ko, body in _place_blocks(src):
-      for rec in re.findall(r"\{[^{}]*\}", body):
-          def s(field):
-              m = re.search(rf"\b{field}:'((?:[^'\\]|\\.)*)'", rec)
-              return NFC(m.group(1)) if m else None
-
-          def n(field):
-              m = re.search(rf"\b{field}:(-?[\d.]+)", rec)
-              return float(m.group(1)) if m else None
-
-          if not (s("id") and s("ko")) or n("n") is None:
-              continue
-          out.append({
-              "seq": int(n("n")),
-              "block": block_key,
-              "coursePlaceId": s("id"),
-              "nameKo": s("ko"),
-              "nameEn": s("en"),
-              "catApp": s("cat"),
-              "lat": n("lat"),
-              "lng": n("lng"),
-              "stayMin": int(n("min")) if n("min") is not None else None,
-              "hours": s("hrs"),
-              "youtubeId": s("yt"),
-              # 영상 정보. 코스 파일에만 있고 장소 마스터에는 없다
-              "videoTitle": s("chan"),
-              "sceneKo": s("vt"),
-          })
-    out.sort(key=lambda p: p["seq"])
-    return out
+    path = path or SOURCE
+    courses = {}
+    with open(path, encoding="utf-8") as f:
+        for no, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if set(row) != set(COURSE_KEYS + PLACE_KEYS):
+                sys.exit(f"{path}:{no}: 키가 다릅니다: {sorted(set(row) ^ set(COURSE_KEYS + PLACE_KEYS))}")
+            c = courses.setdefault(row["courseId"], {k: row[k] for k in COURSE_KEYS} | {"places": []})
+            if (c["title"], c["file"]) != (row["title"], row["file"]):
+                sys.exit(f"{path}:{no}: {row['courseId']} 의 title·file 이 앞 줄과 다릅니다")
+            c["places"].append({k: row[k] for k in PLACE_KEYS})
+    for c in courses.values():
+        c["places"].sort(key=lambda p: p["seq"])
+    return list(courses.values())
 
 
 def link_to_master(course_places, master, aliases=None):
@@ -130,45 +86,59 @@ def link_to_master(course_places, master, aliases=None):
     return linked
 
 
-def main():
-    master_path = os.path.join(DERIVED, "places.json")
-    if not os.path.exists(master_path):
-        sys.exit("data/derived/places.json 이 없습니다. "
-                 "먼저 `make places` 를 돌려 주세요.")
-    master = load_places()                  # active 만
-    aliases = load_place_aliases()
-
-    courses, total, total_linked = [], 0, 0
-    for fname, title in COURSE_FILES:
-        path = os.path.join(APP_REPO, f"{fname}.dc.html")
-        if not os.path.exists(path):
-            print(f"  ⚠️ 코스 파일 없음: {fname}.dc.html — 건너뜀")
-            continue
-        places = parse_course(path)
+def build(source, master, aliases):
+    """코스 원천 + 정본 active 행 + 별칭 → courses.json 문서와 코스별 (title, 장소 수, 연결 수, 지역)."""
+    courses, report = [], []
+    for c in source:
+        places = [dict(p) for p in c["places"]]
         if len(places) < MIN_PER_COURSE:
-            sys.exit(f"{fname}: 장소를 {len(places)}곳만 찾았습니다. "
-                     f"코스 파일 포맷이 바뀐 것 같습니다.")
+            sys.exit(f"{c['courseId']}: 장소가 {len(places)}곳뿐입니다. 코스 원천(places/courses.jsonl)을 "
+                     f"확인하세요.")
         linked = link_to_master(places, master, aliases)
         regions = sorted({p["region"] for p in places if p["region"]})
         courses.append({
-            "courseId": fname.replace(" ", "-").lower(),
-            "title": title,
-            "file": f"{fname}.dc.html",
+            "courseId": c["courseId"],
+            "title": c["title"],
+            "file": c["file"],
             "regions": regions,
             "count": len(places),
             "stayMinSum": sum(p["stayMin"] or 0 for p in places),
             "places": places,
         })
-        total += len(places)
-        total_linked += linked
-        print(f"  {title:18} 장소 {len(places):3}곳 · 마스터 연결 {linked:3}곳 "
+        report.append((c["title"], len(places), linked, regions))
+    return {"count": len(courses), "courses": courses}, report
+
+
+def dump(doc):
+    """courses.json 바이트(들여쓰기 1, 끝 줄바꿈 없음 — 예전 json.dump 그대로)."""
+    return json.dumps(doc, ensure_ascii=False, indent=1).encode("utf-8")
+
+
+def main():
+    master_path = os.path.join(DERIVED, "places.json")
+    if not os.path.exists(master_path):
+        sys.exit("data/derived/places.json 이 없습니다. "
+                 "먼저 `make places` 를 돌려 주세요.")
+    if not os.path.exists(SOURCE):
+        sys.exit(f"코스 원천이 없습니다: {SOURCE}\n  courses.json 은 그대로 두고 멈춥니다.")
+    source = read_courses(SOURCE)
+    if not source:
+        # 빈 코스로 덮어쓰면 /v1/courses 와 일정 API 가 코스를 잃는다
+        sys.exit(f"코스 원천에 코스가 없습니다: {SOURCE}\n  courses.json 은 그대로 두고 멈춥니다.")
+    doc, report = build(source, load_places(), load_place_aliases())   # 정본은 active 만
+
+    total = sum(n for _, n, _, _ in report)
+    total_linked = sum(k for _, _, k, _ in report)
+    for title, n, linked, regions in report:
+        print(f"  {title:18} 장소 {n:3}곳 · 마스터 연결 {linked:3}곳 "
               f"· 지역 {','.join(regions) if regions else '—'}")
 
-    os.makedirs(DERIVED, exist_ok=True)
     dst = os.path.join(DERIVED, "courses.json")
-    json.dump({"count": len(courses), "courses": courses},
-              open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"\n코스 {len(courses)}개 · 장소 {total}곳 "
+    tmp = dst + ".tmp"
+    with open(tmp, "wb") as f:
+        f.write(dump(doc))
+    os.replace(tmp, dst)
+    print(f"\n코스 {doc['count']}개 · 장소 {total}곳 "
           f"· 마스터 연결 {total_linked}곳 ({total_linked/total*100:.0f}%)")
     print(f"완료 → {dst}")
 

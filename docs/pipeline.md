@@ -12,7 +12,7 @@ pipeline/
 ├── project.py      웹·analytics 형식 투영기 (여기에만 둔다)
 ├── place_tools/    ledger · seed · add · merge · fix · audit · android
 ├── places.py       (legacy) PoC .dc.html → data/cache/poc-places.json
-├── courses.py      코스 .dc.html  → courses.json (장소는 id 로 정본에 잇는다)
+├── courses.py      코스 원천 places/courses.jsonl → courses.json (장소는 id 로 정본에 잇는다)
 ├── datalab.py      데이터랩 CSV   → datalab.json
 └── verify.py       두 쪽을 맞대어 검증 (산출물 없음, 콘솔 출력)
 ```
@@ -79,8 +79,8 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
   fixId 로 가른다. `place-merge` 는 이 행을 스스로 남긴다. accepted 고침이 있는 장소를 뺄 때는
   master.csv 를 고친 뒤 `place-fix ID=<id> FIELD=status SET='{"status":"removed"}' STATUS=history`
   로 기록 행을 남긴다
-- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(PoC 코스 파일, `APP_REPO`)로 다시 잇기
-  전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
+- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(코스 원천 `places/courses.jsonl`)로 다시
+  잇기 전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
 - `place-add`·`place-merge`·`place-fix` 는 쓰기 전에 바뀐 입력으로 빌드·불변식을 돌리고,
   통과하지 못하면 아무것도 쓰지 않는다. `place-merge` 는 같은 좌표 허용목록에서 drop 을 빼고,
   `lists/*.csv` 를 원래 줄바꿈·BOM 그대로 다시 쓴다
@@ -184,6 +184,25 @@ f44eb97 과 대조할 때 `extract()` 를 부른다.
 블록 탐색은 반드시 `const DATA` 뒤에서만 한다. `seoul:` `jeju:` 같은 키가
 `ORIGINS`·`REGION_HUB` 같은 다른 상수에도 있어서, 앞에서 걸리면 엉뚱한 블록을
 읽는다.
+
+### courses.py — 영상 IP 코스와 순서 (`make courses`)
+
+코스 5개(72곳)의 순서는 코스 원천 `places/courses.jsonl` 에 있다. 한 줄이 코스 장소 하나다:
+`courseId`·`title`·`file` 과 코스 파일 값(`seq`·`block`·`coursePlaceId`·`nameKo`·`nameEn`·`catApp`·
+`lat`·`lng`·`stayMin`·`hours`·`youtubeId`·`videoTitle`·`sceneKo`). `courses.py` 가 이 값을 장소 정본
+active 행에 id 로 잇고(합친 id 는 별칭으로) `regions`·`count`·`stayMinSum`·`placeId`·`region`·`catFinal`·
+`catFinalKo` 를 붙여 `courses.json` 을 쓴다.
+
+- 예전에는 PoC 앱(`Tour-Navigator-App`)의 코스별 `.dc.html` 5개를 `APP_REPO` 에서 읽었다. 그 폴더가
+  없으면 빈 코스(`{"count":0,"courses":[]}`)로 `courses.json` 을 덮어쓰고 멈췄다. 2026-12-03 에 커밋된
+  `courses.json` 에서 위 값만 그대로 옮겨 원천으로 두었고, 파이프라인은 더 PoC 레포를 읽지 않는다
+  (`make legacy-extract` 만 예외)
+- 같은 원천과 같은 정본이면 `courses.json` 이 바이트까지 같다. `tests/test_courses.py` 가 커밋된 파일과
+  대조한다. 장소를 합치거나 코스 원천을 고쳤으면 `make courses` 를 돌리고 함께 커밋한다
+- 원천이 없거나 비었으면 `courses.json` 을 건드리지 않고 멈춘다. 코스마다 장소가 3곳 미만이어도 멈춘다
+- CSV 가 아니라 JSONL 인 까닭: 빈 문자열과 null 이 섞여 있다(`youtubeId` `""` 1곳, `videoTitle`·`sceneKo`
+  null 23곳). 장소 정본 빌드의 입력(`place_build.INPUTS`·`lists/`·`allow/`)이 아니라 `inputsSha` 와 소비자
+  `DATA_VERSION` 에 영향이 없다
 
 ### popularity.py — 인기관광지 순위(배지용)
 

@@ -74,8 +74,8 @@ class DerivedTest(unittest.TestCase):
     def test_course_places_are_in_master(self):
         """[교차 참조] 코스 placeId 는 원장 id 이고, 합친 id 면 별칭으로 active 에 닿는다.
 
-        courses.json 은 PoC 코스 파일로 만드는 층이라 place-merge 뒤 `make courses` 로 다시 잇기
-        전까지 합친 id 가 남을 수 있다. 뺀 장소(removed)나 원장 밖 id 는 안 된다.
+        courses.json 은 코스 원천(places/courses.jsonl)으로 만드는 층이라 place-merge 뒤 `make courses` 로
+        다시 잇기 전까지 합친 id 가 남을 수 있다. 뺀 장소(removed)나 원장 밖 id 는 안 된다.
         """
         by = {p["id"]: p for p in self.places["places"]}
 
