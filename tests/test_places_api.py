@@ -6,6 +6,8 @@
 fastapi 가 없으면 건너뛴다(파이프라인 테스트는 표준 라이브러리만 쓴다. CI 는 설치 뒤
 tests/smoke_api.py 로 같은 것을 한 번 더 본다).
 """
+import os
+import re
 import unittest
 
 try:
@@ -18,6 +20,7 @@ except ImportError:          # fastapi·httpx2 가 없는 환경
 from pipeline import common
 
 CTM_ID = "ctm01279793"      # 사비나미술관, 추가 장소. 체류시간이 있어 일정에 들어간다
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 @unittest.skipIf(api is None, "fastapi 가 없다(pip install -r requirements-api.txt httpx2)")
@@ -85,6 +88,19 @@ class ApiTest(unittest.TestCase):
 
     def test_health_reports_aliases(self):
         self.assertTrue(self.client.get("/health").json()["loaded"]["aliases"])
+
+    def test_documented_full_size(self):
+        """api/main.py 와 docs/contract.md 에 적은 /v1/places 전체 응답 크기(바이트, 압축 없이)와 장소 수가
+        지금 응답과 같다. 장소 산출물이 바뀌어 크기가 달라지면 두 곳의 숫자를 함께 고친다."""
+        r = self.client.get("/v1/places")
+        self.assertIsNone(r.headers.get("content-encoding"))
+        got = (f"{len(r.content):,}바이트", f"active {r.json()['count']:,}곳")
+        with open(os.path.join(ROOT, "docs", "contract.md"), encoding="utf-8") as fh:
+            contract = fh.read()
+        for name, text in (("api/main.py", api.places.__doc__), ("docs/contract.md", contract)):
+            m = re.search(r"([\d,]+바이트), 압축 없이, (active [\d,]+곳)", text)
+            self.assertIsNotNone(m, name)
+            self.assertEqual(m.groups(), got, name)
 
 
 if __name__ == "__main__":
