@@ -132,7 +132,7 @@ def main(argv=None):
     if not out:
         sys.exit(f"원본은 있지만 앱 장소와 맞은 순위가 하나도 없습니다(장소 {total}곳).\n"
                  "  popularity.json 은 그대로 두고 멈춥니다. 지역명 변환"
-                 "(data/mapping/regions.csv)과 앱 레포 경로(APP_REPO)를 확인하세요.")
+                 "(data/mapping/regions.csv)과 장소 정본(data/derived/places.json, make places)을 확인하세요.")
 
     dst = os.path.join(DERIVED, "popularity.json")
     # 일부 지역 원본만 있으면 그 지역만 남고 나머지 배지가 조용히 사라진다. 쓰기 전에 막는다.

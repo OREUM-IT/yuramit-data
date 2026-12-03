@@ -409,5 +409,38 @@ class LedgerToolTest(unittest.TestCase):
         self.assertEqual(seed.macro_order_exceptions([q]), {})
 
 
+class ReseedGuardTest(unittest.TestCase):
+    """시작값 다시 뜨기(place-seed)는 places/ 가 시작값 뒤에 고쳐졌으면 --force 를 줘도 멈춘다."""
+
+    def test_refuses_after_step8(self):
+        """지금 입력은 시작값 뒤에 고쳐졌다(8단계 Android 흡수 등). 다시 뜨면 그것이 사라진다."""
+        seed_sha = pm.read_json(pm.SEED)["inputsSha"]
+        self.assertNotEqual(place_build.inputs_sha(pm.ROOT)[0], seed_sha)
+        why = seed.refuse_reseed()
+        self.assertIsNotNone(why)
+        self.assertIn(seed_sha[:12], why)
+
+    def test_allows_when_inputs_are_the_seed(self):
+        seed_sha = pm.read_json(pm.SEED)["inputsSha"]
+        with mock.patch.object(place_build, "inputs_sha", return_value=(seed_sha, [])):
+            self.assertIsNone(seed.refuse_reseed())
+
+    def test_allows_without_master(self):
+        """사람이 places/master.csv 를 일부러 지웠으면 처음부터 뜨는 것이라 막지 않는다."""
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        os.makedirs(os.path.join(tmp, "places"))
+        shutil.copy(pm.SEED, os.path.join(tmp, "places", "seed.json"))
+        self.assertIsNone(seed.refuse_reseed(tmp))
+
+    def test_main_stops_before_reading_web(self):
+        """--force 를 줘도 웹 클론을 읽기 전에 멈춘다(아무것도 쓰지 않는다)."""
+        with mock.patch.object(seed, "require_full_history") as web, \
+                self.assertRaises(SystemExit) as stop:
+            seed.main(["--web", "/nonexistent", "--ref", "HEAD", "--force"])
+        web.assert_not_called()
+        self.assertIn("시작값을 뜬 뒤 고쳐졌습니다", str(stop.exception.code))
+
+
 if __name__ == "__main__":
     unittest.main()

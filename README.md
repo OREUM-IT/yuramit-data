@@ -18,9 +18,11 @@ GitHub 가 옛 주소를 넘겨 주지만, 이미 받은 클론은 원격 주소
 git remote set-url origin https://github.com/OREUM-IT/yuramit-data.git
 ```
 
-- 파이프라인이 찾는 옆 폴더 `../Tour-Navigator-App` 은 이름이 그대로다.
-  `yuramit-frontend` 스크립트는 이 레포를 `../yuramit-data` 에서 찾고, 없으면 옛 폴더
-  이름 `../data-server` 를 쓴다
+- 파이프라인(`make all`)은 PoC 앱 옆 폴더 `../Tour-Navigator-App` 을 읽지 않는다. 장소는
+  `places/` 정본, 코스는 `places/courses.jsonl` 이 원천이다. 그 폴더(`APP_REPO`)는 legacy
+  `make legacy-extract` 와 `recommend/` 만 찾는다
+- `yuramit-frontend` 의 `scripts/pull-places.mjs` 는 이 레포를 `--data` → `YURAMIT_DATA_DIR` →
+  `../yuramit-data` 순으로 찾는다(git 클론이어야 한다). 옛 폴더 이름 `../data-server` 는 찾지 않는다
 - CD 이미지는 레포 이름을 따라 `ghcr.io/oreum-it/yuramit-data` 로 바뀐다. EC2 의 배포
   폴더(`~/data-server`)와 컨테이너 이름(`data-server`)은 그대로다
 
@@ -53,7 +55,7 @@ backend (Spring Boot) → frontend · Android · analytics
 의존성이 없다. Python 3.9 이상이면 그대로 돈다.
 
 ```bash
-cp .env.example .env     # APP_REPO 경로만 맞추면 된다
+cp .env.example .env     # TourAPI 키(make tourapi 에만 필요)를 넣는다
 make all
 ```
 
@@ -68,6 +70,7 @@ make all
 ```bash
 python -m pipeline.popularity # 데이터랩 인기관광지 → 장소 배지 순위 (원본 필요)
 python -m pipeline.place_build  # 장소 정본(places/) → places.json v2 · web · analytics (make places)
+python -m pipeline.courses    # 코스 원천(places/courses.jsonl) → courses.json (make courses)
 python -m pipeline.datalab    # 데이터랩 CSV → 지역×테마 강도(TFI)
 python -m pipeline.staytime   # 체류시간으로 일정 길이 검증
 python -m pipeline.verify     # 데이터랩 ↔ 앱 매칭 검증
@@ -91,6 +94,7 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 | `courses.json` | 영상 IP 코스 5개와 장소 순서 | 코스 화면 |
 
 일정 시각 계산(`POST /v1/itinerary`)은 산출물이 아니라 요청마다 도는 계산이다 — `api/schedule.py`.
+외부 데이터 출처 표기(`GET /v1/attribution`)는 이미지에 함께 구운 `NOTICE`·`LICENSES/` 를 읽어 준다.
 | `recommend/data/derived/calc2.json` | 사용자 유형×테마 추천 순위 | 추천 API |
 
 검증 리포트는 `reports/` 에 마크다운으로 쌓인다.
@@ -189,6 +193,11 @@ Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)�
   이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)
 - 같은 좌표를 다시 배포하는 소비자(웹 `yuramit-frontend` 등)도 같은 사실을 담은 `NOTICE` 를 두고 이
   레포의 `NOTICE`·`LICENSES/` 를 가리키거나 두 전문을 함께 둔다
+- data API 는 같은 표기를 `GET /v1/attribution` 으로 준다: 표기 한 줄 `© Overture Maps Foundation`, 두
+  라이선스의 SPDX id·URL, 해당하는 데이터(`/v1/places` 좌표 중 지금 좌표가 Overture 를 근거로 쓴 고침인
+  active 장소 — 고침 1,192행 = 점 좌표 그대로 693 + 대조만 한 499), `NOTICE` 전문. 라이선스 전문은
+  `GET /v1/attribution/licenses/{spdx}` 다. 이미지(Dockerfile)가 `NOTICE`·`LICENSES/` 를 싣는다
+  (`docs/contract.md` 'GET /v1/attribution')
 - 새 Overture 릴리스나 다른 테마를 근거로 쓰면 `NOTICE` 의 릴리스·수와 이 절을 함께 고친다
 
 ## 문서

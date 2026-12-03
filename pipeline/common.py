@@ -17,12 +17,8 @@ DERIVED = os.path.join(ROOT, "data", "derived")
 CACHE = os.path.join(ROOT, "data", "cache")
 REPORTS = os.path.join(ROOT, "reports")
 MAPPING = os.path.join(ROOT, "data", "mapping", "regions.csv")
-
-# PoC 앱 레포 경로. courses.py(코스 원천)와 legacy places.py 가 .dc.html 을 읽는다.
-# 장소 정본(places/)은 이 경로를 쓰지 않는다.
-APP_REPO = os.environ.get("APP_REPO") or os.path.join(
-    os.path.dirname(ROOT), "Tour-Navigator-App")
-APP_HTML = os.path.join(APP_REPO, "Tour Planner.dc.html")
+# PoC 앱 레포(APP_REPO)는 파이프라인이 읽지 않는다. 장소는 places/ 정본, 코스는 places/courses.jsonl 이
+# 원천이다. PoC HTML 을 다시 읽어 보는 legacy places.py 만 그 경로를 따로 둔다.
 
 
 def NFC(s):

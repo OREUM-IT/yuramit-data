@@ -16,9 +16,10 @@
 쓰는 것: places/{master.csv, details.jsonl, aliases.csv, fixes.csv, lists/*, manual/*,
 review/bed0775-13.csv, web-layout.json, seed.json}, data/mapping/cities.json
 
-시작값을 다시 뜨면(동결이 깨졌을 때 `make place-seed WEB=<sha>`) 그 뒤에 사람이 고친
-places/ 내용은 덮인다. 그래서 places/master.csv 가 이미 있으면 --force 없이는 멈춘다.
-예외로 places/manual/*.csv 에 사람이 고정한 placeId 핀은 (region, ko) 로 옮겨 붙인다(carry_pins).
+시작값을 다시 뜨면 그 뒤에 사람이 고친 places/ 내용은 덮인다. 그래서 places/master.csv 가 이미 있으면
+--force 없이는 멈추고, --force 를 줘도 입력이 시작값을 뜬 직후와 다르면(seed.json inputsSha ≠ 지금,
+예: 8단계 Android 흡수·합치기·고침 뒤) 멈춘다(refuse_reseed). 정말 처음부터 다시 뜨려면 places/master.csv 를
+먼저 지운다. 예외로 places/manual/*.csv 에 사람이 고정한 placeId 핀은 (region, ko) 로 옮겨 붙인다(carry_pins).
 """
 import argparse
 import csv
@@ -191,6 +192,26 @@ def build_cities(web, ref, regions, place_counts):
     }
 
 
+def refuse_reseed(root=pm.ROOT):
+    """places/ 가 시작값을 뜬 뒤 고쳐졌으면 그 까닭(글), 아니면 None.
+
+    seed.json 의 inputsSha 는 시작값을 뜬 직후의 입력 해시다. 지금 입력 해시와 다르면 그 뒤에 사람이
+    고친 것(고침·합치기·8단계 Android 흡수 등)이 있고, 다시 뜨면 웹 <ref> 값으로 덮여 사라진다.
+    master.csv 가 없으면(사람이 일부러 지웠으면) 막지 않는다.
+    """
+    master = os.path.join(root, "places", "master.csv")
+    seed_path = os.path.join(root, "places", "seed.json")
+    if not (os.path.exists(master) and os.path.exists(seed_path)):
+        return None
+    recorded = pm.read_json(seed_path).get("inputsSha")
+    now = place_build.inputs_sha(root)[0]
+    if not recorded or now == recorded:
+        return None
+    return (f"places/ 가 시작값을 뜬 뒤 고쳐졌습니다(inputsSha {now[:12]} ≠ 시작값 {recorded[:12]}).\n"
+            "  다시 뜨면 그 뒤 고침(8단계 Android 흡수·합치기·고침 등)이 웹 시작값으로 덮여 사라집니다.\n"
+            "  정말 처음부터 다시 뜨려면 places/master.csv 를 먼저 지우고(git rm) 돌리세요.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m pipeline.place_tools.seed",
                                  description="웹·data·PoC 에서 장소 정본 시작값을 뜬다")
@@ -207,6 +228,9 @@ def main(argv=None):
     if os.path.exists(pm.MASTER) and not a.force:
         sys.exit("places/master.csv 가 이미 있습니다. 시작값을 다시 뜨면 사람이 고친 내용이 덮입니다.\n"
                  "  정말 다시 뜨려면 --force 를 주세요.")
+    why = refuse_reseed()
+    if why:
+        sys.exit(why)
     require_full_history(a.web)
     web_sha = git(a.web, "rev-parse", a.ref).strip()
     print(f"웹 {web_sha[:7]} 이력을 읽습니다…")

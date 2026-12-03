@@ -123,7 +123,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `yt` | bool | 영상 장소 표식 |
 | `signgu` | string | 5자리 시군구 코드 또는 `""` |
 | `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다). 상위 시설 이름이 잘못 붙어 있던 7곳 13개는 고침으로 비웠다(null, 사용자 결정 2026-12-03) |
-| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 이 17곳을 English 에 둘지(출처 표기를 `app` 으로 바꿀지)는 사람이 정할 일로 보류돼 있다 |
+| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 사용자 결정(2026-12-03): 이 17곳의 앱 이름을 웹과 같게 analytics English 에도 쓰고, 출처 표기는 `official` 그대로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 그 장소가 아니라 상위 시설의 이름이었으므로, 앱 이름이 그 잘못된 영어 이름을 대신한다 |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
 | `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |
 | `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
@@ -149,7 +149,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
-| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 나간다 — 둘지는 보류된 사용자 결정이다 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 웹과 같게 나간다(사용자 결정 2026-12-03). 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그래서 상위 시설의 영어 이름 대신 그 장소의 이름이 나간다 |
 | `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의
@@ -182,6 +182,51 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
   근거 있는 측정치가 아니다. 일정 길이 계산에 쓰되 정확도를 주장하지 말 것
 - `region` 이 `null` 인 장소가 있을 수 있다. `nation` 블록에서 `locKo` 가
   빠진 경우다. 적재 전에 확인한다
+
+## GET /v1/attribution — 외부 데이터 출처 표기
+
+`/v1/places` 의 좌표 일부는 Overture Maps places 테마의 좌표다(README '외부 데이터 출처 표기', 레포 루트
+`NOTICE`). 이 데이터를 화면에 보여 주거나 다시 배포하는 쪽(백엔드·웹·앱)은 여기의 표기를 함께 보여 준다.
+산출물이 아니라 기동 때 이미지의 `NOTICE`·`LICENSES/` 와 `places.manifest.json` 을 읽어 만든 응답이다.
+
+```json
+{
+ "sources": [
+  {"id": "overture", "name": "Overture Maps Foundation",
+   "attribution": "© Overture Maps Foundation", "url": "https://overturemaps.org",
+   "theme": "places", "releases": ["2026-09-23.1"],
+   "licenses": [
+    {"spdx": "CDLA-Permissive-2.0", "name": "Community Data License Agreement - Permissive, Version 2.0",
+     "url": "https://cdla.dev/permissive-2-0/", "appliesTo": "Overture Maps places theme",
+     "text": "/v1/attribution/licenses/CDLA-Permissive-2.0"},
+    {"spdx": "Apache-2.0", "name": "Apache License, Version 2.0",
+     "url": "https://www.apache.org/licenses/LICENSE-2.0",
+     "appliesTo": "places theme records sourced from Foursquare (since 2025-09)",
+     "text": "/v1/attribution/licenses/Apache-2.0"}],
+   "covers": {"data": "/v1/places", "fields": ["lat", "lng"], "description": "…",
+              "fixes": 1192, "pointCoords": 693, "checkedOnly": 499}}
+ ],
+ "notice": "yuramit-data\nThird-party data notice\n…"
+}
+```
+
+| 필드 | 설명 |
+|---|---|
+| `sources[].attribution` | 화면에 그대로 보여 줄 표기 한 줄 |
+| `sources[].licenses[]` | SPDX id·이름·URL·적용 대상. 어느 좌표가 Foursquare 레코드에서 왔는지 기록하지 않았으므로 둘 다 적는다(NOTICE). `text` 는 전문 경로이고, 서버에 전문이 없으면 `null` |
+| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다 |
+| `notice` | 레포 루트 `NOTICE` 전문(영어 본문 + 한국어 요약) |
+
+`GET /v1/attribution/licenses/{spdx}` 는 `LICENSES/<spdx>.txt` 원문을 `text/plain` 으로 준다(없는 id 는 404).
+CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 전문을 함께 제공하라고 요구한다(2.1항).
+
+### 주의
+
+- Overture 를 근거로 쓴 적용 고침이 없으면 `sources` 는 `[]` 다. 새 Overture 릴리스를 쓰면 `releases` 와 수가
+  manifest 를 따라 바뀐다(NOTICE·README 도 함께 고친다)
+- 이미지(Dockerfile)가 `NOTICE` 와 `LICENSES/` 를 싣는다. 개발 환경에서 파일이 없으면 기동은 되고 `notice`·
+  `text` 가 `null`, 전문은 503 이다. `/health` 의 `loaded.notice`·`loaded.licenses` 로 확인하고, 배포 전
+  `cd.yml` '이미지 기동 검증' 이 이미지에서 두 글이 실렸는지 본다
 
 ## datalab.json — 지역×테마 강도 (TFI)
 
@@ -304,8 +349,9 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 
 ## courses.json — 영상 IP 코스와 순서
 
-앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터. 코스별
-`.dc.html` 5개에서 뽑는다 — 장소 정본(`places.json`)에는 **순서가 없다.**
+앱의 핵심 화면("영상 속 장소를 순서대로 따라 걷기")이 쓰는 데이터. 코스 원천
+`places/courses.jsonl`(PoC 코스별 `.dc.html` 5개에서 뽑아 둔 값, 72행)에서 `make courses` 로 만든다 —
+장소 정본(`places.json`)에는 **순서가 없다.** `file` 은 그 값이 나온 PoC 코스 파일 이름이다.
 
 ```json
 {
@@ -337,7 +383,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `places[].seq` | **코스 안에서의 순번.** 이 순서대로 걷는다 |
 | `places[].placeId` | 장소 정본(`places.json`)의 active `id`. 코스 파일 id 가 곧 정본 id 다(72곳 모두 `coursePlaceId == placeId`). 합친 id 는 남긴 장소로 잇는다 |
 | `places[].catFinal` | 마스터의 교정 카테고리를 그대로 쓴다 |
-| `places[].videoTitle` · `sceneKo` | 영상 제목과 장면. **코스 파일에만 있다** |
+| `places[].videoTitle` · `sceneKo` | 영상 제목과 장면. **코스 원천에만 있다**(없으면 `null`) |
 
 ### 주의
 

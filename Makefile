@@ -1,6 +1,6 @@
 # 파이프라인 진입점. `make all` 하나로 전체가 돈다.
 #
-# .env 가 있으면 읽어서 APP_REPO·TOURAPI_KEY 를 넘긴다.
+# .env 가 있으면 읽어서 TOURAPI_KEY(와 legacy-extract 가 쓰는 APP_REPO)를 넘긴다.
 ifneq (,$(wildcard .env))
 include .env
 export
@@ -31,10 +31,15 @@ place-audit: ## 불변식·병합 후보 점검. WEB=<웹 클론> REF=<커밋> �
 	$(PY) -m pipeline.place_tools.audit $(if $(WEB),--web $(WEB) --ref $(or $(REF),HEAD)) \
 	  $(if $(ANALYTICS),--analytics $(ANALYTICS))
 
-place-ledger: ## 웹 전체 이력으로 원장 대조. WEB=<전체 이력 클론> REF=<커밋>
-	$(PY) -m pipeline.place_tools.ledger --web $(WEB) --ref $(or $(REF),HEAD)
+# 웹 장소 표(scripts/data)는 시작값 커밋 868ae22 에 있다. 웹이 그 표를 지운 뒤(11단계)에는 HEAD 로 대조하면
+# 합친 까닭이 비어 틀린 차이가 나므로 기본 REF 를 시작값 커밋으로 둔다
+place-ledger: ## 웹 전체 이력으로 원장 대조. WEB=<전체 이력 클론> [REF=<커밋>, 기본 시작값 868ae22]
+	$(PY) -m pipeline.place_tools.ledger --web $(WEB) --ref $(or $(REF),868ae228dbd00810be0908ccbe50b2943b77fd96)
 
-place-seed: ## 시작값 다시 뜨기(동결이 깨졌을 때만). WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>
+# 시작값 다시 뜨기는 places/ 를 웹 시작값으로 덮는다. FORCE=1 이 없으면 멈추고, 있어도 places/ 가 시작값 뒤에
+# 고쳐졌으면(seed.json inputsSha ≠ 지금, 8단계 흡수 뒤 지금이 그렇다) seed.py 가 멈춘다
+place-seed: ## (한 번 끝남) 시작값 다시 뜨기. WEB=<전체 이력 클론> REF=<sha> FORCE=1 [POC=<PoC 클론>]
+	@test -n "$(FORCE)" || { echo "place-seed 는 places/ 를 덮어씁니다. 정말이면 FORCE=1 을 주세요(시작값 뒤 고침이 있으면 그래도 멈춘다)."; exit 1; }
 	$(PY) -m pipeline.place_tools.seed --web $(WEB) --ref $(REF) $(if $(POC),--poc $(POC)) --force
 
 place-add: ## 수기 장소 표 더하기. CSV=<표> (APPLY=1 이면 쓴다)
@@ -47,7 +52,8 @@ place-fix: ## 고침 한 줄. ID= FIELD= SET='{json}' SOURCE= EVIDENCE= (STATUS=
 	$(PY) -m pipeline.place_tools.fix --id $(ID) --field $(FIELD) --set '$(SET)' \
 	  --source "$(SOURCE)" --evidence "$(EVIDENCE)" --status $(or $(STATUS),pending)
 
-place-android: ## Android 앱 고침 판정·흡수(8단계, 한 번). ANDROID=<클론> [REF=<커밋>] [DATE=YYYY-MM-DD] (APPLY=1 이면 쓴다)
+# 8단계 흡수는 2026-12-03 에 끝났다(fixes.csv 에 Android 고침이 있으면 도구가 멈춘다). 재현용으로만 둔다
+place-android: ## (끝남, 재현용) Android 앱 고침 판정·흡수(8단계, 한 번). ANDROID=<클론> [REF=<커밋>] [DATE=YYYY-MM-DD] (APPLY=1 이면 쓴다)
 	$(PY) -m pipeline.place_tools.android --android $(ANDROID) --ref $(or $(REF),HEAD) $(if $(DATE),--date $(DATE)) $(if $(APPLY),--apply)
 
 data-version: ## 소비자 DATA_VERSION.json 출력. CONSUMER=web|analytics TAG=places-vYYYY.MM.DD
@@ -59,7 +65,7 @@ legacy-extract: ## (legacy) PoC HTML → data/cache/poc-places.json. 정본에�
 popularity: data/derived/places.json ## 데이터랩 인기관광지 순위 → 장소 배지 (정렬 키 아님)
 	$(PY) -m pipeline.popularity
 
-courses:  ## 코스 .dc.html → 순서가 있는 장소 목록
+courses:  ## 코스 원천(places/courses.jsonl) → 순서가 있는 장소 목록(PoC 레포 없이 돈다)
 	$(PY) -m pipeline.courses
 
 datalab:  ## 데이터랩 CSV → 지역×테마 강도(TFI)

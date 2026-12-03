@@ -12,7 +12,7 @@ pipeline/
 ├── project.py      웹·analytics 형식 투영기 (여기에만 둔다)
 ├── place_tools/    ledger · seed · add · merge · fix · audit · android
 ├── places.py       (legacy) PoC .dc.html → data/cache/poc-places.json
-├── courses.py      코스 .dc.html  → courses.json (장소는 id 로 정본에 잇는다)
+├── courses.py      코스 원천 places/courses.jsonl → courses.json (장소는 id 로 정본에 잇는다)
 ├── datalab.py      데이터랩 CSV   → datalab.json
 └── verify.py       두 쪽을 맞대어 검증 (산출물 없음, 콘솔 출력)
 ```
@@ -67,9 +67,9 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` (공식 중일 이름 비우기: `FIELD=name SET='{"nameZh":null}'`) |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
-| Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` |
-| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
-| 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
+| Android 앱 고침 흡수(8단계, 한 번 — 2026-12-03 에 끝났다. 재현용으로만 둔다) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` (`fixes.csv` 에 Android 고침이 있으면 멈춘다. 재현 절차는 아래 'Android 앱 고침 흡수') |
+| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> [REF=<커밋>]` (기본 REF 는 시작값 커밋 868ae22. 합친 까닭을 웹 `scripts/data/same-places.csv` 에서 읽는데, 웹이 11단계에서 그 표를 지우면 그 뒤 커밋으로는 까닭이 비어 틀린 차이가 난다) |
+| 시작값 다시 뜨기(4단계, 끝났다) | `make place-seed WEB=<전체 이력 클론> REF=<sha> FORCE=1 [POC=<PoC 클론>]` (사람이 고친 것이 덮인다. `FORCE=1` 이 없으면 멈추고, 있어도 `places/` 가 시작값 뒤에 고쳐졌으면 — `seed.json` 의 `inputsSha` 가 지금과 다르면, 8단계 흡수 뒤 지금이 그렇다 — 웹을 읽기 전에 멈춘다. 정말 처음부터 다시 뜨려면 `places/master.csv` 를 먼저 지운다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
 - **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
 - 뺀 장소는 묘비 행(`status=removed`, 사유·날짜)으로 남긴다. 되살리기는
@@ -79,8 +79,8 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
   fixId 로 가른다. `place-merge` 는 이 행을 스스로 남긴다. accepted 고침이 있는 장소를 뺄 때는
   master.csv 를 고친 뒤 `place-fix ID=<id> FIELD=status SET='{"status":"removed"}' STATUS=history`
   로 기록 행을 남긴다
-- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(PoC 코스 파일, `APP_REPO`)로 다시 잇기
-  전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
+- 합친 id 가 코스 장소면 `courses.json` 에는 `make courses`(코스 원천 `places/courses.jsonl`)로 다시
+  잇기 전까지 옛 id 가 남는다. 별칭으로 남긴 장소에 닿으므로 테스트·API 는 그대로 통과한다
 - `place-add`·`place-merge`·`place-fix` 는 쓰기 전에 바뀐 입력으로 빌드·불변식을 돌리고,
   통과하지 못하면 아무것도 쓰지 않는다. `place-merge` 는 같은 좌표 허용목록에서 drop 을 빼고,
   `lists/*.csv` 를 원래 줄바꿈·BOM 그대로 다시 쓴다
@@ -145,7 +145,7 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 | 좌표 정밀도 | 고친 점이 대략 위치인 76행만 `precision=approx`(검증 태그 '좌표 찾기: 대략 N m 안' 69행, 고친 점을 반경 N m 로 둔다는 문장 7행). 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다 |
 | Overture 를 쓴 좌표 1,192행 | 고친 좌표가 Overture 장소 점 그대로인 693행은 `source` 끝이 `overture 2026-09-23.1 point`, 대조만 한 499행은 `overture 2026-09-23.1`(README '외부 데이터 출처 표기') |
 | 좌표 근거(`details.jsonl` 의 `src`, 웹 시트 「좌표 기준」) | Android 좌표가 지금 좌표인 active 1,207곳 중 1,202곳은 `src` 끝의 좌표 근거 조각(웹 시작값의 `주소 기준 좌표` · `… 구글 지오코딩` · `대략 위치` 등)을 그 고침의 출처·정밀도 문구(`COORD_BASIS`)로 바꾸고 앞의 명단 조각은 둔다 — 웹이 좌표를 고치며 `위키백과 좌표` 등으로 바꿔 쓴 것과 같은 방법이다. Overture 점 그대로 686곳 `Overture 장소 좌표`와 approx 5곳 `Overture 장소 기준 대략 위치`, 그 밖 441곳 `앱 점검 좌표`와 approx 70곳 `앱 점검 기준 대략 위치`. 영어(`sourceEn`)는 웹 시작값에 영어가 있던 214곳만 같은 방법으로 끝 조각을 영어 문구(`Overture Maps place coordinates` 등)로 바꾸고, 영어가 없던 988곳은 비워 둔다. 웹·앱의 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다. 그래서 영어를 새로 적으면 중·일·스페인어 화면에서 번역되던 한국어 명단 조각(`한국관광공사 연관 관광지` 등)이 빠진다. 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 en·zh·ja·es 로 넣었다(앱은 웹에서 받은 사본). 이 문구가 표에 없는 예전 웹·앱이 이 데이터를 받으면, 외국어 화면에서 영어가 없는 988곳은 그 한국어 문구가 빠지고 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다. Android 글자 고침이 `src` 를 직접 고친 5곳(na4 · ywx7 · ywx9 · gjx20 · jdx72)은 그 글이 새 좌표의 근거라 둔다 |
-| 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 18곳 중 원래 공식 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 nameEnSource 가 official 그대로라(판정표 메모) 그 앱 이름이 analytics English 열에 나간다. 둘지(출처 표기를 app 으로 바꿀지)는 사람이 정할 일로 보류돼 있다. 나머지 1곳(rs245)은 nameEnSource=app 이라 English 에 나가지 않는다 |
+| 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 18곳 중 원래 공식 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 nameEnSource 가 official 그대로라(판정표 메모) 그 앱 이름이 analytics English 열에 나간다. 사용자 결정(2026-12-03)대로 웹과 같게 쓰고 출처 표기는 official 로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 상위 시설의 이름이라 앱 이름이 그것을 대신한다. 나머지 1곳(rs245)은 nameEnSource=app 이라 English 에 나가지 않는다 |
 | 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) 정본 공식 이름에 넣지 않는다. 이 고침이 가리킨 7곳(rs525 는 zh 만, rs186·rs46·rs138·rs508·rs215·rs548 은 zh·ja)의 공식 중일 이름 13개는 그 장소가 아니라 상위 시설(전시장·리조트 단지·해변 등)의 이름이었다. 사용자 결정(2026-12-03)대로 도구 표 `OFFICIAL_NAME_CLEAR` 에 따라 장소마다 고침 하나(fixId 1657~1663, `field=name`, `nameZh`·`nameJa` → `null`, accepted, decidedBy `user`)로 비우고, 앱 이름은 웹 번역 층(`translations/place-names.{zh,ja}.json`, 9단계 웹)에 둔다. 판정 `translations`(웹 번역 층에 흡수): 10단계가 Android text-fixes 에서 이 26행을 지운다. 표에 없는 앱 이름이 나오면 `held`(보류, Android 에 남긴다) |
 | 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge 규칙대로(값 옮기기·상세 빈 칸 채우기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값 4개(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)만 `MERGE_SKIP` 으로 빼고, 앱이 옮기지 않았지만 규칙대로 채운 같은 장소의 공식 중일 이름 3개(nax1090 zh·ja, nax1196 ja)와 함께 판정표 메모에 남긴다 |
 | 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(9단계 웹 PR 이 웹 파일에 직접 반영) · deferred-12 |
@@ -184,6 +184,25 @@ f44eb97 과 대조할 때 `extract()` 를 부른다.
 블록 탐색은 반드시 `const DATA` 뒤에서만 한다. `seoul:` `jeju:` 같은 키가
 `ORIGINS`·`REGION_HUB` 같은 다른 상수에도 있어서, 앞에서 걸리면 엉뚱한 블록을
 읽는다.
+
+### courses.py — 영상 IP 코스와 순서 (`make courses`)
+
+코스 5개(72곳)의 순서는 코스 원천 `places/courses.jsonl` 에 있다. 한 줄이 코스 장소 하나다:
+`courseId`·`title`·`file` 과 코스 파일 값(`seq`·`block`·`coursePlaceId`·`nameKo`·`nameEn`·`catApp`·
+`lat`·`lng`·`stayMin`·`hours`·`youtubeId`·`videoTitle`·`sceneKo`). `courses.py` 가 이 값을 장소 정본
+active 행에 id 로 잇고(합친 id 는 별칭으로) `regions`·`count`·`stayMinSum`·`placeId`·`region`·`catFinal`·
+`catFinalKo` 를 붙여 `courses.json` 을 쓴다.
+
+- 예전에는 PoC 앱(`Tour-Navigator-App`)의 코스별 `.dc.html` 5개를 `APP_REPO` 에서 읽었다. 그 폴더가
+  없으면 빈 코스(`{"count":0,"courses":[]}`)로 `courses.json` 을 덮어쓰고 멈췄다. 2026-12-03 에 커밋된
+  `courses.json` 에서 위 값만 그대로 옮겨 원천으로 두었고, 파이프라인은 더 PoC 레포를 읽지 않는다
+  (`make legacy-extract` 만 예외)
+- 같은 원천과 같은 정본이면 `courses.json` 이 바이트까지 같다. `tests/test_courses.py` 가 커밋된 파일과
+  대조한다. 장소를 합치거나 코스 원천을 고쳤으면 `make courses` 를 돌리고 함께 커밋한다
+- 원천이 없거나 비었으면 `courses.json` 을 건드리지 않고 멈춘다. 코스마다 장소가 3곳 미만이어도 멈춘다
+- CSV 가 아니라 JSONL 인 까닭: 빈 문자열과 null 이 섞여 있다(`youtubeId` `""` 1곳, `videoTitle`·`sceneKo`
+  null 23곳). 장소 정본 빌드의 입력(`place_build.INPUTS`·`lists/`·`allow/`)이 아니라 `inputsSha` 와 소비자
+  `DATA_VERSION` 에 영향이 없다
 
 ### popularity.py — 인기관광지 순위(배지용)
 

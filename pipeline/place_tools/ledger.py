@@ -14,6 +14,10 @@ id 마다 처음·마지막으로 보인 커밋을 적는다. 그래서 **얕은
   - --also 로 준 파일(다른 저장소의 장소 파일)의 id 가 모두 원장 안에 있는가
 
 seed.py 가 이 모듈의 scan_history() 로 '마지막으로 배포된 값' 과 좌표 고침 사슬을 얻는다.
+
+합친 까닭은 웹 <ref> 의 scripts/data/same-places.csv 에서 읽는다. 웹은 9단계부터 합치기를 이 레포에서
+받고(그 뒤 합친 28쌍은 그 표에 없다) 11단계에서 그 표를 지우므로, `make place-ledger` 는 기본 --ref 를
+시작값 커밋(868ae22)으로 둔다.
 """
 import argparse
 import csv

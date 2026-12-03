@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
 from .scoring import CLUSTERS, rank_themes, region_adjust
@@ -25,6 +26,24 @@ from .schedule import (assign_days, day_windows, leg_info, optimize_order,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DERIVED = os.path.join(ROOT, "data", "derived")
 RECOMMEND = os.path.join(ROOT, "recommend", "data", "derived")
+# 외부 데이터 출처 표기. Dockerfile 이 레포 루트의 NOTICE 와 LICENSES/ 를 이미지에 함께 굽는다
+NOTICE = os.path.join(ROOT, "NOTICE")
+LICENSES = os.path.join(ROOT, "LICENSES")
+
+# 장소 좌표에 들어 있는 Overture Maps 좌표의 표기와 라이선스. NOTICE · README '외부 데이터 출처 표기' 와
+# 같은 사실이다. 적용 범위의 수는 산출물 places.manifest.json 의 externalSources.overture(빌드가
+# places/fixes.csv 에서 센 값)를 쓴다 — 이 서버는 fixes.csv 를 읽지 않는다
+OVERTURE_LICENSES = (
+    {"spdx": "CDLA-Permissive-2.0",
+     "name": "Community Data License Agreement - Permissive, Version 2.0",
+     "url": "https://cdla.dev/permissive-2-0/",
+     "appliesTo": "Overture Maps places theme"},
+    {"spdx": "Apache-2.0",
+     "name": "Apache License, Version 2.0",
+     "url": "https://www.apache.org/licenses/LICENSE-2.0",
+     "appliesTo": "places theme records sourced from Foursquare (since 2025-09)"},
+)
+LICENSE_IDS = tuple(l["spdx"] for l in OVERTURE_LICENSES)
 
 _store: dict = {}
 
@@ -50,8 +69,63 @@ async def lifespan(_app):
     _store["courses"] = _load(os.path.join(DERIVED, "courses.json"))
     # 추천은 원자료가 있어야 만들어지므로 없을 수도 있다. 그때는 해당 엔드포인트만 막는다.
     _store["calc2"] = _load(os.path.join(RECOMMEND, "calc2.json"), required=False)
+    # 출처 표기 글은 없어도 뜬다(개발 환경). 이미지에 들었는지는 cd.yml '이미지 기동 검증' 이 본다
+    _store["notice"] = _read_text(NOTICE)
+    _store["licenseTexts"] = {spdx: _read_text(os.path.join(LICENSES, f"{spdx}.txt"))
+                              for spdx in LICENSE_IDS}
+    _store["attribution"] = _attribution(
+        _load(os.path.join(DERIVED, "places.manifest.json"), required=False),
+        _store["notice"], _store["licenseTexts"])
     yield
     _store.clear()
+
+
+def _read_text(path):
+    """NOTICE·LICENSES/ 글. 없으면 None 을 돌려주고 기동은 막지 않는다."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        print(f"[경고] 출처 표기 파일이 없습니다: {path} — /v1/attribution 이 이 글을 null 로 준다")
+        return None
+
+
+def _attribution(manifest, notice, texts):
+    """GET /v1/attribution 응답. 기동 때 한 번 만든다.
+
+    Overture 항목은 manifest 의 externalSources.overture 가 있을 때만 넣는다(Overture 를 근거로 쓴 적용
+    고침이 없으면 표기할 것도 없다). fixes 는 Overture 를 근거로 쓴 좌표 고침 수, pointCoords 는 그중 고친
+    좌표가 Overture 장소 점 좌표 그대로인 수, checkedOnly 는 대조만 한 수다. 고침마다 그 좌표가 지금
+    좌표(coordSource)인 active 장소가 하나씩이다(tests/test_places_api.py 가 fixes.csv 로 확인한다).
+    """
+    over = ((manifest or {}).get("externalSources") or {}).get("overture")
+    sources = []
+    if over:
+        fixes = sum(over["releases"].values())
+        points = sum((over.get("pointCoords") or {}).values())
+        sources.append({
+            "id": "overture",
+            "name": "Overture Maps Foundation",
+            "attribution": "© Overture Maps Foundation",
+            "url": over.get("url") or "https://overturemaps.org",
+            "theme": over.get("theme"),
+            "releases": sorted(over["releases"]),
+            "licenses": [{**l, "text": (f"/v1/attribution/licenses/{l['spdx']}"
+                                        if texts.get(l["spdx"]) is not None else None)}
+                         for l in OVERTURE_LICENSES],
+            "covers": {
+                "data": "/v1/places",
+                "fields": ["lat", "lng"],
+                "description": "Coordinates (lat, lng) of active places whose current coordinate "
+                               "(coordSource) is an Overture-based coordinate fix in places/fixes.csv. "
+                               "Only coordinate values were taken: no Overture names, addresses, "
+                               "categories or other attributes.",
+                "fixes": fixes,
+                "pointCoords": points,
+                "checkedOnly": fixes - points,
+            },
+        })
+    return {"sources": sources, "notice": notice}
 
 
 def _index_places(doc, aliases):
@@ -114,7 +188,9 @@ app = FastAPI(
 def health():
     """배포 스크립트가 이걸 본다. 산출물이 다 올라왔는지까지 확인한다."""
     loaded = {k: _store.get(k) is not None
-              for k in ("places", "aliases", "datalab", "staytime", "courses", "calc2")}
+              for k in ("places", "aliases", "datalab", "staytime", "courses", "calc2", "notice")}
+    texts = _store.get("licenseTexts") or {}
+    loaded["licenses"] = bool(texts) and all(v is not None for v in texts.values())
     ready = loaded["places"] and loaded["datalab"] and loaded["courses"]
     return {"status": "ok" if ready else "degraded", "loaded": loaded}
 
@@ -223,6 +299,34 @@ def staytime(region: Optional[str] = None):
             raise HTTPException(404, f"체류시간 데이터가 없는 지역입니다: {region}")
     return {"latestYear": _store["staytime"]["latestYear"],
             "source": _store["staytime"]["source"], "regions": rows}
+
+
+# ── 출처 표기 ─────────────────────────────────────────────────────────────
+@app.get("/v1/attribution", summary="외부 데이터 출처 표기(Overture Maps)와 라이선스")
+def attribution():
+    """`/v1/places` 의 좌표 일부는 Overture Maps places 테마의 좌표다. 이 데이터를 화면에 보여 주거나
+    다시 배포하는 쪽(백엔드·웹·앱)은 여기의 표기를 함께 보여 준다.
+
+    `sources[]` 마다 `attribution`(그대로 보여 줄 표기 `© Overture Maps Foundation`), `licenses[]`
+    (`spdx`·`name`·`url`·`appliesTo`, 전문 경로 `text`), `covers`(어느 데이터에 해당하는지와 수)를 준다.
+    `notice` 는 레포 루트 `NOTICE` 전문이다. 라이선스 전문은 `GET /v1/attribution/licenses/{spdx}`
+    (text/plain)로 받는다 — CDLA-Permissive-2.0 은 데이터를 공유할 때 전문을 함께 제공하라고 요구한다(2.1항).
+
+    이미지에 NOTICE·LICENSES/ 가 없으면(개발 환경) `notice`·`text` 가 `null` 이다. 기동은 막지 않는다.
+    """
+    return _store["attribution"]
+
+
+@app.get("/v1/attribution/licenses/{spdx}", summary="라이선스 전문(text/plain)",
+         response_class=PlainTextResponse)
+def license_text(spdx: str):
+    """`LICENSES/<spdx>.txt` 원문. `spdx` 는 `/v1/attribution` 의 `licenses[].spdx` 값이다."""
+    if spdx not in LICENSE_IDS:
+        raise HTTPException(404, f"없는 라이선스입니다: {spdx}. 가능한 값: {', '.join(LICENSE_IDS)}")
+    text = _store["licenseTexts"].get(spdx)
+    if text is None:
+        raise HTTPException(503, f"LICENSES/{spdx}.txt 가 이 서버에 없습니다.")
+    return PlainTextResponse(text)
 
 
 # ── 일정 ─────────────────────────────────────────────────────────────────

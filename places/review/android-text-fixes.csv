@@ -88,18 +88,18 @@ row,file,target,name,keys,class,decision,fixId,note
 87,planner/stays.json,sy2,동강시스타 리조트,areaEn areaKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
 88,planner/stays.json,sx4,조안면 강변 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
 89,planner/stays.json,sx7,자작나무숲 권역 숙소,qEn qKo,장소 아님,deferred-12,,장소가 아닌 레코드: 12단계(places/locations.csv)
-90,planner/places.json,rs432,하운드호텔 목포평화광장점,en,정본,accepted,1598,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-91,planner/places.json,rs503,호텔야자 목포평화광장점,en,정본,accepted,1599,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-92,planner/places.json,rs525,글로스터호텔 킨텍스,en,정본,accepted,1600,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-93,planner/places.json,rs186,바람의언덕 호텔&리조트,en,정본,accepted,1601,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-94,planner/places.json,rs46,하이원리조트 힐콘도,en,정본,accepted,1602,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-95,planner/places.json,rs138,하이원리조트 밸리콘도,en,정본,accepted,1603,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-96,planner/places.json,rs2,소노캄 델피노,en,정본,accepted,1604,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-97,planner/places.json,rs3,소노벨 델피노,en,정본,accepted,1605,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-98,planner/places.json,rs11,소노펠리체 빌리지 델피노,en,정본,accepted,1606,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-99,planner/places.json,rs508,상주은모래비치 오토캠핑장,en,정본,accepted,1607,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-100,planner/places.json,rs215,인제스피디움 호텔,en,정본,accepted,1608,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
-101,planner/places.json,rs99,소노벨 천안,en,정본,accepted,1609,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+90,planner/places.json,rs432,하운드호텔 목포평화광장점,en,정본,accepted,1598,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+91,planner/places.json,rs503,호텔야자 목포평화광장점,en,정본,accepted,1599,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+92,planner/places.json,rs525,글로스터호텔 킨텍스,en,정본,accepted,1600,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+93,planner/places.json,rs186,바람의언덕 호텔&리조트,en,정본,accepted,1601,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+94,planner/places.json,rs46,하이원리조트 힐콘도,en,정본,accepted,1602,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+95,planner/places.json,rs138,하이원리조트 밸리콘도,en,정본,accepted,1603,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+96,planner/places.json,rs2,소노캄 델피노,en,정본,accepted,1604,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+97,planner/places.json,rs3,소노벨 델피노,en,정본,accepted,1605,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+98,planner/places.json,rs11,소노펠리체 빌리지 델피노,en,정본,accepted,1606,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+99,planner/places.json,rs508,상주은모래비치 오토캠핑장,en,정본,accepted,1607,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+100,planner/places.json,rs215,인제스피디움 호텔,en,정본,accepted,1608,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
+101,planner/places.json,rs99,소노벨 천안,en,정본,accepted,1609,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 102,names/zh.json,rs525,글로스터호텔 킨텍스,rs525,웹 전용 층,translations,1657,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(킨텍스 전시장) 이름이라 fix 1657 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
 103,planner/place-details.json,rs525,글로스터호텔 킨텍스,zh,웹 전용 층,translations,1657,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(킨텍스 전시장) 이름이라 fix 1657 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
 104,names/zh.json,rs186,바람의언덕 호텔&리조트,rs186,웹 전용 층,translations,1658,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(바람의언덕 관광지) 이름이라 fix 1658 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
@@ -169,7 +169,7 @@ row,file,target,name,keys,class,decision,fixId,note
 168,translations/place-names.es.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
 169,translations/place-names.zh.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
 170,translations/place-names.ja.json,rs245,아난티 코드,rs245,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접
-171,planner/places.json,rs548,소노벨제주 신관,en,정본,accepted,1616,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+171,planner/places.json,rs548,소노벨제주 신관,en,정본,accepted,1616,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 172,names/zh.json,rs548,소노벨제주 신관,rs548,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
 173,planner/place-details.json,rs548,소노벨제주 신관,zh,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 zh 이름(공식 이름 아님)은 웹 translations/place-names.zh.json 에 둔다(9단계 웹). 같은 id 의 공식 zh 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
 174,names/ja.json,rs548,소노벨제주 신관,rs548,웹 전용 층,translations,1663,웹 번역 층에 흡수. 앱이 지은 ja 이름(공식 이름 아님)은 웹 translations/place-names.ja.json 에 둔다(9단계 웹). 같은 id 의 공식 ja 이름은 상위 시설(소노벨제주 리조트 전체) 이름이라 fix 1663 으로 비웠다(사용자 결정 2026-12-03). Android text-fixes 에서 이 행을 지운다(10단계)
@@ -402,7 +402,7 @@ row,file,target,name,keys,class,decision,fixId,note
 401,planner/added-places.json,ctme26e0cbe,서산동부전통시장,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 402,planner/place-aliases.json,ctme26e0cbe,서산동부전통시장,ctme26e0cbe,정본,merged,,ctme26e0cbe → ctt111
 403,planner/place-details.json,ctt111/desc,서산동부전통시장 쌈지공원,en,정본,merged,,합친 ctme26e0cbe 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
-404,planner/places.json,ctt111,서산동부전통시장 쌈지공원,en,정본,accepted,1621,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+404,planner/places.json,ctt111,서산동부전통시장 쌈지공원,en,정본,accepted,1621,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 405,planner/places.json,ctt132,이천산수유마을,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 406,planner/place-aliases.json,ctt132,이천산수유마을,ctt132,정본,merged,,ctt132 → nax1196 · 앱은 옮기지 않았지만 place-merge 규칙대로 옮긴 값: 상세 ja '利川山茱萸村'
 407,planner/place-details.json,nax1196,백사 산수유마을,ct url,정본,merged,,합친 ctt132 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
@@ -412,15 +412,15 @@ row,file,target,name,keys,class,decision,fixId,note
 411,planner/added-places.json,ctmf52d1536,국립태안해양유물전시관,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 412,planner/place-aliases.json,ctmf52d1536,국립태안해양유물전시관,ctmf52d1536,정본,merged,,ctmf52d1536 → ctt234
 413,planner/place-details.json,ctt234/desc,태안해양유물전시관,en,정본,merged,,합친 ctmf52d1536 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
-414,planner/places.json,ctt234,태안해양유물전시관,en,정본,accepted,1622,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+414,planner/places.json,ctt234,태안해양유물전시관,en,정본,accepted,1622,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 415,planner/added-places.json,ctm468a27c7,공기마을 편백숲,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 416,planner/place-aliases.json,ctm468a27c7,공기마을 편백숲,ctm468a27c7,정본,merged,,ctm468a27c7 → ctt281
 417,planner/place-details.json,ctt281/desc,공기마을 편백나무숲,en,정본,merged,,합친 ctm468a27c7 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
-418,planner/places.json,ctt281,공기마을 편백나무숲,en,정본,accepted,1623,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+418,planner/places.json,ctt281,공기마을 편백나무숲,en,정본,accepted,1623,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 419,planner/added-places.json,ctme5d08768,평창동계올림픽기념관,drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 420,planner/place-aliases.json,ctme5d08768,평창동계올림픽기념관,ctme5d08768,정본,merged,,ctme5d08768 → ctt283
 421,planner/place-details.json,ctt283/desc,2018평창동계올림픽대회 및 동계패럴림픽대회기념관,en,정본,merged,,합친 ctme5d08768 의 상세 빈 칸 채우기: place-merge(mergeDetail) 결과와 같은지 확인
-422,planner/places.json,ctt283,2018평창동계올림픽대회 및 동계패럴림픽대회기념관,en,정본,accepted,1624,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다
+422,planner/places.json,ctt283,2018평창동계올림픽대회 및 동계패럴림픽대회기념관,en,정본,accepted,1624,앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)
 423,planner/added-places.json,ctmc9abb537,효월드(뿌리공원),drop,정본,merged,,앱 병합: place-merge 로 합친다(별칭 행 참고)
 424,planner/place-aliases.json,ctmc9abb537,효월드(뿌리공원),ctmc9abb537,정본,merged,,ctmc9abb537 → nax22
 425,translations/place-names.es.json,ctt111,서산동부전통시장 쌈지공원,ctt111,웹 전용 층,deferred-9,,웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접

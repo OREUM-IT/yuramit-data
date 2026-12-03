@@ -20,7 +20,12 @@ import os
 import re
 import sys
 
-from .common import APP_HTML, CACHE, DERIVED, NFC
+from .common import CACHE, DERIVED, NFC, ROOT
+
+# PoC 앱 레포 경로. 이 legacy 추출만 쓴다(파이프라인의 다른 단계는 PoC 를 읽지 않는다).
+# 시작값 대조(place_tools/seed.py --poc)는 extract(path) 에 파일을 직접 준다.
+APP_REPO = os.environ.get("APP_REPO") or os.path.join(os.path.dirname(ROOT), "Tour-Navigator-App")
+APP_HTML = os.path.join(APP_REPO, "Tour Planner.dc.html")
 
 # 앱이 쓰는 카테고리. 재분류 전 원본 값이다.
 APP_CATS = ("heal", "herit", "activity", "food", "sea", "stay")
