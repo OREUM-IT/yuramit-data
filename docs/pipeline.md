@@ -44,6 +44,11 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 
 - 좌표 = 처음 좌표(`lat0`·`lng0`) + `fixes.csv` 의 seeded·accepted 고침(fixId 순).
   **적용 직전 값이 `was` 와 다르면 실패한다**
+- 공식 중·일 이름(`nameZh`·`nameJa`)도 같다: `details.jsonl` 의 `zh`·`ja` 가 시작값이고 `fixes.csv`
+  `field=name` 고침의 `nameZh`·`nameJa` 가 그 위에 얹힌다(`null` 이면 공식 이름이 없다). 산출 상세(웹
+  `place-details.json`)·`places.json`·`web/names/{zh,ja}`·analytics 中文·日本語 는 고친 값을 쓰고,
+  `details.jsonl` 은 시작값 그대로 둔다(`place_build.effective_details`). `place-merge` 도 drop 의 고친
+  값을 옮긴다(비운 이름은 옮기지 않는다)
 - 불변식(`place_checks.py`, 설계의 불변식 절)을 모두 통과해야 쓴다. 임시 파일에 쓴 뒤 바꿔 끼운다
 - active 가 `MIN_EXPECTED`(4,800) 미만이면 실패한다(입력이 깨진 것으로 본다)
 - 같은 입력이면 같은 바이트다. manifest 의 `generatedAt` 은 입력이 바뀔 때만 새로 적는다
@@ -60,7 +65,7 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 |---|---|
 | 수기 장소 표 더하기 | `make place-add CSV=<표> [APPLY=1]` → `make places` |
 | 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
-| 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` |
+| 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` (공식 중일 이름 비우기: `FIELD=name SET='{"nameZh":null}'`) |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
 | Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` |
 | 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
@@ -117,7 +122,7 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 | 좌표 정밀도 | 고친 점이 대략 위치인 76행만 `precision=approx`(검증 태그 '좌표 찾기: 대략 N m 안' 69행, 고친 점을 반경 N m 로 둔다는 문장 7행). 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다 |
 | Overture 를 쓴 좌표 1,192행 | 고친 좌표가 Overture 장소 점 그대로인 693행은 `source` 끝이 `overture 2026-09-23.1 point`, 대조만 한 499행은 `overture 2026-09-23.1`(README '외부 데이터 출처 표기') |
 | 글자 고침 정본 몫 113건 | 영어 이름·도시·고르는 도시는 fixes.csv, 상세(설명·출처 글 9건)는 details.jsonl, 과천 좌표는 `cities.json`, placeCounts·place-names.en 은 투영이 만든다. 앱이 고른 영어 이름 17곳의 nameEnSource 는 official 그대로(판정표 메모) |
-| 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) details zh·ja 에 넣지 않는다. 같은 id 에 공식 이름이 있어 웹 앱 이름표(`translations/place-names.{zh,ja}.json`)에도 넣을 수 없으므로 `held`(보류): 잘못 붙은 공식 이름을 비울지 사람이 정하기 전까지 Android text-fixes 에서 지우지 않는다(10단계). 값은 웹 `translations/data/place-names.held.json` 에 적어 두었다(9단계) |
+| 앱이 지은 중·일 이름 26건 | names/zh·ja.json 13건과 그 사본 place-details zh·ja 13건. 공식 이름이 아니라(사용자 결정: 정본 중일 이름은 공식 이름만) 정본 공식 이름에 넣지 않는다. 이 고침이 가리킨 7곳(rs525 는 zh 만, rs186·rs46·rs138·rs508·rs215·rs548 은 zh·ja)의 공식 중일 이름 13개는 그 장소가 아니라 상위 시설(전시장·리조트 단지·해변 등)의 이름이었다. 사용자 결정(2026-12-03)대로 도구 표 `OFFICIAL_NAME_CLEAR` 에 따라 장소마다 고침 하나(fixId 1657~1663, `field=name`, `nameZh`·`nameJa` → `null`, accepted, decidedBy `user`)로 비우고, 앱 이름은 웹 번역 층(`translations/place-names.{zh,ja}.json`, 9단계 웹)에 둔다. 판정 `translations`(웹 번역 층에 흡수): 10단계가 Android text-fixes 에서 이 26행을 지운다. 표에 없는 앱 이름이 나오면 `held`(보류, Android 에 남긴다) |
 | 앱 병합 28쌍 | 앱과 같은 keep 방향으로 place-merge 규칙대로(값 옮기기·상세 빈 칸 채우기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값 4개(외얏날의 hrs·desc.en, 연구소의 공식 중일 이름)만 `MERGE_SKIP` 으로 빼고, 앱이 옮기지 않았지만 규칙대로 채운 같은 장소의 공식 중일 이름 3개(nax1090 zh·ja, nax1196 ja)와 함께 판정표 메모에 남긴다 |
 | 웹 전용 층 112건 · 장소 아닌 레코드 189건 | deferred-9(9단계 웹 PR 이 웹 파일에 직접 반영) · deferred-12 |
 
@@ -126,7 +131,8 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 출처 표기'). Android 근거 원문(why)은 옮기지 않는다. 흡수 뒤 위치로 기존 장소에 붙던 수기 표 행이
 '신규' 로 바뀌면 그 행에 `placeId` 핀을 단다(3행).
 
-새 행의 `decidedAt` 은 `--date`(없으면 오늘, KST)다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
+새 행의 `decidedAt` 은 `--date`(없으면 오늘, KST)다. 공식 중일 이름 비우기 고침만 사용자가 정한 날
+(`OFFICIAL_NAME_CLEAR_DATE`, 2026-12-03)이다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
 커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트까지 같다. manifest `generatedAt` 은 입력이 같으면 앞 값을 그대로 둔다):
 
 ```bash

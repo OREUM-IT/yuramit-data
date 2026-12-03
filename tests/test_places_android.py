@@ -9,8 +9,9 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
   - 근거는 한 줄 요약과 URL 만(Android 근거 원문 흔적이 없다)
   - 판정표가 Android 행을 모두 설명한다(빠진 행 없음, accepted 는 fixes.csv 행이 있다)
   - 앱 병합은 앱과 같은 keep 방향이고, place-merge 규칙대로 옮기되 keep 에 맞지 않는 값(MERGE_SKIP)만 뺐다
-  - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았고, 웹 앱 이름표에도 넣을 수 없어
-    held(보류)다. 10단계가 Android 에서 지우지 않게 판정표에 그렇게 적혀 있다
+  - 앱이 지은 중·일 이름은 정본 공식 이름(details zh·ja)에 들어가지 않았다. 그 고침이 가리킨 7곳의
+    잘못 붙은 공식 중일 이름 13개는 사용자 결정(2026-12-03)대로 고침(field=name, null)으로 비웠고, 앱
+    이름 26행은 웹 번역 층에 흡수(translations)라 10단계가 Android 에서 지운다
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
   - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
@@ -26,7 +27,7 @@ from pipeline.place_tools import android
 
 FIX_DECISIONS = {"accepted", "superseded", "rejected", "deferred"}
 TEXT_DECISIONS = {"accepted", "merged", "details", "cities", "projection", "deferred-9",
-                  "deferred-12", "held", "rejected"}
+                  "deferred-12", "translations", "held", "rejected"}
 # Android 근거 원문에만 나오는 꼴(Overture 장소명 인용·신뢰도·내부 도구 이름)
 WHY_TRACES = re.compile(r"Overture '|conf 0\.|where\.py|ov\.py|\[자동 확인|\[검증 동의")
 
@@ -146,21 +147,36 @@ class AbsorbedResultTest(unittest.TestCase):
 
     def test_app_made_zh_ja_names_are_not_official(self):
         """[사용자 결정] 정본 중일 이름(details zh·ja → analytics 中文·日本語)은 공식 이름만.
-        앱이 지은 이름(names/zh·ja.json 고침과 그 place-details 사본)은 같은 id 에 공식 이름이 있어
-        웹 앱 이름표(translations/place-names.{zh,ja}.json)에도 넣을 수 없다(9단계). 잘못 붙은 공식
-        이름을 비울지 사람이 정할 때까지 held — 10단계가 Android text-fixes 에서 지우지 않는다."""
+        앱이 지은 이름(names/zh·ja.json 고침과 그 place-details 사본)은 정본 공식 이름에 넣지 않는다.
+        [사용자 결정 2026-12-03] 그 고침이 가리킨 7곳의 공식 중일 이름은 상위 시설 이름이라 비우고(고침),
+        앱 이름은 웹 번역 층(translations/place-names.{zh,ja}.json)에 둔다 — 판정 translations, 10단계가
+        Android text-fixes 에서 지운다."""
         rows = [r for r in self.text if r["file"] in android.APP_NAME_FILES
                 or (r["file"] == "planner/place-details.json" and r["keys"] in ("zh", "ja")
                     and r["decision"] != "merged")]
         self.assertEqual(len(rows), 26)
+        fixes = {f["fixId"]: f for f in self.inp["fixes"]}
+        cleared = set()
         for r in rows:
-            self.assertEqual((r["class"], r["decision"]), ("웹 전용 층", "held"), r["row"])
-            self.assertIn("지우지 않는다(10단계)", r["note"])
-            self.assertIn("place-names.held.json", r["note"])
-            # 공식 이름은 그대로 있다(비우는 것은 사람이 정한다)
+            self.assertEqual((r["class"], r["decision"]), ("웹 전용 층", "translations"), r["row"])
+            self.assertIn("웹 번역 층에 흡수", r["note"])
+            self.assertIn("지운다(10단계)", r["note"])
+            self.assertNotIn("held", r["note"])
             lang = r["keys"] if r["keys"] in ("zh", "ja") else android.APP_NAME_FILES[r["file"]]
-            self.assertTrue(self.inp["details"][r["target"]].get(lang), r["row"])
-        self.assertEqual([r for r in self.text if r["decision"] == "held"], rows)
+            self.assertIn(lang, android.OFFICIAL_NAME_CLEAR[r["target"]][1], r["row"])
+            # fixId 는 그 장소의 공식 이름을 비운 고침이다
+            f = fixes[int(r["fixId"])]
+            key = android.NAME_KEY[lang]
+            self.assertEqual((f["id"], f["field"], f["status"], f["set"][key]),
+                             (r["target"], "name", "accepted", None), r["row"])
+            self.assertEqual(f["was"][key], self.inp["details"][r["target"]][lang])   # 시작값
+            self.assertIn(f"fix {f['fixId']} 으로 비웠다", r["note"])
+            self.assertIsNone(self.by[r["target"]][key], r["row"])                       # 빌드는 비웠다
+            cleared.add((r["target"], lang))
+        self.assertEqual(cleared, {(i, l) for i, (_, ls) in android.OFFICIAL_NAME_CLEAR.items()
+                                   for l in ls})
+        self.assertEqual(len(cleared), 13)
+        self.assertFalse([r for r in self.text if r["decision"] == "held"])
         # deferred-9 는 웹 전용 층 파일(9단계 웹 PR 이 직접 반영한 112건)뿐이다
         web = [r for r in self.text if r["decision"] == "deferred-9"]
         self.assertEqual(len(web), 112)
@@ -168,6 +184,33 @@ class AbsorbedResultTest(unittest.TestCase):
         # 정본 공식 이름(details zh·ja)으로 간 Android 글자 고침이 없다(병합 빈 칸 채우기는 drop 의 공식 이름)
         self.assertFalse([r for r in self.text if r["decision"] == "details" and r["keys"] in
                           ("zh", "ja")])
+
+    def test_wrong_official_names_are_cleared_by_user_fixes(self):
+        """[사용자 결정 2026-12-03] 공식 중일 이름 비우기는 장소마다 고침 하나(field=name, set null, accepted,
+        decidedBy user). 근거는 한 줄 요약과 URL 이고, 웹 names/{zh,ja}·place-details 와 analytics 에서 빠졌다."""
+        user = [f for f in self.inp["fixes"] if f["decidedBy"] == "user"]
+        self.assertEqual(sorted(f["id"] for f in user), sorted(android.OFFICIAL_NAME_CLEAR))
+        for f in user:
+            self.assertEqual((f["field"], f["status"], f["decidedAt"]),
+                             ("name", "accepted", android.OFFICIAL_NAME_CLEAR_DATE), f["fixId"])
+            langs = android.OFFICIAL_NAME_CLEAR[f["id"]][1]
+            self.assertEqual(set(f["set"]), {android.NAME_KEY[l] for l in langs})
+            self.assertEqual(set(f["set"].values()), {None})
+            self.assertTrue(f["source"].startswith(f"user {android.OFFICIAL_NAME_CLEAR_DATE} · "
+                                                   "review/android-text-fixes.csv #"))
+            self.assertNotIn("\n", f["evidence"])
+            self.assertIn("https://map.kakao.com/", f["evidence"])
+            self.assertFalse(WHY_TRACES.search(f["evidence"]), f["fixId"])
+        derived = os.path.join(pm.DERIVED, "web")
+        with open(os.path.join(derived, "planner", "place-details.json"), encoding="utf-8") as fh:
+            det = json.load(fh)
+        for lang in ("zh", "ja"):
+            with open(os.path.join(derived, "names", f"{lang}.places.json"), encoding="utf-8") as fh:
+                names = json.load(fh)
+            for pid, (_, langs) in android.OFFICIAL_NAME_CLEAR.items():
+                if lang in langs:
+                    self.assertNotIn(pid, names, (pid, lang))
+                    self.assertNotIn(lang, det[pid], (pid, lang))
 
     def test_precision_is_about_the_new_point(self):
         """precision=approx 는 고친 점이 대략 위치인 것(좌표 찾기 태그·반경 문장)뿐이다."""
@@ -318,6 +361,36 @@ class JudgeTest(unittest.TestCase):
             out = android.plan(inp, coord, [], "0000000", "1999-01-02")
         new = out["fixes"][len(inp["fixes"]):]
         self.assertEqual([(f["id"], f["decidedAt"]) for f in new], [("gjx5", "1999-01-02")])
+
+    def test_app_names_clear_only_the_decided_official_names(self):
+        """앱 이름 행 중 OFFICIAL_NAME_CLEAR 의 (id, 언어)만 translations 가 되고 그 장소마다 비우기 고침
+        하나가 붙는다(decidedAt 은 사용자 결정 날, --date 가 아니다). 표에 없는 것은 held 로 남는다."""
+        inp = copy.deepcopy(self.inp)
+        inp["fixes"] = [f for f in inp["fixes"] if f["decidedBy"] != "user"]       # 비우기 전으로
+        for f in inp["fixes"]:                  # 흡수 전처럼 보이게(한 번만 흡수 검사를 비킨다)
+            f["source"] = f["source"].replace("android ", "android-test ")
+        by = {r["id"]: r for r in place_build.build(inp)}
+        other = next(r["id"] for r in self.rows if r["status"] == "active" and r["nameZh"]
+                     and r["id"] not in android.OFFICIAL_NAME_CLEAR)
+        text = [
+            {"file": "names/zh.json", "set": {"rs186": "앱 이름"},
+             "was": {"rs186": by["rs186"]["nameZh"]}},
+            {"file": "planner/place-details.json", "path": ["rs186"], "set": {"ja": "앱 이름"},
+             "was": {"ja": by["rs186"]["nameJa"]}},
+            {"file": "names/zh.json", "set": {other: "앱 이름"}, "was": {other: by[other]["nameZh"]}},
+        ]
+        out = android.plan(inp, [], text, "0000000", "1999-01-02")
+        self.assertEqual([d["decision"] for _, _, d in out["text"]],
+                         ["translations", "translations", "held"])
+        new = out["fixes"][len(inp["fixes"]):]
+        self.assertEqual([(f["id"], f["field"], f["set"], f["decidedAt"], f["decidedBy"])
+                          for f in new],
+                         [("rs186", "name", {"nameZh": None, "nameJa": None},
+                           android.OFFICIAL_NAME_CLEAR_DATE, "user")])
+        self.assertEqual([d["fixId"] for _, _, d in out["text"]], [str(new[0]["fixId"])] * 2 + [""])
+        rows = {r["id"]: r for r in place_build.build(android.applied(inp, out))}
+        self.assertEqual((rows["rs186"]["nameZh"], rows["rs186"]["nameJa"]), (None, None))
+        self.assertEqual(rows[other]["nameZh"], by[other]["nameZh"])
 
     def test_date_argument(self):
         self.assertEqual(android.iso_date("2026-12-03"), "2026-12-03")

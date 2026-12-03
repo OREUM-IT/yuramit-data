@@ -15,6 +15,12 @@ from pipeline import place_build, place_model as pm
 from pipeline.place_tools import add, fix, ledger, merge, seed
 
 
+def android_clear():
+    """사용자 결정 2026-12-03 으로 공식 중일 이름을 비운 장소(place_tools.android.OFFICIAL_NAME_CLEAR)."""
+    from pipeline.place_tools import android
+    return sorted(android.OFFICIAL_NAME_CLEAR)
+
+
 class SerializeTest(unittest.TestCase):
     def test_js_json_numbers(self):
         self.assertEqual(pm.js_json({"a": 36, "b": 35.8923, "c": None, "d": [1, "가"]}),
@@ -99,6 +105,35 @@ class FixToolTest(unittest.TestCase):
         revive = fix.make_fix(*args, "nax40", "status", {"status": "active"}, "s", "e",
                               "accepted")
         self.assertEqual(revive["was"], {"status": "removed"})
+
+    def test_official_zh_ja_name_fix(self):
+        """공식 중일 이름도 고침으로 고친다(field=name 의 nameZh·nameJa, 시작값은 details.jsonl zh·ja).
+        null 로 비우면 places.json·web names/{zh,ja}·place-details·analytics 中文 에서 빠지고, 다른 상세
+        키와 순서는 그대로다. details.jsonl 은 시작값이라 그대로 둔다."""
+        r = next(r for r in self.rows if r["status"] == "active" and r["nameZh"] and r["nameJa"]
+                 and r["id"] not in android_clear())
+        f = fix.make_fix(self.rows, self.inp["fixes"], r["id"], "name", {"nameZh": None},
+                         "시험", "요약 · https://example.org", "accepted")
+        self.assertEqual((f["was"], f["set"]), ({"nameZh": r["nameZh"]}, {"nameZh": None}))
+        inp = copy.deepcopy(self.inp)
+        inp["fixes"].append(f)
+        files, rows, _ = place_build.produce_from(inp)
+        got = next(x for x in rows if x["id"] == r["id"])
+        self.assertEqual((got["nameZh"], got["nameJa"]), (None, r["nameJa"]))
+        self.assertNotIn(r["id"], json.loads(files["web/names/zh.places.json"]))
+        self.assertIn(r["id"], json.loads(files["web/names/ja.places.json"]))
+        base = self.inp["details"][r["id"]]
+        det = json.loads(files["web/planner/place-details.json"])[r["id"]]
+        self.assertEqual(list(det), [k for k in base if k != "zh"])
+        self.assertEqual(inp["details"][r["id"]], base)           # 시작값은 그대로
+        v2 = next(p for p in json.loads(files["places.json"])["places"] if p["id"] == r["id"])
+        self.assertEqual((v2["nameZh"], v2["nameJa"]), (None, r["nameJa"]))
+        # 고친 이름이 없는 장소의 상세는 같은 객체 그대로(바이트가 바뀌지 않는다)
+        eff = place_build.effective_details(rows, inp["details"])
+        fixed = {x["id"] for x in inp["fixes"] if x["field"] == "name"
+                 and set(x["set"]) & set(place_build.NAME_DETAIL_KEYS) and x["status"] in pm.APPLIED}
+        self.assertEqual({k for k in eff if eff[k] is not inp["details"][k]}, fixed)
+        self.assertEqual(fixed, {r["id"], *android_clear()})
 
     def test_removal_record(self):
         """빼기 기록 행: master.csv 를 removed 로 바꾼 장소에 'active → removed' 를 남긴다."""
@@ -227,6 +262,23 @@ class MergeToolTest(unittest.TestCase):
         self.assertEqual(len(old), len(new))
         changed = [k for k, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertEqual(len(changed), sum(1 for r in notes if r["id"] == drop))
+
+    def test_merge_does_not_carry_a_cleared_official_name(self):
+        """고침으로 비운 drop 의 공식 중일 이름(details.jsonl 에는 시작값이 남아 있다)은 keep 에 옮기지 않는다."""
+        rows = {r["id"]: r for r in place_build.build(self.inp)}
+        drop = next(i for i in android_clear() if rows[i]["status"] == "active")
+        self.assertIsNone(rows[drop]["nameZh"])
+        self.assertTrue(self.inp["details"][drop].get("zh"))     # 시작값
+        keep = next(i for i, r in rows.items() if r["status"] == "active"
+                    and r["macro"] == rows[drop]["macro"]
+                    and not (self.inp["details"].get(i) or {}).get("zh")
+                    and not (self.inp["details"].get(i) or {}).get("ja"))
+        inp = copy.deepcopy(self.inp)
+        out = merge.plan(inp, keep, drop, "시험", "test", "2026-12-02")
+        self.assertNotIn("zh", out["details"][keep])
+        self.assertNotIn("ja", out["details"][keep])
+        files = self.assert_builds(inp, out)
+        self.assertNotIn(keep, json.loads(files["web/names/zh.places.json"]))
 
     def test_merge_detail_fills_blanks_only(self):
         out = merge.merge_detail({"desc": {"ko": "k"}, "url": ""},

@@ -10,7 +10,8 @@
   2. 값을 옮긴다(mergePlace): n·hrs·open/close·vz 는 keep 에 없을 때만, yt·k100·un·bf 는 OR,
      off 는 둘 다 목록 밖일 때만. 옮긴 값은 fixes.csv 에 accepted 고침(source=merge)으로 남긴다.
      popRank 는 빌드가 별칭을 풀어 keep 에 최솟값으로 붙인다
-  3. 상세(mergeDetail): keep 의 빈 칸만 drop 값으로 채운다(설명은 언어별, ct·rs 는 OR)
+  3. 상세(mergeDetail): keep 의 빈 칸만 drop 값으로 채운다(설명은 언어별, ct·rs 는 OR). drop 의 공식
+     중일 이름은 고침(fixes.csv field=name 의 nameZh·nameJa)을 얹은 값이다 — 비운 이름은 옮기지 않는다
   4. id 키 층: lists/*.csv 의 id·placeIds 를 keep 으로 다시 매긴다. 테마 목록(theme.csv)은
      웹 테마 파일이 그 id 를 계속 쓰므로 owner=theme 로 바꾼다(설계 ⑩).
      같은 좌표 허용목록(allow/coord-duplicates.csv)에서는 drop 을 뺀다(active 만 묶음을 이룬다)
@@ -124,7 +125,9 @@ def plan(inp, keep_id, drop_id, reason, source, date, check=True):
                       "precision": "", "status": "accepted", "decidedBy": "merge",
                       "decidedAt": date, "review": ""})
     details = dict(inp["details"])
-    details[keep_id] = merge_detail(details.get(keep_id), details.get(drop_id))
+    # drop 의 상세는 고친 공식 중일 이름을 얹은 값으로 본다(고침으로 비운 이름을 keep 에 옮기지 않는다)
+    drop_detail = place_build.effective_details([cur[drop_id]], inp["details"]).get(drop_id)
+    details[keep_id] = merge_detail(details.get(keep_id), drop_detail)
     fixes.append({"fixId": max((f["fixId"] for f in fixes), default=0) + 1,
                   "id": drop_id, "field": "status", "was": {"status": "active"},
                   "set": {"status": "merged"}, "source": f"merge → {keep_id}",

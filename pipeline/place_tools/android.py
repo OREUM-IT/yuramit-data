@@ -30,9 +30,11 @@
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
     앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
-    (details zh·ja = nameZh·nameJa)에 넣지 않는다(사용자 결정: 공식 이름만). 같은 id 에 공식 이름이 있어
-    웹 번역 층(앱 이름표)에도 넣을 수 없으므로 held(보류): 잘못 붙은 공식 이름을 비울지 사람이 정하기
-    전까지 Android text-fixes 에 남긴다(9단계 웹은 값만 translations/data/place-names.held.json 에 적었다)
+    (details zh·ja = nameZh·nameJa)에 넣지 않는다(사용자 결정: 공식 이름만). 이 고침이 가리킨 7곳의
+    공식 중·일 이름 13개는 그 장소가 아니라 상위 시설의 이름이었다. 사용자 결정(2026-12-03)대로
+    OFFICIAL_NAME_CLEAR 의 공식 이름은 fixes.csv 고침(field=name, nameZh·nameJa → null, accepted)으로 비우고,
+    앱 이름은 웹 번역 층(translations/place-names.{zh,ja}.json, 9단계 웹)에 둔다 — 판정 translations
+    (웹 번역 층에 흡수, 10단계가 Android 에서 지운다). 표에 없는 앱 이름은 held(보류)로 Android 에 남긴다
   - 앱 병합 28쌍은 앱과 같은 keep 방향으로 place-merge 규칙대로 합친다(별칭·상태 기록 행·값 옮기기·상세
     빈 칸 채우기·명단 다시 매기기). 규칙이 옮기지만 keep 에 맞지 않는 drop 값(다른 시설의 값)만 MERGE_SKIP
     으로 빼고 판정표 메모에 남긴다. 앱이 옮긴 값은 이 결과와 같아야 한다(verify)
@@ -98,6 +100,21 @@ MERGE_SKIP = {
     ("nax217", "상세 ja"): _NOT_KEEP + "ro251 의 공식 일본어 이름은 국립해양유산연구소(연구소) 이름이다",
 }
 APP_NAME_FILES = {"names/zh.json": "zh", "names/ja.json": "ja"}   # 웹 공식 중일 이름 파일
+# 앱이 지은 중·일 이름 고침이 가리킨, 잘못 붙은 공식 중·일 이름(사용자 결정 2026-12-03). 공식 이름이 이
+# 장소가 아니라 상위 시설의 이름이라 정본에서 비우고(fixes.csv field=name, set null, accepted), 앱 이름은 웹
+# 번역 층에 둔다. id → (상위 시설, 비울 언어). 앱 이름 고침이 있는 (id, 언어)만 비운다
+OFFICIAL_NAME_CLEAR = {
+    "rs525": ("킨텍스 전시장", ("zh",)),
+    "rs186": ("바람의언덕 관광지", ("zh", "ja")),
+    "rs46": ("하이원리조트 단지", ("zh", "ja")),
+    "rs138": ("하이원리조트 단지", ("zh", "ja")),
+    "rs508": ("상주은모래비치 해변", ("zh", "ja")),
+    "rs215": ("인제스피디움 단지", ("zh", "ja")),
+    "rs548": ("소노벨제주 리조트 전체", ("zh", "ja")),
+}
+OFFICIAL_NAME_CLEAR_DATE = "2026-12-03"     # 사용자가 정한 날(--date 와 상관없이 이 날짜)
+LANG_KO = {"zh": "중국어", "ja": "일본어"}
+NAME_KEY = {"zh": "nameZh", "ja": "nameJa"}
 
 TEXT_PLACE_FIELDS = {          # text-fixes set 키 → fixes.csv field
     frozenset({"en"}): "name",
@@ -359,14 +376,24 @@ def judge_text(inp, by, text, merges_keep):
                 d["target"], lang = next(iter(f["set"])), APP_NAME_FILES[fl]
             else:
                 d["target"], lang = f["path"][0], next(iter(f["set"]))
-            # held: 정본 공식 이름에도(사용자 결정) 웹 앱 이름표에도(같은 id 에 공식 이름이 있으면 웹은 공식
-            # 이름을 쓰고, 두 표의 id 가 겹치면 웹 시험이 실패한다) 넣을 수 없다. 사람이 정할 때까지 앱에 남긴다
-            d.update(**{"class": "웹 전용 층"}, decision="held",
-                     note=f"보류. 앱이 지은 {lang} 이름(공식 이름 아님, 사용자 결정: 정본 중일 이름은 공식 "
-                          f"이름만)이라 정본 공식 이름(details {lang})은 그대로 두고, 같은 id 에 공식 이름이 "
-                          f"있어 웹 번역 층 translations/place-names.{lang}.json 에도 넣지 않았다(9단계). "
-                          "잘못 붙은 공식 이름을 비울지 사람이 정하기 전까지 Android text-fixes 에서 이 행을 "
-                          "지우지 않는다(10단계). 앱 값은 웹 translations/data/place-names.held.json")
+            clear = OFFICIAL_NAME_CLEAR.get(d["target"])
+            if clear and lang in clear[1]:
+                # translations: 잘못 붙은 공식 이름은 plan() 6) 의 고침이 비우고(fixId 는 거기서 채운다),
+                # 앱 이름은 웹 번역 층으로. 정본·웹이 받았으므로 10단계가 Android 에서 지운다
+                d.update(**{"class": "웹 전용 층"}, decision="translations", lang=lang,
+                         note=f"웹 번역 층에 흡수. 앱이 지은 {lang} 이름(공식 이름 아님)은 웹 "
+                              f"translations/place-names.{lang}.json 에 둔다(9단계 웹). 같은 id 의 공식 "
+                              f"{lang} 이름은 상위 시설({clear[0]}) 이름이라 fixId 의 고침으로 비웠다(사용자 "
+                              f"결정 {OFFICIAL_NAME_CLEAR_DATE}). Android text-fixes 에서 이 행을 지운다(10단계)")
+            else:
+                # held: 정본 공식 이름에도(사용자 결정) 웹 앱 이름표에도(같은 id 에 공식 이름이 있으면 웹은
+                # 공식 이름을 쓴다) 넣을 수 없다. 사람이 정할 때까지 앱에 남긴다
+                d.update(**{"class": "웹 전용 층"}, decision="held",
+                         note=f"보류. 앱이 지은 {lang} 이름(공식 이름 아님, 사용자 결정: 정본 중일 이름은 "
+                              f"공식 이름만)이라 정본 공식 이름(details {lang})은 그대로 두고, 같은 id 에 공식 "
+                              f"이름이 있어 웹 번역 층 translations/place-names.{lang}.json 에도 넣지 않는다. "
+                              "잘못 붙은 공식 이름을 비울지 사람이 정하기 전까지 Android text-fixes 에서 이 행을 "
+                              "지우지 않는다(10단계)")
         elif cls == "웹 전용 층":
             d.update(decision="deferred-9", note="웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접")
         elif cls == "장소 아님":
@@ -696,6 +723,34 @@ def plan(inp, coord, text, commit, date):
             fx["status"] = "superseded"
             fx["evidence"] = (fx["evidence"] + f" · Android 좌표(fix "
                               f"{accepted_coord[fx['id']][1]['fixId']})를 받아 superseded")
+
+    # 6) 잘못 붙은 공식 중일 이름 비우기(사용자 결정 2026-12-03). 장소마다 고침 하나(field=name,
+    #    nameZh·nameJa → null, accepted). 앱 이름 행(translations)이 처음 나온 순서대로 fixId 를 단다
+    by2 = {r["id"]: r for r in rows2}
+    clear = OrderedDict()
+    for _, f, d in tj:
+        if d["decision"] == "translations":
+            clear.setdefault(d["target"], []).append(d)
+    for pid, ds in clear.items():
+        r = by2[pid]
+        parent, _ = OFFICIAL_NAME_CLEAR[pid]
+        langs = [l for l in ("zh", "ja") if any(d["lang"] == l for d in ds)]
+        was = {NAME_KEY[l]: r[NAME_KEY[l]] for l in langs}
+        if r["status"] != "active" or not all(was.values()):
+            raise ValueError(f"{pid}: 비울 공식 중일 이름이 없다(OFFICIAL_NAME_CLEAR 를 다시 본다): {was}")
+        n = cur["fixes"][-1]["fixId"] + 1
+        cur["fixes"].append({
+            "fixId": n, "id": pid, "field": "name", "was": was, "set": {k: None for k in was},
+            "source": f"user {OFFICIAL_NAME_CLEAR_DATE} · review/android-text-fixes.csv "
+                      + " ".join(f"#{d['row']}" for d in ds),
+            "evidence": f"공식 {'·'.join(LANG_KO[l] for l in langs)} 이름({' · '.join(was.values())})이 이 "
+                        f"장소가 아니라 상위 시설({parent}) 이름이라 비운다(사용자 결정). 앱이 지은 이름은 웹 "
+                        f"번역 층 translations/place-names.{'·'.join(langs)}.json 에 둔다 · {kakao_search(r['ko'])}",
+            "precision": "", "status": "accepted", "decidedBy": "user",
+            "decidedAt": OFFICIAL_NAME_CLEAR_DATE, "review": ""})
+        for d in ds:
+            d["fixId"] = str(n)
+            d["note"] = d["note"].replace("fixId 의 고침으로", f"fix {n} 으로")
 
     # 수기 표(places/manual) 중 흡수 전에는 위치로 기존 장소에 붙던 행이, Android 가 그 장소를
     # 옮겨 '신규' 로 보이면 placeId 핀을 단다(다시 돌려도 새 id 가 생기지 않게. 4단계 보물 표와 같은 방법)

@@ -122,7 +122,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `auto` | bool | 자동 코스 후보. 규칙으로 다시 만들 수 없는 저장값이다 |
 | `yt` | bool | 영상 장소 표식 |
 | `signgu` | string | 5자리 시군구 코드 또는 `""` |
-| `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다) |
+| `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다). 상위 시설 이름이 잘못 붙어 있던 7곳 13개는 고침으로 비웠다(null, 사용자 결정 2026-12-03) |
 | `nameEnSource` | string | `official`(원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역) |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
 | `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |

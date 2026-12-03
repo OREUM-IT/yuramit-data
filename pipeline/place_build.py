@@ -16,6 +16,8 @@
   - 좌표 = 처음 좌표(lat0·lng0) + fixes.csv 의 seeded·accepted 고침을 fixId 순으로.
     적용 직전 값이 was 와 다르면 실패한다(Android 는 조용히 건너뛰지만 정본은 멈춘다)
   - catFinal = 고침(field=cat) > TourAPI 교정(categories.json apply) > catApp
+  - 공식 중일 이름(nameZh·nameJa) = details.jsonl 의 zh·ja(시작값) + fixes.csv field=name 의 nameZh·nameJa
+    고침. 산출 상세(web place-details.json, places.json)는 고친 값을 쓴다(effective_details)
   - popRank = popularity.json. 합친 id(drop) 의 순위는 별칭을 풀어 keep 에 최솟값으로 붙는다
   - 불변식(place_checks)을 모두 통과해야 쓴다. 임시 파일에 쓴 뒤 바꿔 끼운다
   - --check 는 쓰지 않고 지금 data/derived 와 바이트가 같은지만 본다(CI 용)
@@ -39,15 +41,18 @@ CAT_KO = {"herit": "문화유산·전통체험", "heal": "힐링·생태·체험
 # 정본 장소가 이보다 적으면 입력이 깨진 것으로 본다(설계 '상태 분할': 4,800).
 MIN_EXPECTED = 4800
 
-# fixes.csv field → 고칠 수 있는 master 값
+# fixes.csv field → 고칠 수 있는 master 값. name 의 nameZh·nameJa 는 공식 중일 이름(시작값은 details.jsonl
+# 의 zh·ja)이다. null 로 고치면 공식 이름이 없는 것이 된다(잘못 붙은 공식 이름 비우기, 사용자 결정 2026-12-03)
 FIELD_KEYS = {
-    "coord": {"lat", "lng"}, "name": {"ko", "en"},
+    "coord": {"lat", "lng"}, "name": {"ko", "en", "nameZh", "nameJa"},
     "region": {"locKo", "pickCity", "macro", "regionEn"}, "pickCity": {"pickCity"},
     "macro": {"macro"}, "signgu": {"signgu"}, "cat": {"cat"},
     "badge": {"k100", "un", "bf", "vz"},
     "text": {"hrs", "min", "open", "close", "auto", "yt", "off", "n"},
     "status": {"status"},
 }
+
+NAME_DETAIL_KEYS = {"nameZh": "zh", "nameJa": "ja"}   # 행의 공식 중일 이름 ↔ details.jsonl 키
 
 INPUTS = ("places/master.csv", "places/details.jsonl", "places/aliases.csv", "places/fixes.csv",
           "places/web-layout.json", "data/mapping/cities.json",
@@ -196,6 +201,30 @@ def build(inp):
     return rows
 
 
+def effective_details(rows, details):
+    """details.jsonl 에 공식 중일 이름 고침(fixes.csv field=name 의 nameZh·nameJa)을 얹은 상세.
+
+    details.jsonl 의 zh·ja 는 시작값이다(master.csv 의 lat0·lng0 처럼 고침이 그 위에 얹힌다). 산출물
+    (web place-details.json, places.json)과 합치기(place-merge 의 mergeDetail)는 고친 값을 쓴다.
+    값이 바뀐 장소만 새 dict 로 바꾸고 다른 키와 그 순서는 그대로 둔다. 비운 이름(null)은 키를 뺀다."""
+    out = details
+    for r in rows:
+        base = details.get(r["id"]) or {}
+        change = {k: r[f] for f, k in NAME_DETAIL_KEYS.items() if base.get(k) != r[f]}
+        if not change:
+            continue
+        if out is details:
+            out = dict(details)
+        d = dict(base)
+        for k, v in change.items():
+            if v in (None, ""):
+                d.pop(k, None)
+            else:
+                d[k] = v
+        out[r["id"]] = d
+    return out
+
+
 def v2_record(r, d):
     src, desc = d.get("src") or {}, d.get("desc") or {}
     none = lambda v: v if v not in ("", None) else None
@@ -289,13 +318,14 @@ def validate(inp):
 def produce_from(inp):
     """load_inputs() 꼴의 입력 → (파일, 행, 입력). 불변식을 통과하지 못하면 BuildError."""
     rows = build(inp)
-    files = project.project(rows, inp["details"], inp["cities"], inp["layout"], inp["theme"])
+    details = effective_details(rows, inp["details"])
+    files = project.project(rows, details, inp["cities"], inp["layout"], inp["theme"])
     core = json.loads(files["web/planner/regions.core.json"])
     problems = check(rows, inp, core)
     ordered = sorted(rows, key=lambda r: r["order"])
     places = {"schemaVersion": 2,
               "count": sum(1 for r in rows if r["status"] == "active"),
-              "places": [v2_record(r, inp["details"].get(r["id"], {})) for r in ordered]}
+              "places": [v2_record(r, details.get(r["id"], {})) for r in ordered]}
     problems += chk.no_escape_literals(places)
     if problems:
         raise BuildError(f"불변식 {len(problems)}건 실패:\n  " + "\n  ".join(problems[:40]))

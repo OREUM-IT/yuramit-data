@@ -120,8 +120,8 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
   남겼다(사용자 결정 2026-12-03: 웹 값 유지, 사람이 판정). **그래서 장소 정본(4단계)을 `develop` 에 머지하면
   data API(`/v1/places`)가 이 장소들에 bed0775 값 대신 웹 값을 돌려주고, 사람이 판정할 때까지 그대로다**(예:
   아부오름 jdx19 는 3.6km, 용인 대장금파크 nax1199 는 13.35km 옮겨진다). 판정표는 `places/review/bed0775-13.csv`
-  다 — pending 12행(8단계에서 nax26·nax27 이 Android 좌표를 받아 superseded 가 되면 10행)의 `verdict` 가 비어
-  있다. 판정하면 그 고침의 상태를 `accepted`(bed0775 값 받기) 또는 `rejected`(웹 값 유지)로 바꾸고
+  다 — pending 10행의 `verdict` 가 비어 있다(4단계만 머지한 상태에서는 12행. nax26·nax27 은 8단계에서
+  Android 좌표를 받아 superseded). 판정하면 그 고침의 상태를 `accepted`(bed0775 값 받기) 또는 `rejected`(웹 값 유지)로 바꾸고
   `make places` 를 돌린다. 나머지 1행(nax405)은 웹 값과 같아 `history` 다
 - 앱이 새로 넣은 1,938곳과 수기 추가 1,824곳의 TourAPI 재분류 (일일 호출 한도 1,000회라
   하루로는 안 된다). 이 장소들은 `catSource` 가 `app`·`manual` 이고 적어 둔 분류를 그대로 쓴다
@@ -129,9 +129,6 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
   coord2RegionCode 값)는 도시를 바꾼 2곳만 고쳤다. 나머지는 키가 있는 곳에서 다시 계산해야 한다
 - Android 앱 고침 중 웹 전용 층(9단계 웹 PR)과 장소가 아닌 위치 레코드(12단계). 판정은
   `places/review/android-fixes.csv`·`android-text-fixes.csv` 에 있다
-- 앱이 지은 중·일 이름 13개(판정표 `held` 26행). 같은 장소의 공식 이름이 다른 곳 이름이라(예: 글로스터호텔
-  킨텍스의 공식 중국어 이름이 킨텍스 전시장) 앱이 고쳤지만, 정본 중일 이름은 공식 이름만 두므로 받지 않았다.
-  잘못 붙은 공식 이름을 비울지 사람이 정한다. 그 전까지 Android 앱은 이 고침을 지우지 않는다
 
 ## 테스트
 

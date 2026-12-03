@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "be6ea70b6e5f24f550029fd2d3c98668b94089e8c9ffb053a48a4158ba6dd3ad",
+  "inputsSha": "d092f0a9ef288e867b136917db2b217668d897916921d664725ad08b03286405",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -50,8 +50,8 @@
     },
     {
       "path": "places/fixes.csv",
-      "sha256": "4524f307157899682699b254f8611e9eac30ed0a243195904179b630b1cdc508",
-      "rows": 1656
+      "sha256": "7d135c48c83ea22b6d04098154ad66166ccb7fbbc48e9035a9e0d7b67c9a1296",
+      "rows": 1663
     },
     {
       "path": "places/lists/k100.csv",
@@ -108,7 +108,7 @@
       "rows": 42
     },
     "data/derived/analytics/tour-places.csv": {
-      "sha256": "e08f708869047773c29c7a8a51ca2b0c20940d00b1ce5957d7baa8b684b87893",
+      "sha256": "5fb0ab1c9e73b1fb04761a6339f895a753c0e73b1a9783858bd761702da3f10c",
       "rows": 4827
     },
     "data/derived/place-aliases.json": {
@@ -116,7 +116,7 @@
       "rows": 118
     },
     "data/derived/places.json": {
-      "sha256": "7383699a8632f512d5ed22946f294f17b383304d9671ddefb935ff048b0bea94",
+      "sha256": "a5ff4d526d2f2d0777d7a12c28d6fba5ceeb276c36aa7aebb81c6f67e7ed0c7d",
       "rows": 4987
     },
     "data/derived/web/course/places.fields.json": {
@@ -124,12 +124,12 @@
       "rows": 351
     },
     "data/derived/web/names/ja.places.json": {
-      "sha256": "079014a5caa5794fe38aef251547f2c93992c73e8609c76ded142346a8555437",
-      "rows": 904
+      "sha256": "faebb02f437d003569caefcd2a53ba6b3cf7454c31216b5390b59ccce34fc439",
+      "rows": 898
     },
     "data/derived/web/names/zh.places.json": {
-      "sha256": "3ae7f0795fc8c7d92a1acf445ee489ce69220c0d97d071974797dd38c61e15d4",
-      "rows": 788
+      "sha256": "a6c7124c17afa4fc028d873bfeb71a4781c52110d3c028ea4868839148b287b5",
+      "rows": 781
     },
     "data/derived/web/planner/added-places.json": {
       "sha256": "63d96f5b49abb9e7309fbca062a0a5c5fe6e2598620833f3a7944a911a0f6270",
@@ -140,7 +140,7 @@
       "rows": 118
     },
     "data/derived/web/planner/place-details.json": {
-      "sha256": "d6b5f806b2b3a70ee7725e668487df23768700aade5e387f45caf5d874990694",
+      "sha256": "61101fcfa2f1e2dca2a93a4785266f06b7ddc01d962e42f38b26d573e360ea8e",
       "rows": 4827
     },
     "data/derived/web/planner/place-ledger.json": {
@@ -180,7 +180,7 @@
     "merged": 118,
     "removed": 42,
     "fixes": {
-      "accepted": 1238,
+      "accepted": 1245,
       "history": 42,
       "pending": 10,
       "seeded": 364,
@@ -216,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T17:10:39+00:00"
+  "generatedAt": "2026-12-03T02:02:40+00:00"
 }
