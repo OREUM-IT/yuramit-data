@@ -150,7 +150,7 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 | 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
 | TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
 | 웹(yuramit-frontend) 공개 데이터 | `places/` 시작값(장소 값·수기 표·공식 명단·고침 근거) | 공개 저장소의 공개 값만 옮겼다(`places/seed.json`) |
-| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다 | 아래 참고. 라이선스 확인 전 |
+| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다 | 아래 참고. CDLA-Permissive-2.0 · Apache-2.0 — `NOTICE`, `LICENSES/` |
 
 **Overture Maps.** © Overture Maps Foundation, https://overturemaps.org — places 테마
 2026-09-23.1. 8단계에서 흡수한 Android 좌표 고침 1,207행 중 1,192행이 Overture 를 근거로 썼다.
@@ -168,16 +168,20 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 - 산출물 `places.manifest.json` 의 `externalSources.overture` 에 릴리스별 고침 수(`releases`)와 점 좌표를
   그대로 쓴 수(`pointCoords`)를 적는다
 
-**라이선스는 아직 확인하지 않았다(후속 과제: Overture 라이선스 확인).** Overture 데이터는 테마마다
-라이선스가 다르고(CDLA-Permissive-2.0, ODbL 등), places 테마 안에서도 원천에 따라 조건이 붙을 수 있다.
-확인할 것:
+**라이선스.** Overture places 테마는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)이고,
+Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)는 Apache-2.0
+(https://www.apache.org/licenses/LICENSE-2.0)이다. places 테마에는 OpenStreetMap 데이터가 없어 ODbL 은
+해당하지 않는다. 우리가 쓴 좌표 중 어느 것이 Foursquare 레코드에서 왔는지 기록하지 않았으므로 두
+라이선스를 모두 적는다(사용자 결정 2026-12-03).
 
-1. places 테마 2026-09-23.1 에 적용되는 라이선스와 원천별 추가 조건
-2. 좌표 재배포 조건 — 장소 점 좌표를 공개 레포와 산출물로 다시 배포할 때 라이선스 문구(전문 또는
-   링크)를 함께 제공해야 하는지(CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 문구 제공을 요구한다),
-   어떤 표기 문구를 어디(README·manifest·소비자 화면)에 둘지
-3. 결과에 따라 이 절과 표기 문구, 필요하면 산출물의 출처 표기를 고친다. 조건을 맞출 수 없으면 693행을
-   대조만 한 좌표로 바꾸거나 다른 근거로 다시 정한다
+- 표기는 레포 루트 `NOTICE` 에 있다: 저작권 표기, 테마·릴리스, 가져온 것(좌표 값만. 이름·주소·카테고리
+  없음), 바꾼 것(2026-12-03 에 좌표를 `places/fixes.csv` 와 `data/derived/` 산출물에 흡수), 라이선스 이름과 URL
+- 라이선스 전문은 `LICENSES/CDLA-Permissive-2.0.txt`(SPDX license-list-data 원문)와
+  `LICENSES/Apache-2.0.txt`(apache.org 원문)에 그대로 둔다. CDLA-Permissive-2.0 은 데이터를 공유할 때
+  이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)
+- 같은 좌표를 다시 배포하는 소비자(웹 `yuramit-frontend` 등)도 같은 사실을 담은 `NOTICE` 를 두고 이
+  레포의 `NOTICE`·`LICENSES/` 를 가리키거나 두 전문을 함께 둔다
+- 새 Overture 릴리스나 다른 테마를 근거로 쓰면 `NOTICE` 의 릴리스·수와 이 절을 함께 고친다
 
 ## 문서
 

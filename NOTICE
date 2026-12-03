@@ -1,0 +1,66 @@
+yuramit-data
+Third-party data notice
+
+This repository redistributes coordinate values that come from Overture Maps
+data. The notice below applies to those values wherever they appear in this
+repository (places/fixes.csv and the outputs built from it under data/derived/).
+
+
+Overture Maps Foundation
+------------------------
+
+© Overture Maps Foundation, https://overturemaps.org
+
+Source
+  Overture Maps, places theme, release 2026-09-23.1.
+
+What was taken
+  Coordinate values (latitude and longitude) only. No Overture names,
+  addresses, categories or other attributes were copied.
+  The coordinates came in through the coordinate fixes of the Android app
+  (OREUM-IT/yuramit-android). 1,192 of the absorbed Android coordinate fixes
+  used Overture places as evidence:
+    - 693 fixes use an Overture place point coordinate as-is
+      (places/fixes.csv `source` ends with "overture 2026-09-23.1 point");
+    - 499 fixes were only checked against Overture places; their coordinates
+      are not Overture point coordinates
+      (`source` ends with "overture 2026-09-23.1").
+
+What changed
+  On 2026-12-03 these coordinates were absorbed into places/fixes.csv as
+  accepted coordinate fixes, and the build (`make places`) wrote them into
+  data/derived/ (places.json, web/* and analytics/* projections). Consumers of
+  this repository (yuramit-frontend, yuramit-analytics, the data API) copy or
+  serve those outputs. The counts are also recorded in
+  data/derived/places.manifest.json under externalSources.overture.
+
+License
+  The Overture Maps places theme is licensed under the
+  Community Data License Agreement - Permissive, Version 2.0
+  (CDLA-Permissive-2.0), https://cdla.dev/permissive-2-0/
+  Records of the places theme sourced from Foursquare (since 2025-09) are
+  licensed under the Apache License, Version 2.0 (Apache-2.0),
+  https://www.apache.org/licenses/LICENSE-2.0
+  We did not record which of the records we used came from Foursquare, so both
+  licenses apply to the values listed above. The places theme contains no
+  OpenStreetMap data, so the ODbL does not apply.
+
+  Full texts:
+    LICENSES/CDLA-Permissive-2.0.txt
+    LICENSES/Apache-2.0.txt
+
+  The data is provided "as is", without warranties or conditions of any kind;
+  see the license texts.
+
+
+한국어 요약
+-----------
+
+이 레포의 places/fixes.csv 와 data/derived/ 산출물에는 Overture Maps places 테마
+(릴리스 2026-09-23.1)의 좌표 값이 들어 있다(© Overture Maps Foundation,
+https://overturemaps.org). 2026-12-03 에 Android 앱 좌표 고침 1,192행을 흡수했고, 그중 693행은
+Overture 장소 점 좌표를 그대로 썼다. 옮긴 것은 좌표 값뿐이다(이름·주소·카테고리 없음).
+라이선스는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)과, Foursquare 에서 온 레코드에
+붙는 Apache-2.0(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare 에서
+왔는지 기록하지 않았으므로 둘 다 적는다. 전문은 LICENSES/ 에 있다. OpenStreetMap 데이터가 없어
+ODbL 은 해당하지 않는다.
