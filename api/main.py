@@ -120,7 +120,7 @@ def health():
 
 
 # ── 파이프라인 산출물 ─────────────────────────────────────────────────────
-@app.get("/v1/places", summary="장소 정본(active 4,855곳)")
+@app.get("/v1/places", summary="장소 정본(active 장소만)")
 def places(region: Optional[str] = None, course: Optional[str] = None,
            offset: int = 0, limit: Optional[int] = None):
     """`catApp`(앱 원본) 이 아니라 **`catFinal`** 을 쓴다. docs/contract.md 참고.
@@ -132,9 +132,9 @@ def places(region: Optional[str] = None, course: Optional[str] = None,
     한 장소가 여러 코스에 나올 수 있어 배열이다. **순서대로 걷는 화면을 만들 때는
     `/v1/courses` 를 쓰는 편이 낫다** — 그쪽이 코스 단위로 정렬돼 있다.
 
-    전체를 거르지 않고 받으면 약 5MB 다. 화면에 뿌릴 때는 `region` 으로 거르거나
-    `offset`·`limit` 으로 나눠 받는 편이 낫다. `count` 는 거른 뒤의 전체 수이고
-    `places` 는 그중 잘라 보낸 조각이다.
+    전체를 거르지 않고 받으면 약 6.1MB(6,114,464바이트, 압축 없이, active 4,827곳)다. 화면에 뿌릴
+    때는 `region` 으로 거르거나 `offset`·`limit` 으로 나눠 받는 편이 낫다. `count` 는 거른 뒤의
+    전체 수이고 `places` 는 그중 잘라 보낸 조각이다.
 
     **순서는 언제나 같다** — `order` 오름차순(앱 파일에 적힌 순서)으로 고정이며
     언어에 따라 달라지지 않는다. 화면에서 이름순으로 다시 정렬하면 한국어와 영어의
