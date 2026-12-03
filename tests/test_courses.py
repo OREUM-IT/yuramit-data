@@ -10,6 +10,7 @@
   - 원천은 장소 정본 빌드의 입력이 아니다(inputsSha 가 그대로라 소비자 DATA_VERSION 이 낡지 않는다)
 """
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -58,8 +59,8 @@ class CourseSourceTest(unittest.TestCase):
         rel = os.path.relpath(courses.SOURCE, ROOT).replace(os.sep, "/")
         self.assertEqual(rel, "places/courses.jsonl")
         self.assertNotIn(rel, place_build.input_paths(ROOT))
-        man = json.load(open(os.path.join(ROOT, "data", "derived", "places.manifest.json"),
-                             encoding="utf-8"))
+        with open(os.path.join(ROOT, "data", "derived", "places.manifest.json"), encoding="utf-8") as fh:
+            man = json.load(fh)
         self.assertEqual(man["inputsSha"], place_build.inputs_sha(ROOT)[0])
 
     def test_no_app_repo(self):
@@ -91,7 +92,7 @@ class CourseMainTest(unittest.TestCase):
 
     def run_with(self, source):
         with mock.patch.object(courses, "SOURCE", source), \
-                mock.patch("sys.stdout", new_callable=lambda: open(os.devnull, "w")):
+                mock.patch("sys.stdout", new_callable=io.StringIO):
             courses.main()
 
     def assertUntouched(self):
