@@ -121,8 +121,11 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
   data API(`/v1/places`)가 이 장소들에 bed0775 값 대신 웹 값을 돌려주고, 사람이 판정할 때까지 그대로다**(예:
   아부오름 jdx19 는 3.6km, 용인 대장금파크 nax1199 는 13.35km 옮겨진다). 판정표는 `places/review/bed0775-13.csv`
   다 — pending 10행의 `verdict` 가 비어 있다(4단계만 머지한 상태에서는 12행. nax26·nax27 은 8단계에서
-  Android 좌표를 받아 superseded). 판정하면 그 고침의 상태를 `accepted`(bed0775 값 받기) 또는 `rejected`(웹 값 유지)로 바꾸고
-  `make places` 를 돌린다. 나머지 1행(nax405)은 웹 값과 같아 `history` 다
+  Android 좌표를 받아 superseded). 판정하면 그 고침의 상태를 `accepted`(bed0775 값 받기) 또는
+  `rejected`(웹 값 유지)로 바꾸고 `make places` 를 돌린다. 나머지 1행(nax405)은 웹 값과 같아 `history` 다
+- 웹 고침과 1km 넘게 다른 Android 좌표 55곳의 사람 확인. 정본은 Android 값을 이미 쓰고(사용자 결정)
+  `fixes.csv` 에 `review=needed` 로 표시했다. 판정표는 `places/review/coord-over-1km.csv` 이고 `verdict` 가
+  비어 있다(`docs/pipeline.md` '장소 정본 다루기')
 - 앱이 새로 넣은 1,938곳과 수기 추가 1,824곳의 TourAPI 재분류 (일일 호출 한도 1,000회라
   하루로는 안 된다). 이 장소들은 `catSource` 가 `app`·`manual` 이고 적어 둔 분류를 그대로 쓴다
 - 좌표가 바뀐 장소의 `signgu` 재계산. 8단계에서 Android 좌표 1,207곳을 받았지만 `signgu`(카카오

@@ -16,7 +16,8 @@
 판정 규칙(사용자 결정 2026-12-02):
   - 좌표 고침(플래너 장소 1,207행): was 가 정본 지금 값과 같으면 accepted.
     웹이 이미 고친 곳(seeded 웹 고침 위)도 Android 값을 쓴다. 두 값이 1km 넘게 떨어지면
-    fixes.csv `review=needed` 로 표시하고 사람이 카카오맵으로 표본 확인한다
+    fixes.csv `review=needed` 로 표시하고 사람이 카카오맵으로 표본 확인한다(판정표 places/review/
+    coord-over-1km.csv — 이 도구가 쓰지 않는 사람용 표다)
   - was 가 다르면, 정본 값이 웹 고침 하나로 그 was 에서 바뀐 것일 때만(Android 스냅숏 뒤 웹이 고침)
     was 를 지금 값으로 다시 잡아 accepted. 설명할 수 없으면 rejected
   - 불변식을 어기는 고침은 rejected(한국 좌표 범위 밖, 다른 권역 면 안 — 허용목록 REGION_ALLOW 제외)

@@ -104,6 +104,11 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 - `fixes.csv` 의 `review` 열은 사람 표본 확인 표시다: 빈칸, `needed`(아직 안 봄 — 값은 이미 적용한다),
   `done`(봤다). 빌드는 보지 않는다. 카카오맵으로 확인한 뒤 `done` 으로 바꾸고, 틀렸으면 그 장소에
   `place-fix` 로 새 고침을 더한다(행을 지우지 않는다)
+- `review=needed` 55행(웹 고침과 Android 고침이 1km 넘게 다른 곳)의 판정표는 `places/review/coord-over-1km.csv`
+  다. 행마다 웹 값·Android 값(지금 정본 값)·거리·두 고침의 fixId·카카오맵 링크 두 개가 있고 `verdict` 열이
+  비어 있다. 사람이 보고 `verdict` 에 판정(예: `android`·`web`·다른 값)을 적은 뒤 그 고침의 `review` 를
+  `done` 으로 바꾸고, Android 값이 틀렸으면 `place-fix` 로 새 고침을 더한다.
+  `tests/test_places_review.py` 가 판정표를 `fixes.csv`·산출물과 대조한다
 
 #### Android 앱 고침 흡수 (`place_tools/android.py`, 8단계)
 
@@ -114,7 +119,7 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 
 | 대상 | 판정 |
 |---|---|
-| 플래너 장소 좌표 1,207행 | was 가 정본 값과 같으면 accepted. 웹이 이미 고친 곳(seeded 웹 고침 위, 85곳)도 Android 값(사용자 결정). 그중 두 값이 1km 넘게 떨어진 55곳은 `review=needed` |
+| 플래너 장소 좌표 1,207행 | was 가 정본 값과 같으면 accepted. 웹이 이미 고친 곳(seeded 웹 고침 위, 85곳)도 Android 값(사용자 결정). 그중 두 값이 1km 넘게 떨어진 55곳은 `review=needed`(판정표 `places/review/coord-over-1km.csv`, `verdict` 빈칸) |
 | was 가 다른 1행(김유신장군묘) | 정본 값이 웹 고침 하나로 Android 의 was 에서 바뀐 것이라 was 를 지금 값으로 다시 잡아 accepted(354m) |
 | 불변식을 어기는 고침 | rejected(한국 좌표 범위 밖, 다른 권역 면 안). 하동 송림공원 1곳은 권역 면 경계 오차라 `allow/region-shapes.csv` 에 넣었다 |
 | 테마 사본 `course/places.json` 79행 | 78행은 같은 id 플래너 고침의 사본이라 superseded, kdx10 1행은 테마 층 소유 행이라 rejected(9단계 웹 테마 파일에 직접) |
