@@ -469,7 +469,7 @@ def judge_text(inp, by, text, merges_keep):
                     d["apply"] = (pid, field, dict(f["was"]), dict(f["set"]))
                     if field == "name" and r["nameEnSource"] == "official":
                         d["note"] = ("앱이 고른 영어 이름. nameEnSource 는 official 그대로 둔다(analytics "
-                                     "English 열에 나간다). 출처 표기를 app 으로 바꿀지는 사람이 정한다")
+                                     "English 열에 웹과 같게 나간다. 사용자 결정 2026-12-03)")
         elif fl == "planner/place-aliases.json":
             drop, keep = next(iter(f["set"].items()))
             d["target"] = drop

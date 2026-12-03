@@ -123,7 +123,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `yt` | bool | 영상 장소 표식 |
 | `signgu` | string | 5자리 시군구 코드 또는 `""` |
 | `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다). 상위 시설 이름이 잘못 붙어 있던 7곳 13개는 고침으로 비웠다(null, 사용자 결정 2026-12-03) |
-| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 이 17곳을 English 에 둘지(출처 표기를 `app` 으로 바꿀지)는 사람이 정할 일로 보류돼 있다 |
+| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 사용자 결정(2026-12-03): 이 17곳의 앱 이름을 웹과 같게 analytics English 에도 쓰고, 출처 표기는 `official` 그대로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 그 장소가 아니라 상위 시설의 이름이었으므로, 앱 이름이 그 잘못된 영어 이름을 대신한다 |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
 | `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |
 | `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
@@ -149,7 +149,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
-| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 나간다 — 둘지는 보류된 사용자 결정이다 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 웹과 같게 나간다(사용자 결정 2026-12-03). 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그래서 상위 시설의 영어 이름 대신 그 장소의 이름이 나간다 |
 | `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의

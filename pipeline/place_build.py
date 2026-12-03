@@ -183,7 +183,7 @@ def build(inp):
     # 사람이 고친 영어 이름(fixes.csv field=name 의 en, history 포함)은 analytics English 에 쓴다(1단계와 같게,
     # 사용자 결정 2026-12-03). 지금 en 이 그 고침 값일 때만이다. 앱이 만든 고침은 여기에 세지 않는다 — 그래서
     # nameEnSource=app 장소의 앱 이름은 나가지 않지만, official 장소의 en 을 Android 가 바꾼 17곳은 official 이라
-    # 나간다(둘지는 보류된 사용자 결정, project.py 머리 주석)
+    # 웹과 같게 나간다(사용자 결정 2026-12-03, project.py 머리 주석)
     human_en = human_en_names(inp["fixes"])
     for r in rows:
         r["catFinal"] = r["cat"]

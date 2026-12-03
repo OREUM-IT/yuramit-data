@@ -21,7 +21,9 @@ place_aliases.csv(BOM, LF), place_signgu.json, place_tombstones.csv(BOM, LF).
 2026-12-03). 앱(Android)이 만든 고침은 사람이 고친 이름으로 세지 않으므로 nameEnSource=app 장소의 앱 이름은
 나가지 않는다. 다만 nameEnSource 는 고침이 en 을 바꿔도 그대로라, official 장소의 en 을 Android 글자 고침이
 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은
-앱이 고른 영어 이름이 English 열에 나간다. 이 17곳을 둘지는 사람이 정할 일로 보류돼 있다.
+앱이 고른 영어 이름이 English 열에 나간다. 사용자 결정(2026-12-03)대로 이 17곳은 웹과 같게 앱 이름을 쓴다 —
+공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그 이름이 상위 시설의 잘못된
+공식 영어 이름을 대신한다.
 """
 import csv
 import io

@@ -7,7 +7,9 @@ English = 공식 영어 이름(nameEnSource=official) 또는 사람이 고친 �
 seeded·accepted·history). 둘 다 아니면 한국어 이름. 1단계(analytics PR #31) 표와 같은 규칙이다.
 앱이 만든 고침(source 가 'android …')은 사람이 고친 이름으로 세지 않아 nameEnSource=app 장소의 앱 이름은
 나가지 않는다. nameEnSource 는 고침이 en 을 바꿔도 그대로라, official 장소의 en 을 Android 글자 고침이 바꾼
-17곳은 앱이 고른 영어 이름이 English 에 나간다(둘지는 보류된 사용자 결정. 아래 시험이 그 목록을 고정한다).
+17곳은 앱이 고른 영어 이름이 English 에 나간다. 사용자 결정(2026-12-03)대로 웹과 같게 쓰며, 공식 중일 이름을 비운
+7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그 이름이 상위 시설의 잘못된 공식 영어 이름을 대신한다.
+아래 시험이 그 17곳 목록을 고정한다.
 """
 import copy
 import csv
@@ -85,9 +87,9 @@ class AnalyticsEnglishTest(unittest.TestCase):
             self.assertEqual(self.tour[r["id"]]["English"], r["ko"], r["id"])
 
     def test_android_names_on_official_rows_are_listed(self):
-        """[보류된 결정] nameEnSource 는 고침이 en 을 바꿔도 그대로다. official 장소의 en 을 Android 글자 고침이
-        바꾼 곳은 앱이 고른 영어 이름이 English 에 나간다. 문서(docs/contract.md nameEnSource 행 등)가 적은
-        17곳이 그 전부다. 사람이 정해 바뀌면 이 목록과 문서를 같이 고친다."""
+        """[사용자 결정 2026-12-03] nameEnSource 는 고침이 en 을 바꿔도 그대로다. official 장소의 en 을 Android 글자
+        고침이 바꾼 곳은 앱이 고른 영어 이름이 웹과 같게 English 에 나간다. 문서(docs/contract.md nameEnSource 행
+        등)가 적은 17곳이 그 전부다. 이 목록이 바뀌면(새 고침 등) 문서를 같이 고친다."""
         android_en = {f["id"]: f["set"]["en"] for f in self.inp["fixes"]
                       if f["field"] == "name" and "en" in (f["set"] or {})
                       and place_build.app_made(f) and f["status"] in ("seeded", "accepted")}
