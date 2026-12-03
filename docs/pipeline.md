@@ -67,9 +67,9 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 같은 장소 합치기 | `make place-merge KEEP=<id> DROP=<id> REASON="…"` → `make places` |
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` (공식 중일 이름 비우기: `FIELD=name SET='{"nameZh":null}'`) |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
-| Android 앱 고침 흡수(8단계, 한 번) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` |
-| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> REF=<커밋>` |
-| 시작값 다시 뜨기 | `make place-seed WEB=<전체 이력 클론> REF=<sha> POC=<PoC 클론>` (사람이 고친 것이 덮인다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
+| Android 앱 고침 흡수(8단계, 한 번 — 2026-12-03 에 끝났다. 재현용으로만 둔다) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` (`fixes.csv` 에 Android 고침이 있으면 멈춘다. 재현 절차는 아래 'Android 앱 고침 흡수') |
+| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> [REF=<커밋>]` (기본 REF 는 시작값 커밋 868ae22. 합친 까닭을 웹 `scripts/data/same-places.csv` 에서 읽는데, 웹이 11단계에서 그 표를 지우면 그 뒤 커밋으로는 까닭이 비어 틀린 차이가 난다) |
+| 시작값 다시 뜨기(4단계, 끝났다) | `make place-seed WEB=<전체 이력 클론> REF=<sha> FORCE=1 [POC=<PoC 클론>]` (사람이 고친 것이 덮인다. `FORCE=1` 이 없으면 멈추고, 있어도 `places/` 가 시작값 뒤에 고쳐졌으면 — `seed.json` 의 `inputsSha` 가 지금과 다르면, 8단계 흡수 뒤 지금이 그렇다 — 웹을 읽기 전에 멈춘다. 정말 처음부터 다시 뜨려면 `places/master.csv` 를 먼저 지운다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
 - **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
 - 뺀 장소는 묘비 행(`status=removed`, 사유·날짜)으로 남긴다. 되살리기는
