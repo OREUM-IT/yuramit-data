@@ -91,6 +91,7 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 | `courses.json` | 영상 IP 코스 5개와 장소 순서 | 코스 화면 |
 
 일정 시각 계산(`POST /v1/itinerary`)은 산출물이 아니라 요청마다 도는 계산이다 — `api/schedule.py`.
+외부 데이터 출처 표기(`GET /v1/attribution`)는 이미지에 함께 구운 `NOTICE`·`LICENSES/` 를 읽어 준다.
 | `recommend/data/derived/calc2.json` | 사용자 유형×테마 추천 순위 | 추천 API |
 
 검증 리포트는 `reports/` 에 마크다운으로 쌓인다.
@@ -189,6 +190,11 @@ Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)�
   이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)
 - 같은 좌표를 다시 배포하는 소비자(웹 `yuramit-frontend` 등)도 같은 사실을 담은 `NOTICE` 를 두고 이
   레포의 `NOTICE`·`LICENSES/` 를 가리키거나 두 전문을 함께 둔다
+- data API 는 같은 표기를 `GET /v1/attribution` 으로 준다: 표기 한 줄 `© Overture Maps Foundation`, 두
+  라이선스의 SPDX id·URL, 해당하는 데이터(`/v1/places` 좌표 중 지금 좌표가 Overture 를 근거로 쓴 고침인
+  active 장소 — 고침 1,192행 = 점 좌표 그대로 693 + 대조만 한 499), `NOTICE` 전문. 라이선스 전문은
+  `GET /v1/attribution/licenses/{spdx}` 다. 이미지(Dockerfile)가 `NOTICE`·`LICENSES/` 를 싣는다
+  (`docs/contract.md` 'GET /v1/attribution')
 - 새 Overture 릴리스나 다른 테마를 근거로 쓰면 `NOTICE` 의 릴리스·수와 이 절을 함께 고친다
 
 ## 문서

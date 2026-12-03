@@ -75,6 +75,10 @@ jobs:
               code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/v1/itinerary \
                 -H 'Content-Type: application/json' -d '{"placeIds":["nax40"]}')
               [ "$code" = 410 ] || { echo "nax40 이 410 이 아니라 $code"; docker rm -f smoke; exit 1; }
+              # 이미지에 NOTICE·LICENSES/ 가 들었는지(Overture 출처 표기). 없어도 API 는 뜨므로 여기서 막는다
+              curl -fsS http://127.0.0.1:8000/v1/attribution | python3 -c 'import json, sys; d = json.load(sys.stdin); assert d["notice"] and d["sources"] and all(l["text"] for s in d["sources"] for l in s["licenses"])' \
+                || { echo "이미지에 NOTICE·LICENSES/ 가 없다"; docker rm -f smoke; exit 1; }
+              curl -fsS http://127.0.0.1:8000/v1/attribution/licenses/CDLA-Permissive-2.0 > /dev/null
               docker rm -f smoke
               exit 0
             fi

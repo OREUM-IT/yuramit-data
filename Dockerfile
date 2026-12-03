@@ -10,6 +10,10 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 COPY api/ ./api/
 COPY data/derived/ ./data/derived/
 COPY recommend/data/derived/ ./recommend/data/derived/
+# 장소 좌표에 섞인 Overture Maps 좌표의 출처 표기와 라이선스 전문. /v1/attribution 이 기동 때 읽어 그대로 준다
+# (CDLA-Permissive-2.0 2.1항: 데이터를 공유할 때 라이선스 전문을 함께 제공한다). .dockerignore 에서 빼지 않는다
+COPY NOTICE ./NOTICE
+COPY LICENSES/ ./LICENSES/
 
 EXPOSE 8000
 USER nobody

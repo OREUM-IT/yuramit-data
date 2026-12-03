@@ -13,3 +13,4 @@ recommend/data/raw/
 data/derived/web/
 data/derived/analytics/
 places/
+# NOTICE 와 LICENSES/ 는 빼지 않는다 — 이미지에 들어가 /v1/attribution 이 읽는다(Overture 출처 표기)

@@ -40,7 +40,8 @@ What changed
   sheets under places/review/ listed above repeat the same values next to the
   earlier coordinates so that people can check them. Consumers of
   this repository (yuramit-frontend, yuramit-analytics, the data API) copy or
-  serve those outputs. The counts are also recorded in
+  serve those outputs. The data API also serves this notice and the license
+  texts (GET /v1/attribution). The counts are also recorded in
   data/derived/places.manifest.json under externalSources.overture.
 
 License
@@ -76,4 +77,4 @@ Overture 장소를 근거로 썼다: 693행은 Overture 장소 점 좌표를 그
 라이선스는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)과, Foursquare 에서 온 레코드에
 붙는 Apache-2.0(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare 에서
 왔는지 기록하지 않았으므로 둘 다 적는다. 전문은 LICENSES/ 에 있다. OpenStreetMap 데이터가 없어
-ODbL 은 해당하지 않는다.
+ODbL 은 해당하지 않는다. data API 는 이 표기와 라이선스 전문을 GET /v1/attribution 으로 준다.

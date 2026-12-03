@@ -7,6 +7,7 @@
 unittest 가 아니다(파일 이름이 test_ 로 시작하지 않는다). fastapi 가 있어야 돈다.
 장소 정본 검사(설계 '배포' 불변식): /v1/places 수 == manifest active, 합친 옛 id(nax701)는
 남긴 장소(kdx26)로 풀려 200, 추가 장소(ctm) id 200, 뺀 장소(nax40) 410.
+출처 표기: /v1/attribution 이 Overture 표기·라이선스 두 개·NOTICE 전문을 주고, 라이선스 전문이 200 이다.
 """
 import json
 import os
@@ -21,7 +22,11 @@ CTM_ID = "ctm01279793"      # 사비나미술관, 추가 장소. 체류시간이
 
 def main():
     with open(os.path.join(ROOT, "data", "derived", "places.manifest.json"), encoding="utf-8") as f:
-        active = json.load(f)["counts"]["active"]
+        manifest = json.load(f)
+    active = manifest["counts"]["active"]
+    overture = manifest["externalSources"]["overture"]
+    with open(os.path.join(ROOT, "NOTICE"), encoding="utf-8") as f:
+        notice = f.read()
     with TestClient(app) as c:
         assert c.get("/health").json()["status"] == "ok"
         assert c.get("/v1/tfi").status_code == 200
@@ -48,6 +53,17 @@ def main():
         assert gone.status_code == 410, gone.text
         assert gone.json()["detail"]["removed"][0]["reason"]
         assert c.post("/v1/itinerary", json={"placeIds": ["nope1"]}).status_code == 404
+        # 출처 표기(Overture): 표기 한 줄·라이선스 두 개·적용 범위 수·NOTICE 전문, 라이선스 전문
+        attr = c.get("/v1/attribution").json()
+        assert attr["notice"] == notice
+        (src,) = attr["sources"]
+        assert src["attribution"] == "© Overture Maps Foundation" and src["attribution"] in notice
+        assert [l["spdx"] for l in src["licenses"]] == ["CDLA-Permissive-2.0", "Apache-2.0"]
+        assert src["covers"]["fixes"] == sum(overture["releases"].values()), src["covers"]
+        assert src["covers"]["pointCoords"] == sum(overture["pointCoords"].values()), src["covers"]
+        for l in src["licenses"]:
+            assert c.get(l["text"]).status_code == 200, l
+        assert c.get("/health").json()["loaded"]["notice"]
     print("기동 검증 통과")
 
 

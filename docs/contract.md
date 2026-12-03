@@ -183,6 +183,51 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 - `region` 이 `null` 인 장소가 있을 수 있다. `nation` 블록에서 `locKo` 가
   빠진 경우다. 적재 전에 확인한다
 
+## GET /v1/attribution — 외부 데이터 출처 표기
+
+`/v1/places` 의 좌표 일부는 Overture Maps places 테마의 좌표다(README '외부 데이터 출처 표기', 레포 루트
+`NOTICE`). 이 데이터를 화면에 보여 주거나 다시 배포하는 쪽(백엔드·웹·앱)은 여기의 표기를 함께 보여 준다.
+산출물이 아니라 기동 때 이미지의 `NOTICE`·`LICENSES/` 와 `places.manifest.json` 을 읽어 만든 응답이다.
+
+```json
+{
+ "sources": [
+  {"id": "overture", "name": "Overture Maps Foundation",
+   "attribution": "© Overture Maps Foundation", "url": "https://overturemaps.org",
+   "theme": "places", "releases": ["2026-09-23.1"],
+   "licenses": [
+    {"spdx": "CDLA-Permissive-2.0", "name": "Community Data License Agreement - Permissive, Version 2.0",
+     "url": "https://cdla.dev/permissive-2-0/", "appliesTo": "Overture Maps places theme",
+     "text": "/v1/attribution/licenses/CDLA-Permissive-2.0"},
+    {"spdx": "Apache-2.0", "name": "Apache License, Version 2.0",
+     "url": "https://www.apache.org/licenses/LICENSE-2.0",
+     "appliesTo": "places theme records sourced from Foursquare (since 2025-09)",
+     "text": "/v1/attribution/licenses/Apache-2.0"}],
+   "covers": {"data": "/v1/places", "fields": ["lat", "lng"], "description": "…",
+              "fixes": 1192, "pointCoords": 693, "checkedOnly": 499}}
+ ],
+ "notice": "yuramit-data\nThird-party data notice\n…"
+}
+```
+
+| 필드 | 설명 |
+|---|---|
+| `sources[].attribution` | 화면에 그대로 보여 줄 표기 한 줄 |
+| `sources[].licenses[]` | SPDX id·이름·URL·적용 대상. 어느 좌표가 Foursquare 레코드에서 왔는지 기록하지 않았으므로 둘 다 적는다(NOTICE). `text` 는 전문 경로이고, 서버에 전문이 없으면 `null` |
+| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다 |
+| `notice` | 레포 루트 `NOTICE` 전문(영어 본문 + 한국어 요약) |
+
+`GET /v1/attribution/licenses/{spdx}` 는 `LICENSES/<spdx>.txt` 원문을 `text/plain` 으로 준다(없는 id 는 404).
+CDLA-Permissive-2.0 은 데이터를 공유할 때 라이선스 전문을 함께 제공하라고 요구한다(2.1항).
+
+### 주의
+
+- Overture 를 근거로 쓴 적용 고침이 없으면 `sources` 는 `[]` 다. 새 Overture 릴리스를 쓰면 `releases` 와 수가
+  manifest 를 따라 바뀐다(NOTICE·README 도 함께 고친다)
+- 이미지(Dockerfile)가 `NOTICE` 와 `LICENSES/` 를 싣는다. 개발 환경에서 파일이 없으면 기동은 되고 `notice`·
+  `text` 가 `null`, 전문은 503 이다. `/health` 의 `loaded.notice`·`loaded.licenses` 로 확인하고, 배포 전
+  `cd.yml` '이미지 기동 검증' 이 이미지에서 두 글이 실렸는지 본다
+
 ## datalab.json — 지역×테마 강도 (TFI)
 
 ```json
