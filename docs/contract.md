@@ -98,7 +98,7 @@ v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 �
 | `stayMin` | int \| null | 권장 체류시간(분) |
 | `hours` | string \| null | 운영시간. 자유 형식 문자열이라 파싱하지 말 것 |
 | `youtubeId` | string \| null | 연결된 영상 ID. 없으면 영상 없는 장소 |
-| `sourceKo` / `sourceEn` | string \| null | 좌표 근거 |
+| `sourceKo` / `sourceEn` | string \| null | 좌표 근거. 웹·앱 장소 시트의 「좌표 기준」 줄이다(`places/details.jsonl` 의 `src`). ` · ` 로 이은 조각으로, 앞은 장소가 들어온 명단(예: `국가유산 보물 소재지(보물 1건)`), 끝은 지금 좌표를 얻은 방법(`주소 기준 좌표` · `위키백과 좌표` · `대략 위치` 등)이다. 좌표를 고치면 이 글도 같이 고친다. 8단계 Android 좌표가 지금 좌표인 active 1,202곳은 끝 조각이 그 고침의 출처·정밀도 문구다: Overture 장소 점 그대로면 `Overture 장소 좌표` / `Overture Maps place coordinates`(대략 위치면 `Overture 장소 기준 대략 위치` / `Approximate location from an Overture Maps place`), 그 밖은 `앱 점검 좌표` / `App-checked coordinates`(대략 위치면 `앱 점검 기준 대략 위치` / `App-checked approximate location`). Android 좌표를 받은 나머지 5곳은 Android 글자 고침이 쓴 근거 글이다. `sourceEn` 이 null 이면 웹은 외국어 화면에 `sourceKo` 조각 중 번역표(`sources.json`)에 있는 것만 옮겨 보인다 |
 | `descKo` / `descEn` | string \| null | 장소 상세 설명. 한국어는 전부, 영어는 일부만 |
 | `imageUrl` / `imageCredit` | string \| null | 대표 사진과 출처. 183곳만 있다 |
 | `kakaoUrl` | string \| null | 카카오맵 장소 페이지. active 1,931곳 |

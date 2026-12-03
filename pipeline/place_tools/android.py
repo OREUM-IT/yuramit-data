@@ -28,6 +28,10 @@
     고친 점을 반경으로 둔다는 문장. 근거 글의 다른 '대략' 은 대개 고치기 전 좌표를 설명하는 말이라 보지 않는다
   - Overture: 고친 점이 Overture 장소 점 그대로인 고침(자동 확인 '제안점 0m', 근거에 적힌 Overture 점 좌표와
     같은 값)은 source 에 'overture <릴리스> point', 그 밖에 Overture 와 대조한 고침은 'overture <릴리스>'
+  - 좌표 근거(details src = places.json sourceKo·sourceEn, 웹 시트의 「좌표 기준」): 웹이 좌표를 고칠 때 src 의
+    좌표 근거 조각을 새 근거로 바꿔 쓴 것처럼, Android 좌표를 받은 장소는 근거 조각을 고침의 출처(Overture 점
+    그대로인가)·정밀도로 정한 짧은 문구(COORD_BASIS)로 바꾸고 앞의 명단 조각은 둔다. Android 글자 고침이 src 를
+    직접 고친 곳(그 글이 새 좌표의 근거다)은 그대로 둔다
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
     앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
@@ -235,6 +239,43 @@ def overture_point(f):
                 and "overture" in why[max(0, m.start() - 60):m.start()].lower()):
             return True
     return False
+
+
+# ── 좌표 근거 (details src) ───────────────────────────────────────────────
+# 웹 시트 「좌표 기준」 줄의 글(places.json sourceKo·sourceEn). 웹은 좌표를 고칠 때 src 의 좌표 근거 조각을
+# 「위키백과 좌표」 같은 새 근거로 바꿔 썼다(앞의 명단 조각은 두었다). Android 좌표를 받은 장소도 그렇게 한다.
+# 근거는 고침의 구조화된 값(Overture 점 그대로인가 · precision)으로만 정한다 — Android 근거 원문은 쓰지 않는다.
+# (Overture 점 그대로인가, precision) → (한국어, 영어)
+COORD_BASIS = {
+    (True, "exact"): ("Overture 장소 좌표", "Overture Maps place coordinates"),
+    (True, "approx"): ("Overture 장소 기준 대략 위치",
+                       "Approximate location from an Overture Maps place"),
+    (False, "exact"): ("앱 점검 좌표", "App-checked coordinates"),
+    (False, "approx"): ("앱 점검 기준 대략 위치", "App-checked approximate location"),
+}
+# 좌표 근거 조각(바꿔 쓸 것). 그 밖의 조각은 장소가 들어온 명단이라 둔다(「국가유산 보물 소재지(보물 1건)」 등)
+BASIS_KO = re.compile(r"좌표|위치|지오코딩|기준")
+BASIS_EN = re.compile(r"Address-based|[Gg]eocod|[Cc]oordinates|[Aa]pproximate|\b[Ii]nside\b|\(verify\)")
+
+
+def _non_basis(text, basis):
+    """' · ' 조각(조각 안의 '; ' 부분까지) 중 좌표 근거가 아닌 것."""
+    out = []
+    for seg in (text or "").split(" · "):
+        parts = [p for p in seg.split("; ") if p.strip() and not basis.search(p)]
+        if parts:
+            out.append("; ".join(parts))
+    return out
+
+
+def coord_basis_src(src, point, precision):
+    """Android 좌표를 받은 장소의 새 src. 좌표 근거 조각을 COORD_BASIS 문구로 바꾸고 명단 조각은 둔다.
+    영어가 없던 곳도 영어를 적는다(웹은 영어가 없으면 한국어 조각을 번역표로 옮기는데, 새 문구는 그 표에 없다)."""
+    ko, en = COORD_BASIS[(bool(point), precision)]
+    src = dict(src or {})
+    src["ko"] = " · ".join(_non_basis(src.get("ko"), BASIS_KO) + [ko])
+    src["en"] = " · ".join(_non_basis(src.get("en"), BASIS_EN) + [en])
+    return src
 
 
 def app_name_fix(f, merges_keep):
@@ -753,6 +794,23 @@ def plan(inp, coord, text, commit, date):
             d["fixId"] = str(n)
             d["note"] = d["note"].replace("fixId 의 고침으로", f"fix {n} 으로")
 
+    # 7) 좌표 근거(details src). 지금 좌표가 이 흡수의 Android 좌표 고침인 active 장소는 src 의 좌표 근거 조각을
+    #    그 고침의 출처·정밀도 문구(COORD_BASIS)로 바꾼다. Android 글자 고침이 src 를 고친 곳(3)은 그 글이 새
+    #    좌표의 근거라 둔다
+    coord_fix = {d["fixId"]: d for _, f, d in cj if f["file"] in PLANNER and d["decision"] == "accepted"}
+    src_fixed = {d["detail"][0][0] for _, f, d in tj
+                 if "detail" in d and list(d["detail"][0][1:]) == ["src"]}
+    basis = []
+    for r in rows2:
+        if r["status"] != "active" or r["coordSource"] not in coord_fix or r["id"] in src_fixed:
+            continue
+        d = coord_fix[r["coordSource"]]
+        old = cur["details"].get(r["id"]) or {}
+        new = coord_basis_src(old.get("src"), d.get("overturePoint"), d["precision"])
+        if new != old.get("src"):
+            cur["details"][r["id"]] = {**old, "src": new}
+            basis.append(r["id"])
+
     # 수기 표(places/manual) 중 흡수 전에는 위치로 기존 장소에 붙던 행이, Android 가 그 장소를
     # 옮겨 '신규' 로 보이면 placeId 핀을 단다(다시 돌려도 새 id 가 생기지 않게. 4단계 보물 표와 같은 방법)
     manual = pin_manual(inp, rows, rows2, cities)
@@ -762,7 +820,7 @@ def plan(inp, coord, text, commit, date):
            "coordDuplicates": dups, "pickcity": pick_allow, "regionShapes": region_allow,
            "coord": cj, "text": tj, "newDupGroups": new_groups, "unresolvedDups": unresolved,
            "aliasesAdded": list(aliases.items()), "skipped": skipped, "beyondApp": beyond,
-           "commit": commit}
+           "coordBasis": basis, "srcByText": sorted(src_fixed), "commit": commit}
     return out
 
 
@@ -941,6 +999,8 @@ def main(argv=None):
         print(f"  글자 {k[0]:<6} {k[1]:<12} {v}")
     print(f"  review=needed {sum(1 for _, f, d in out['coord'] if d['review'] == 'needed')} · "
           f"병합 {len(out['aliasesAdded'])}쌍 · 새 같은 좌표 묶음 {len(out['newDupGroups'])}")
+    print(f"  좌표 근거(src) 바꿈 {len(out['coordBasis'])}곳 · 글자 고침이 src 를 고쳐 둔 곳 "
+          f"{len(out['srcByText'])}곳")
     if out["unresolvedDups"]:
         sys.exit("사람이 보지 않은 같은 좌표 묶음이 생긴다(DUP_ALLOW 에 넣거나 고침을 거절):\n  " +
                  "\n  ".join(" · ".join(sorted(g)) for g in out["unresolvedDups"]))

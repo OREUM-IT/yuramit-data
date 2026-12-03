@@ -13,6 +13,8 @@ Android 레포(private)는 CI 에 없다. 그래서 흡수 결과(places/fixes.c
     잘못 붙은 공식 중일 이름 13개는 사용자 결정(2026-12-03)대로 고침(field=name, null)으로 비웠고, 앱
     이름 26행은 웹 번역 층에 흡수(translations)라 10단계가 Android 에서 지운다
   - precision 은 고친 점의 정밀도이고, Overture 점 좌표를 그대로 쓴 고침은 source 에 point 로 구분된다
+  - Android 좌표를 받은 장소의 좌표 근거(src = sourceKo·sourceEn)는 그 고침의 출처·정밀도를 말한다(글자 고침이
+    src 를 직접 고친 5곳은 그 글 그대로)
   - 결과는 입력·date 로만 정해진다(오늘 날짜를 읽지 않는다)
 """
 import copy
@@ -249,6 +251,45 @@ class AbsorbedResultTest(unittest.TestCase):
                  if f["source"].startswith("android ") or f["decidedBy"] == "merge/android"}
         self.assertEqual(dates, {"2026-12-03"})
 
+    def test_coord_basis_follows_the_android_fix(self):
+        """웹 시트 「좌표 기준」(places.json sourceKo·sourceEn)이 지금 좌표를 얻은 방법을 말한다. Android 좌표가
+        지금 좌표인 active 1,207곳 중 1,202곳은 끝 조각이 고침의 출처·정밀도 문구(COORD_BASIS)이고, 앞 조각에
+        옛 좌표 근거(주소 기준 좌표·지오코딩·대략 위치 등)가 남지 않았다. 나머지 5곳은 Android 글자 고침이 src 를
+        직접 고친 곳이라 그 글 그대로다."""
+        fx = {f["fixId"]: f for f in self.inp["fixes"]}
+        by_text = {r["target"].split("/")[0] for r in self.text
+                   if r["decision"] == "details" and r["target"].endswith("/src")}
+        self.assertEqual(len(by_text), 5)
+        with open(os.path.join(pm.DERIVED, "places.json"), encoding="utf-8") as fh:
+            out = {p["id"]: p for p in json.load(fh)["places"]}
+        phrases_ko = {ko for ko, _ in android.COORD_BASIS.values()}
+        phrases_en = {en for _, en in android.COORD_BASIS.values()}
+        seen = changed = 0
+        for r in self.rows:
+            f = fx.get(r["coordSource"])
+            if r["status"] != "active" or f is None or not f["source"].startswith("android "):
+                continue
+            seen += 1
+            p = out[r["id"]]
+            ko_parts, en_parts = p["sourceKo"].split(" · "), (p["sourceEn"] or "").split(" · ")
+            if r["id"] in by_text:
+                self.assertNotIn(ko_parts[-1], phrases_ko, r["id"])
+                continue
+            point = f["source"].endswith(f"overture {android.OVERTURE_RELEASE} point")
+            ko, en = android.COORD_BASIS[(point, f["precision"])]
+            self.assertEqual((ko_parts[-1], en_parts[-1]), (ko, en), r["id"])
+            self.assertFalse([s for s in ko_parts[:-1] if android.BASIS_KO.search(s)], p["sourceKo"])
+            self.assertFalse([s for s in en_parts[:-1] if android.BASIS_EN.search(s)], p["sourceEn"])
+            changed += 1
+        self.assertEqual((seen, changed), (1207, 1202))
+        # 웹 고침이 지금 좌표인 곳의 좌표 기준은 웹이 쓴 그대로다(새 문구가 없다)
+        for r in self.rows:
+            f = fx.get(r["coordSource"])
+            if r["status"] == "active" and f is not None and f["source"].startswith("web"):
+                p = out[r["id"]]
+                self.assertNotIn(p["sourceKo"].split(" · ")[-1], phrases_ko, r["id"])
+                self.assertNotIn((p["sourceEn"] or "").split(" · ")[-1], phrases_en, r["id"])
+
 
 class JudgeTest(unittest.TestCase):
     """판정 함수를 가짜 고침으로 본다(Android 레포 없이)."""
@@ -391,6 +432,66 @@ class JudgeTest(unittest.TestCase):
         rows = {r["id"]: r for r in place_build.build(android.applied(inp, out))}
         self.assertEqual((rows["rs186"]["nameZh"], rows["rs186"]["nameJa"]), (None, None))
         self.assertEqual(rows[other]["nameZh"], by[other]["nameZh"])
+
+    def test_coord_basis_src(self):
+        """좌표 근거 조각만 고침의 출처·정밀도 문구로 바꾸고 명단 조각은 둔다. 영어가 없던 곳도 영어를 적는다.
+        (지어낸 src. 앱 근거 글을 옮기지 않는다)"""
+        cases = [
+            ({"ko": "가상 명단(보기 2건) · 주소 기준 좌표 · 대략 위치"}, True, "exact",
+             {"ko": "가상 명단(보기 2건) · Overture 장소 좌표", "en": "Overture Maps place coordinates"}),
+            ({"ko": "가나군 다라면 마바리 구글 지오코딩", "en": "Google geocoding: 가나군 다라면 마바리"},
+             False, "approx",
+             {"ko": "앱 점검 기준 대략 위치", "en": "App-checked approximate location"}),
+            ({"ko": "가상시 관광 안내 · 사아동 12 지오코딩 확인", "en": "Imaginary city listing; geocoded"},
+             False, "exact",
+             {"ko": "가상시 관광 안내 · 앱 점검 좌표",
+              "en": "Imaginary city listing · App-checked coordinates"}),
+            ({"ko": "가상 순위(20대 · 30대 1위) · 위키백과 좌표",
+              "en": "Inside Imaginary Park, 1 Sample-ro · Coordinates corrected to public data (verify)"},
+             True, "approx",
+             {"ko": "가상 순위(20대 · 30대 1위) · Overture 장소 기준 대략 위치",
+              "en": "Approximate location from an Overture Maps place"}),
+            (None, False, "exact", {"ko": "앱 점검 좌표", "en": "App-checked coordinates"}),
+        ]
+        for src, point, precision, want in cases:
+            self.assertEqual(android.coord_basis_src(src, point, precision), want, src)
+        # approx 는 대략 위치라고 쓰고, Overture 점을 그대로 쓴 고침은 출처로 Overture 를 밝힌다
+        for (point, precision), (ko, en) in android.COORD_BASIS.items():
+            self.assertEqual("대략" in ko, precision == "approx", ko)
+            self.assertEqual("pproximate" in en, precision == "approx", en)
+            self.assertEqual("Overture" in ko and "Overture" in en, point, (ko, en))
+            self.assertTrue(android.BASIS_KO.search(ko) and android.BASIS_EN.search(en), (ko, en))
+        self.assertEqual(len(set(android.COORD_BASIS.values())), 4)
+
+    def test_plan_rewrites_coord_basis_unless_a_text_fix_set_it(self):
+        """흡수가 좌표를 바꾼 장소의 src(좌표 기준)를 고침의 출처·정밀도로 바꾼다. 같은 흡수의 글자 고침이 src 를
+        직접 고친 장소는 그 글을 둔다. 좌표를 받지 않은 장소의 src 는 그대로다."""
+        inp = copy.deepcopy(self.inp)
+        for f in inp["fixes"]:                  # 흡수 전처럼 보이게(한 번만 흡수 검사를 비킨다)
+            f["source"] = f["source"].replace("android ", "android-test ")
+        a, b, c = (self.by[pid] for pid in ("gjx5", "gjx6", "gjx7"))
+        cur = lambda r: {"lat": r["lat"], "lng": r["lng"]}
+        coord = [self.fake(a["id"], cur(a), {"lat": a["lat"] + 0.001, "lng": a["lng"]}),
+                 self.fake(b["id"], cur(b), {"lat": b["lat"] + 0.001, "lng": b["lng"]})]
+        old_b = inp["details"][b["id"]].get("src") or {}
+        text = [{"file": "planner/place-details.json", "path": [b["id"], "src"],
+                 "set": {"ko": "가상 매표소 기준 · 공개 자료 좌표", "en": "Imaginary ticket office"},
+                 "was": {"ko": old_b.get("ko"), "en": old_b.get("en")}}]
+        out = android.plan(inp, coord, text, "0000000", "1999-01-02")
+        det = out["details"]
+        self.assertEqual(det[a["id"]]["src"]["ko"].split(" · ")[-1], "앱 점검 좌표")
+        self.assertEqual(det[a["id"]]["src"]["en"].split(" · ")[-1], "App-checked coordinates")
+        self.assertEqual(det[b["id"]]["src"], text[0]["set"])
+        self.assertEqual(det[c["id"]], self.inp["details"][c["id"]])
+        self.assertEqual((out["coordBasis"], out["srcByText"]), ([a["id"]], [b["id"]]))
+        # 다른 상세 키와 그 순서는 그대로다(웹 place-details.json 바이트)
+        self.assertEqual(list(det[a["id"]]), list(self.inp["details"][a["id"]]))
+        self.assertEqual({k: v for k, v in det[a["id"]].items() if k != "src"},
+                         {k: v for k, v in self.inp["details"][a["id"]].items() if k != "src"})
+        # 정밀도가 approx 면 대략 위치라고 쓴다
+        coord[0]["why"] = "가상 설명 [좌표 찾기: 대략 170m 안]"
+        out = android.plan(copy.deepcopy(inp), coord[:1], [], "0000000", "1999-01-02")
+        self.assertEqual(out["details"][a["id"]]["src"]["ko"].split(" · ")[-1], "앱 점검 기준 대략 위치")
 
     def test_date_argument(self):
         self.assertEqual(android.iso_date("2026-12-03"), "2026-12-03")
