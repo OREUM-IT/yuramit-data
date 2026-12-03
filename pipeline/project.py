@@ -15,8 +15,10 @@
 
 analytics 파일은 1단계(PR #31) 형식 그대로다: tour-places.csv 17열(UTF-8 BOM, CRLF),
 place_aliases.csv(BOM, LF), place_signgu.json, place_tombstones.csv(BOM, LF).
-사용자 결정: 카테고리는 catFinal(웹과 같음), 中文·日本語·English 열은 공식 이름만 둔다
-(앱 번역 이름은 웹 번역 파일에만 있다).
+사용자 결정: 카테고리는 catFinal(웹과 같음), 中文·日本語 열은 공식 이름만 둔다(앱 번역 이름은 웹 번역
+파일에만 있다). English 열은 1단계와 같게 공식 영어 이름(nameEnSource=official)이나 사람이 고친 영어 이름
+(fixes.csv field=name 의 en, place_build.human_en_names)을 쓰고, 둘 다 아니면 한국어 이름을 쓴다(사용자 결정
+2026-12-03). 앱이 만든 영어 이름(nameEnSource=app, Android 고침이 고른 이름)은 이 규칙으로 더하지 않는다.
 """
 import csv
 import io
@@ -212,7 +214,7 @@ def analytics(rows, details):
     tour = []
     for r in ordered:
         d = details.get(r["id"], {})
-        official_en = r["en"] if r["nameEnSource"] == "official" else r["ko"]
+        official_en = r["en"] if r["nameEnSource"] == "official" or r.get("nameEnFixed") else r["ko"]
         tour.append({
             "id": r["id"], "권역": macro[r["id"]], "지역": r["locKo"],
             "이름(한국어)": r["ko"], "English": official_en,

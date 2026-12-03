@@ -138,6 +138,22 @@ def apply_fixes(rows, fixes):
     return errors
 
 
+def app_made(fix):
+    """앱(Android)이 만든 고침인가 — source 의 한 부분(' · ' 로 나눈)이 'android <커밋> …' 이다."""
+    return any(part.split()[:1] == ["android"] for part in fix["source"].split(" · "))
+
+
+def human_en_names(fixes):
+    """{id: 사람이 고친 영어 이름}. field=name 이고 set 에 en 이 있는 seeded·accepted·history 고침 중
+    앱이 만든 것(app_made)을 빼고, 같은 id 는 fixId 가 큰 것(나중 것)을 쓴다."""
+    out = {}
+    for f in sorted(fixes, key=lambda f: f["fixId"]):
+        if (f["field"] == "name" and "en" in (f["set"] or {}) and not app_made(f)
+                and f["status"] in (*pm.APPLIED, "history")):
+            out[f["id"]] = f["set"]["en"]
+    return out
+
+
 def build(inp):
     """입력 → 행 목록(원장 순서). 실패하면 BuildError."""
     cat_fix = {r["id"]: r["catOfficial"] for r in inp["categories"]["places"] if r.get("apply")}
@@ -159,8 +175,12 @@ def build(inp):
     errors = apply_fixes(rows, inp["fixes"])
     if errors:
         raise BuildError("고침을 적용하지 못했습니다:\n  " + "\n  ".join(errors[:30]))
+    # 사람이 고친 영어 이름(fixes.csv field=name 의 en, history 포함)은 analytics English 에 쓴다(1단계와 같게,
+    # 사용자 결정 2026-12-03). 지금 en 이 그 고침 값일 때만이다. 앱이 만든 영어 이름은 넣지 않는다
+    human_en = human_en_names(inp["fixes"])
     for r in rows:
         r["catFinal"] = r["cat"]
+        r["nameEnFixed"] = r["id"] in human_en and r["en"] == human_en[r["id"]]
 
     # popRank: 별칭을 풀어 keep 에 최솟값으로. drop 행 자신은 자기 순위를 보관한다
     st = {r["id"]: r for r in rows}
