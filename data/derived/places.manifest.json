@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "c9da276b366ec215daf58cbf2203eb2bbee11e197cc5a03029ba1fd2e9c9ea85",
+  "inputsSha": "23d951db712278836fc460b342a9596dcc3921fb909e2845503870ccee40f908",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/mapping/cities.json",
-      "sha256": "5b6937972bf96d63076f1389b34d6970158ca3f56cdfc0b66fedb1c224c14342",
+      "sha256": "8371e08fca85486e14b5e2ff7b6689a9e37f3f6ff946a727810460f8c6290b35",
       "rows": 6
     },
     {
@@ -216,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-03T23:41:50+00:00"
+  "generatedAt": "2026-12-04T00:09:55+00:00"
 }

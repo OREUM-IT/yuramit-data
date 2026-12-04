@@ -145,7 +145,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | 파일 | 웹·analytics 자리 | 비고 |
 |---|---|---|
 | `web/planner/{places,added-places,place-details,signgu,place-aliases,place-ledger,place-tombstones}.json` | `src/features/planner/data/` | 통째로 같은 바이트 |
-| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴). `cities` 의 `lat`·`lng` 는 `data/mapping/cities.json` 의 도시 중심(그 도시 장소들의 평균점, 평균점이 바다이거나 다른 시군이면 시청·군청 — `docs/pipeline.md` '장소가 아닌 위치 레코드') |
+| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴). `cities` 의 `lat`·`lng` 는 `data/mapping/cities.json` 의 도시 중심(그 도시 장소들의 평균점, 평균점이 바다이거나 다른 시군이면 시청·군청. 예산은 사용자가 정한 예외로 군청 쪽이다 — `docs/pipeline.md` '장소가 아닌 위치 레코드') |
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |

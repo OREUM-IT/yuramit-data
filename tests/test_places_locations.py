@@ -10,7 +10,8 @@ deferred-12 189행. 12단계(사용자 결정 2026-12-03)는 그 행마다 판�
     번역표 addresses.en.json 36행만 target·keys 를 비운다: 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고
     주소를 바꾼 안내소 고침이 Overture 를 근거로 썼다. CLAUDE.md 1번대로 옮기지 않고 sheet·row 로만 찾는다
   - cities-accepted 3행(예산·신안·안산 도시 중심): set 이 data/mapping/cities.json 과 산출물 regions.core.json 의
-    좌표와 같다. 정본이 소유하는 레코드라 이 3행만 was·set 값을 적는다
+    좌표와 같다. 정본이 소유하는 레코드라 이 3행만 was·set 값을 적는다. 도시 중심 기준(장소 평균점, 바다·다른
+    시군이면 시청·군청)에서 신안·안산은 기준대로이고 예산은 사용자가 따로 정한 예외라고 문서가 적는다
   - web-12 652행: 웹이 소유하는 위치 레코드(D2)라 값은 웹이 받아 웹 파일에 둔다. 이 표는 값을 옮기지 않고
     거리·Overture 구분만 적는다(웹 값과 1km 넘게 다른 좌표 248행, 50km 넘는 안내소 14행)
   - history 1행: 웹 값이 이미 같아 10단계에서 Android 가 지운 고침
@@ -32,6 +33,10 @@ COLUMNS = ["sheet", "row", "file", "target", "name", "keys", "wasLat", "wasLng",
 VALUES = ("wasLat", "wasLng", "setLat", "setLng")
 DECISIONS = {"cities-accepted": 3, "web-12": 652, "history": 1}
 CITY_CENTERS = {"예산", "신안", "안산"}
+# 도시 중심 기준(장소 평균점, 평균점이 바다이거나 다른 시군이면 시청·군청)에서 각 도시의 자리.
+# 과천(8단계)은 평균점, 신안(평균점이 섬 사이 바다)·안산(평균점이 시화호 쪽)은 기준대로 시청·군청 쪽,
+# 예산은 평균점이 예산군 안 육지라 기준대로면 평균점이지만 사용자가 군청 쪽 값을 받기로 따로 정한 예외다
+CITY_CENTER_BASIS = {"과천": "mean", "신안": "rule", "안산": "rule", "예산": "exception"}
 # Android 고침이 새로 넣은 안내소 주소 글을 키로 쓰는 번역표. 이 표는 그 글을 옮기지 않는다(target·keys 빈칸)
 ADDRESS_TABLE = "translations/addresses.en.json"
 # 8단계 판정표와 그 미룬 판정
@@ -125,6 +130,42 @@ class AndroidLocationsSheetTest(unittest.TestCase):
             was = (float(r["wasLat"]), float(r["wasLng"]))
             self.assertNotEqual(was, (want["lat"], want["lng"]), name)
             self.assertEqual(int(r["distanceM"]), round(pm.meters(*was, want["lat"], want["lng"])), name)
+
+    def test_city_center_basis_is_documented(self):
+        """[D1] 도시 중심 기준에서 네 도시의 자리(CITY_CENTER_BASIS)가 값과 문서에 맞다. 과천은 지금 장소 평균점과
+        같고, 나머지 셋은 평균점이 아니다(시청·군청 쪽). 예산은 평균점 바로 곁 장소가 예산 장소(평균점이 예산 땅)라
+        기준대로면 평균점이므로, cities.json note · docs/pipeline.md · docs/contract.md 가 사용자가 정한 예외라고
+        적는지 본다 — 기준을 다시 적용하는 사람이 예산을 평균점으로 되돌리지 않게 한다."""
+        cities = read_json("data", "mapping", "cities.json")
+        places = [p for p in read_json("data", "derived", "places.json")["places"]
+                  if p["status"] == "active" and p.get("lat") is not None]
+
+        def city(p):
+            return p.get("pickCity") or p["region"]
+
+        for name, basis in CITY_CENTER_BASIS.items():
+            own = [p for p in places if city(p) == name]
+            mean = (sum(p["lat"] for p in own) / len(own), sum(p["lng"] for p in own) / len(own))
+            gap = pm.meters(*mean, cities["cities"][name]["lat"], cities["cities"][name]["lng"])
+            if basis == "mean":
+                self.assertLess(gap, 100, name)
+            else:
+                self.assertGreater(gap, 5000, name)
+            if basis == "exception":
+                nearest = min(places, key=lambda p: pm.meters(*mean, p["lat"], p["lng"]))
+                self.assertEqual(city(nearest), name, name)
+        note = cities["note"]
+        self.assertIn("신안", note)
+        self.assertIn("안산", note)
+        self.assertIn("예산(12단계)은 기준의 예외다", note)
+        with open(os.path.join(pm.ROOT, "docs", "pipeline.md"), encoding="utf-8") as fh:
+            pipeline = fh.read()
+        for name, basis in CITY_CENTER_BASIS.items():
+            row = re.search(rf"^\| {name}\((8|12)단계\) \|.*$", pipeline, re.M)
+            self.assertIsNotNone(row, name)
+            self.assertEqual("**예외**" in row.group(0), basis == "exception", name)
+        with open(os.path.join(pm.ROOT, "docs", "contract.md"), encoding="utf-8") as fh:
+            self.assertIn("예산은 사용자가 정한 예외", fh.read())
 
     def test_web_owned_rows_carry_no_values(self):
         """[D2] 웹 소유 레코드의 값은 웹 파일에 있다. 이 표는 정본 몫(도시 3곳)만 값을 적는다."""
