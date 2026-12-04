@@ -193,17 +193,22 @@ git reset -q && git checkout -- places data   # 되돌리기
   이동 거리 m. 새로 넣는 좌표와 글자 고침은 빈칸), `overture`(좌표 고침이 Overture 장소 점 그대로면 `point`,
   대조만 했으면 `compared`, 쓰지 않았으면 빈칸), `decision`, `verdict`(사람이 확인하면 적는다. 빈칸 = 아직 안 봄)
 - 값만 적고 Android 근거 글(why)은 옮기지 않는다(CLAUDE.md 1번). 값은 이 레포가 소유하는 도시 3행만
-  적는다. 웹 몫 행의 값은 12단계 웹 PR 이 웹 파일에 넣고 웹 NOTICE 에 출처를 적는다 — 그래서 이 레포의
-  Overture 범위에 새로 드는 것은 도시 3곳의 대조 좌표뿐이다(`NOTICE`)
+  적는다. 웹 몫 행의 값은 12단계 웹 PR 이 웹 파일에 넣고 웹 NOTICE 에 출처를 적는다 — 그래서 12단계로 이
+  레포의 Overture 범위에 새로 드는 값은 도시 3곳의 대조 좌표뿐이다(`NOTICE`. 8단계부터 있던 주소 글은 아래)
 - 번역표 `addresses.en.json` 36행(관광안내소의 새 주소에 영어 주소를 다는 고침)은 `target`·`keys` 를 비우고
-  `sheet`·`row` 로만 찾는다. 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고(36개 중 33개는 웹 공개 데이터에
-  없다), 주소를 바꾼 안내소 고침이 Overture 를 근거로 썼다. Overture 주소 원문은 옮기지 않으므로(CLAUDE.md 1번)
-  이 표에 적지 않는다. 그 글은 웹이 받아 웹 NOTICE 에 출처를 적는다(사용자 결정 2026-12-03)
+  `sheet`·`row` 로만 찾는다. 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고(36개 중 33개는 웹 공개 데이터와
+  이 레포의 다른 곳에 없다), 36행 모두 그 번역표 고침이나 같은 주소를 넣은 안내소 고침이 Overture 를 근거로 썼다.
+  주소를 Overture 에서 그대로 옮겼는지 공식 주소를 대조만 했는지 기록하지 않아 그 글 일부는 Overture 주소
+  원문일 수 있다. 그 글은 8단계 글자 판정표 `android-text-fixes.csv` 의 `target`·`keys` 에 이미 있다 — 위 재현이
+  그 판정표를 바이트까지 같게 만들므로 비우지 않고, `NOTICE` 가 그 칸을 Overture 범위로 적는다(README '외부 데이터
+  출처 표기'). 이 표는 그 글을 다시 옮기지 않는다. 웹은 그 글을 받아 웹 NOTICE 에 출처를 적는다(사용자 결정
+  2026-12-03)
 - 웹 몫 좌표 중 웹 값과 1km 넘게 다른 것은 248행이고, 그중 관광안내소가 50km 넘게 옮기는 것은 14행이다
   (`distanceM`). 사람 표본 확인 대상이다
 - 8단계 판정표 메모의 `places/locations.csv` 는 만들지 않았다. 장소가 아닌 위치 레코드는 웹이 계속 소유한다
 - `tests/test_places_locations.py` 가 본다: 미룬 행이 한 번씩(8단계 판정표와 같은 파일·대상·이름, 주소 키 행은
-  파일만), 주소 키 글이 어느 칸에도 없음, 판정 수 3·652·1, 도시 3행의 `set` = `cities.json` = `regions.core.json`,
+  파일만), 주소 키 글이 어느 칸에도 없음, 그 글이 추적 파일 중 8단계 글자 판정표 밖에 새로 나오지 않고 NOTICE·README
+  가 그 칸을 Overture 범위로 적음, 판정 수 3·652·1, 도시 3행의 `set` = `cities.json` = `regions.core.json`,
   아래 도시 중심 표의 기준·예외, 웹 몫 행에 값이 없음, NOTICE 의 도시 문구와 `/v1/attribution` 의 수
 
 **도시 중심(`cities.json` 의 `cities.<도시>.lat·lng`).** 기준은 그 도시 장소들의 평균점이다. 평균점이 바다이거나
