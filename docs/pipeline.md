@@ -13,7 +13,11 @@ pipeline/
 ├── place_tools/    ledger · seed · add · merge · fix · audit · android
 ├── places.py       (legacy) PoC .dc.html → data/cache/poc-places.json
 ├── courses.py      코스 원천 places/courses.jsonl → courses.json (장소는 id 로 정본에 잇는다)
+├── taxonomy.py     앱·TourAPI·데이터랩 분류를 한 축으로 잇는 매핑   ← 공용
+├── tourapi.py      TourAPI 공식 분류 조회 → categories.json · reports/reclassify.md
+├── popularity.py   데이터랩 인기관광지 순위 → popularity.json
 ├── datalab.py      데이터랩 CSV   → datalab.json
+├── staytime.py     데이터랩 체류시간 → staytime.json · reports/staytime.md
 └── verify.py       두 쪽을 맞대어 검증 (산출물 없음, 콘솔 출력)
 ```
 
