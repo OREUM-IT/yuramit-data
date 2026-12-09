@@ -23,7 +23,8 @@ place_aliases.csv(BOM, LF), place_signgu.json, place_tombstones.csv(BOM, LF).
 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은
 앱이 고른 영어 이름이 English 열에 나간다. 사용자 결정(2026-12-03)대로 이 17곳은 웹과 같게 앱 이름을 쓴다 —
 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그 이름이 상위 시설의 잘못된
-공식 영어 이름을 대신한다.
+공식 영어 이름을 대신한다. 그중 근거 글이 Overture 장소를 쓴 고침의 10곳(rs2·rs11·rs46·rs99·rs138·rs186·rs215·
+rs432·rs503·rs548)의 이름은 2026-12-09 에 공식 출처로 다시 확인했다(docs/pipeline.md '공식 출처 재확인').
 """
 import csv
 import io

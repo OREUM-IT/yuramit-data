@@ -63,8 +63,17 @@ What changed
   places/review/android-text-fixes.csv (72 cells) held Korean address text of
   tourist information centers that Android fixes whose evidence used Overture
   places had put in, some of which may be Overture address text; step 12
-  emptied those 72 cells (no other cell held such text), earlier commits of
-  this repository still contain the text, and this notice covers it there.
+  emptied those 72 cells (no other cell held such text). Also, from the
+  absorption of the Android fixes on 2026-12-03 until step 12 re-checked them
+  against official sources on 2026-12-09 (on develop, up to commit ffc3c9e),
+  places/fixes.csv, places/details.jsonl and the outputs built from them under
+  data/derived/ (which consumers copied and the data API served) held 12 text
+  values that may have been Overture names or addresses: 2 English place names
+  and the Korean and English text of 5 place details, which the absorption
+  took from Android text fixes whose evidence (or that of an Android fix with
+  the same text) used Overture places. Step 12 replaced them with values based
+  on official sources. Earlier commits of this repository still contain both
+  kinds of text, and this notice covers them there.
 
 License
   The Overture Maps places theme is licensed under the
@@ -104,7 +113,12 @@ GET /v1/attribution 과 manifest 의 수는 장소 좌표 고침만 센다. 옮�
 이력: 12단계 전에는 판정표 places/review/android-text-fixes.csv 의 번역표
 translations/addresses.en.json 36행 target·keys(72칸)에 Overture 장소를 근거로 쓴 Android 고침이 넣은
 관광안내소 한국어 주소 글(일부는 Overture 주소 원문일 수 있다)이 있었으나, 12단계에서 그 72칸을 모두
-비웠고(그 밖에 그런 글이 든 칸은 없다) 그 글이 남은 이 레포의 이전 커밋에는 이 표기를 적용한다.
+비웠다(그 밖에 그런 글이 든 칸은 없다). 또 2026-12-03 Android 고침 흡수부터 12단계가 공식 출처로 다시
+확인한 2026-12-09 까지(develop 에서는 커밋 ffc3c9e 까지) places/fixes.csv·places/details.jsonl 과 그것으로
+만든 data/derived/ 산출물(소비자가 복사하고 data API 가 주었다)에 Overture 이름·주소일 수 있었던 글 값
+12개(영어 장소 이름 2개, 상세 글 5개의 한국어·영어 글)가 있었다. 흡수가 Android 글자 고침에서 받은 글로, 그
+고침이나 같은 글을 넣은 Android 고침이 Overture 장소를 근거로 썼다. 12단계에서 공식 출처에 따른 값으로
+바꿨다. 이 두 가지 글이 남은 이 레포의 이전 커밋에는 이 표기를 적용한다.
 라이선스는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)과, Foursquare 에서 온 레코드에
 붙는 Apache-2.0(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare 에서
 왔는지 기록하지 않았으므로 둘 다 적는다. 전문은 LICENSES/ 에 있다. OpenStreetMap 데이터가 없어

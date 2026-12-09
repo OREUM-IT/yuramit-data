@@ -10,7 +10,8 @@ Android 고침이 새 키로 넣은 관광안내소 한국어 주소 글을 적�
 주소를 Overture 에서 옮겼는지 대조만 했는지 기록하지 않아, 일부는 Overture 주소 원문일 수 있다. CLAUDE.md 1번
 (Overture 주소 원문을 옮기지 않는다)과 사용자 결정 D7(12단계로 이 레포 NOTICE 에 새로 드는 것은 대조한 도시 중심
 3곳뿐)대로 12단계는 그 글을 지웠다: 흡수 도구(place_tools.android)가 그 행의 target·name·keys 를 비워 쓰고, 8단계
-재현(docs/pipeline.md)으로 판정표를 다시 만들었다. NOTICE 는 다시 '좌표 값만' 이고 이력 한 문장만 둔다.
+재현(docs/pipeline.md)으로 판정표를 다시 만들었다. NOTICE 는 다시 '좌표 값만' 이고 이력 문단 하나만 둔다(이 72칸,
+그리고 공식 출처 재확인으로 바꾼 글 12개가 develop ffc3c9e 까지의 정본·산출물에 있었음 — tests.test_places_official_text).
 
 시험은 그 글을 담지 않고 글마다 SHA-256 만 둔다: NFC 로 바꾼 글에서 한글·숫자·하이픈 조각(TOKEN)을 뽑아 빈칸
 하나로 이은 꼴의 해시다. 파일은 조각 4~6개(SPAN)를 이은 꼴마다 해시해 견주므로, 조각 사이의 따옴표·쉼표·줄바꿈과
@@ -22,7 +23,7 @@ JSON·CSV 꼴에 상관없이 그 글이 다시 들어오면 잡는다. JSON 이
   - 도구의 쓰기 전 검사(overture_only_text · overture_text_cells)가 Overture 를 근거로 쓴 고침만이 넣은 글이 판정표
     식별 칸(target·name·keys·note)에 든 것을 잡는다
   - NOTICE·README·docs/contract.md·api/main.py 가 '좌표 값만'(1,192 = 693 + 499, 대조한 도시 중심 3곳)을 적고,
-    NOTICE·README 는 이력 한 문장(8단계 판정표 36행 72칸)을 적는다
+    NOTICE·README 는 이력 문단 하나(8단계 판정표 36행 72칸과 공식 출처 재확인으로 바꾼 글 12개)를 적는다
   - YURAMIT_ANDROID_DIR 이 있으면 8단계 재현을 임시 폴더에서 돌려 판정표·places/·산출물이 문서대로인지 본다
     (CI 에는 Android 레포(private)가 없어 건너뛴다)
 """
@@ -48,6 +49,9 @@ ROWS = 36                                          # 그 번역표의 8단계 �
 SHEETS = ("android-fixes.csv", "android-text-fixes.csv", "android-locations.csv")
 TOKEN = re.compile(r"[0-9가-힣-]+")
 SPAN = (4, 5, 6)                                   # 지운 글은 조각 4~6개
+# NOTICE 이력이 함께 적는 것: 12단계가 공식 출처로 다시 확인해 바꾼 글 값 수와, 그 글이 남은 develop 의 마지막 커밋
+# (tests.test_places_official_text DROPPED 가 그 글의 해시다)
+RECHECK_DROPPED, RECHECK_DEVELOP = 12, "ffc3c9e"
 # 지운 글의 SHA-256(글 대신). Android 고침 말고는 출처가 없던 33개
 ONLY_FROM_FIXES = frozenset({
     "0a0fb8a655076754c18186b5f47f6a885aee4bcbfe7498958d7362700f66d756",
@@ -246,10 +250,13 @@ class RemovedAddressTextTest(unittest.TestCase):
         out2 = {"coord": [], "text": android.judge_text({"details": {}}, {}, [nested], {})}
         self.assertEqual(android.overture_only_text(out2, {}, set()), {"가상 새 주소"})
 
-    def test_notice_and_readme_say_coordinates_only_plus_one_history_sentence(self):
+    def test_notice_and_readme_say_coordinates_only_plus_history(self):
         """[D7] NOTICE(영어 본문·한국어 요약)·README·docs/contract.md·api/main.py 가 '좌표 값만' 을 적는다: 장소 고침
-        1,192행 = 점 좌표 693 + 대조 499, 그리고 대조만 한 도시 중심 3곳. NOTICE·README 는 지운 주소 글의 이력을 한
-        문장으로 적는다(8단계 판정표 36행 72칸. 12단계 판정표는 처음부터 그 칸을 비웠다). 지운 글은 어디에도 없다."""
+        1,192행 = 점 좌표 693 + 대조 499, 그리고 대조만 한 도시 중심 3곳. NOTICE·README 는 이력 문단 하나에 지운 주소
+        글(8단계 판정표 36행 72칸. 12단계 판정표는 처음부터 그 칸을 비웠다)과, 12단계가 공식 출처로 다시 확인해 바꾼 글
+        값 12개(develop ffc3c9e 까지 places/fixes.csv·places/details.jsonl·data/derived/ 에 있었다)를 적고 그 이전 커밋에
+        표기를 적용한다. 지운 글은 어디에도 없다. 그 12개가 ffc3c9e 의 그 자리에만 있었는지는
+        tests.test_places_official_text 가 본다."""
         notice = read_text("NOTICE")
         readme = read_text("README.md")
         for name, text in (("NOTICE", notice), ("README.md", readme)):
@@ -269,11 +276,22 @@ class RemovedAddressTextTest(unittest.TestCase):
                   "translations/addresses.en.json in the review sheet places/review/android-text-fixes.csv "
                   f"({cells} cells) held Korean address text of tourist information centers that Android fixes "
                   "whose evidence used Overture places had put in, some of which may be Overture address text; "
-                  f"step 12 emptied those {cells} cells (no other cell held such text), earlier commits of this "
-                  "repository still contain the text, and this notice covers it there."):
+                  f"step 12 emptied those {cells} cells (no other cell held such text).",
+                  f"Also, from the absorption of the Android fixes on 2026-12-03 until step 12 re-checked them "
+                  f"against official sources on 2026-12-09 (on develop, up to commit {RECHECK_DEVELOP}), "
+                  "places/fixes.csv, places/details.jsonl and the outputs built from them under data/derived/ "
+                  f"(which consumers copied and the data API served) held {RECHECK_DROPPED} text values that may "
+                  "have been Overture names or addresses: 2 English place names and the Korean and English text of "
+                  "5 place details, which the absorption took from Android text fixes whose evidence (or that of an "
+                  "Android fix with the same text) used Overture places. Step 12 replaced them with values based "
+                  "on official sources. Earlier commits of this repository still contain both kinds of text, and "
+                  "this notice covers them there."):
             self.assertIn(s, en)
         self.assertEqual(en.count("History:"), 1)
         self.assertNotIn("android-locations.csv", en.split("History:")[1])
+        # 이력은 'What changed' 끝 문단이다(적용 범위·'What was taken' 은 좌표 값만)
+        self.assertNotIn(RECHECK_DEVELOP, en.split("History:")[0])
+        self.assertNotIn("text values", en.split("History:")[0])
         for s in ("possibly some address text", "part of which may come from", "Address text:"):
             self.assertNotIn(s, en)
         before, history = ko.split("이력:")
@@ -282,16 +300,28 @@ class RemovedAddressTextTest(unittest.TestCase):
         for s in (f" 12단계 전에는 판정표 places/review/android-text-fixes.csv 의 번역표 translations/addresses.en.json "
                   f"{ROWS}행 target·keys({cells}칸)에 Overture 장소를 근거로 쓴 Android 고침이 넣은 관광안내소 한국어 "
                   "주소 글(일부는 Overture 주소 원문일 수 있다)이 있었으나, 12단계에서 그 "
-                  f"{cells}칸을 모두 비웠고(그 밖에 그런 글이 든 칸은 없다) 그 글이 남은 이 레포의 이전 커밋에는 이 "
+                  f"{cells}칸을 모두 비웠다(그 밖에 그런 글이 든 칸은 없다).",
+                  " 또 2026-12-03 Android 고침 흡수부터 12단계가 공식 출처로 다시 확인한 2026-12-09 까지(develop "
+                  f"에서는 커밋 {RECHECK_DEVELOP} 까지) places/fixes.csv·places/details.jsonl 과 그것으로 만든 "
+                  "data/derived/ 산출물(소비자가 복사하고 data API 가 주었다)에 Overture 이름·주소일 수 있었던 글 값 "
+                  f"{RECHECK_DROPPED}개(영어 장소 이름 2개, 상세 글 5개의 한국어·영어 글)가 있었다.",
+                  "12단계에서 공식 출처에 따른 값으로 바꿨다. 이 두 가지 글이 남은 이 레포의 이전 커밋에는 이 "
                   "표기를 적용한다."):
             self.assertIn(s, history)
         self.assertEqual(ko.count("이력:"), 1)
         self.assertNotIn("android-locations.csv", history)
+        self.assertNotIn(RECHECK_DEVELOP, before)
         rd = flat(readme)
         for s in ("가져온 것(좌표 값만. 이름·주소·카테고리 없음)", "옮긴 것은 위 좌표 값뿐이다",
                   f"- 이력: 12단계 전에는 8단계 글자 판정표 `places/review/android-text-fixes.csv` 의 번역표 "
                   f"`addresses.en.json` {ROWS}행 `target`·`keys`({cells}칸)에",
-                  f"{cells}칸을 모두 비웠고(그 밖에 그런 글이 든 칸은 없다)"):
+                  f"{cells}칸을 모두 비웠다(그 밖에 그런 글이 든 칸은 없다).",
+                  "또 8단계 흡수부터 12단계의 공식 출처 재확인(2026-12-09)까지(develop 에서는 커밋 "
+                  f"`{RECHECK_DEVELOP}` 까지) `places/fixes.csv`·`places/details.jsonl` 과 `data/derived/` 산출물(웹·"
+                  "analytics 가 복사하고 data API 가 주었다)에 Overture 이름·주소일 수 있었던 글 값 "
+                  f"{RECHECK_DROPPED}개(영어 이름 2 · 상세 글 5개의 한국어·영어 10)가 있었다.",
+                  "이 두 가지 글이 남은 이 레포의 이전 커밋에는 `NOTICE` 를 적용한다",
+                  f"공식 출처 재확인 전 정본·산출물에 있던 글 값 {RECHECK_DROPPED}개의 이력(위)"):
             self.assertIn(s, rd)
         self.assertEqual(rd.count("- 이력: 12단계 전에는"), 1)
         self.assertNotIn("이전 판", rd)

@@ -182,15 +182,20 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 - 장소명·주소·카테고리 같은 Overture 원문은 옮기지 않는다(CLAUDE.md 1번). 옮긴 것은 위 좌표 값뿐이다
 - 이력: 12단계 전에는 8단계 글자 판정표 `places/review/android-text-fixes.csv` 의 번역표 `addresses.en.json`
   36행 `target`·`keys`(72칸)에 Overture 를 근거로 쓴 Android 고침이 넣은 관광안내소 주소 글(일부는 Overture 주소
-  원문일 수 있다)이 있었으나, 12단계에서 흡수 도구가 그 칸을 비워 쓰게 고쳐 72칸을 모두 비웠고(그 밖에 그런 글이
-  든 칸은 없다) 그 글이 남은 이 레포의 이전 커밋에는 `NOTICE` 를 적용한다
+  원문일 수 있다)이 있었으나, 12단계에서 흡수 도구가 그 칸을 비워 쓰게 고쳐 72칸을 모두 비웠다(그 밖에 그런 글이
+  든 칸은 없다). 또 8단계 흡수부터 12단계의 공식 출처 재확인(2026-12-09)까지(develop 에서는 커밋 `ffc3c9e` 까지)
+  `places/fixes.csv`·`places/details.jsonl` 과 `data/derived/` 산출물(웹·analytics 가 복사하고 data API 가 주었다)에
+  Overture 이름·주소일 수 있었던 글 값 12개(영어 이름 2 · 상세 글 5개의 한국어·영어 10)가 있었다. 8단계가 근거 글이
+  Overture 장소를 쓴 Android 글자 고침에서 받은 글이고, 12단계가 공식 출처에 따른 값으로 바꿨다(`docs/pipeline.md`
+  '공식 출처 재확인'). 이 두 가지 글이 남은 이 레포의 이전 커밋에는 `NOTICE` 를 적용한다
 - 산출물 `places.manifest.json` 의 `externalSources.overture` 에 릴리스별 고침 수(`releases`)와 점 좌표를
   그대로 쓴 수(`pointCoords`)를 적는다
 - 장소 시트의 「좌표 기준」(places.json `sourceKo`)은 점 좌표를 그대로 쓴 곳에서 `Overture 장소 좌표`
-  (대략 위치면 `Overture 장소 기준 대략 위치`)로 출처를 밝힌다(691곳. 나머지 2곳은 Android 글자 고침이 쓴
-  근거 글). 대조만 한 고침과 Overture 를 쓰지 않은 Android 고침은 `앱 점검 좌표`(대략 위치면
-  `앱 점검 기준 대략 위치`)다. `sourceEn` 은 영어가 있던 곳만 `Overture Maps place coordinates` 같은 영어
-  문구로 바꾸고, 외국어 화면은 이 문구들을 웹 번역표(`sources.json`)로 옮긴다(`docs/contract.md` `sourceKo`)
+  (대략 위치면 `Overture 장소 기준 대략 위치`)로 출처를 밝힌다(691곳. 나머지 2곳 ywx9·gjx20 은 Android 글자
+  고침이 쓴 근거 글을 공식 출처로 다시 확인한 글이다 — `docs/pipeline.md` '공식 출처 재확인'). 대조만 한
+  고침과 Overture 를 쓰지 않은 Android 고침은 `앱 점검 좌표`(대략 위치면 `앱 점검 기준 대략 위치`)다.
+  `sourceEn` 은 영어가 있던 곳만 `Overture Maps place coordinates` 같은 영어 문구로 바꾸고, 외국어 화면은
+  이 문구들을 웹 번역표(`sources.json`)로 옮긴다(`docs/contract.md` `sourceKo`)
 
 **라이선스.** Overture places 테마는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)이고,
 Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)는 Apache-2.0
@@ -201,8 +206,8 @@ Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)�
 - 표기는 레포 루트 `NOTICE` 에 있다: 저작권 표기, 테마·릴리스, 가져온 것(좌표 값만. 이름·주소·카테고리
   없음), 그 좌표가 들어 있는 파일(`places/fixes.csv`, `data/mapping/cities.json` 의 도시 3곳, 위 판정표 네 개,
   `data/derived/` 산출물), 바꾼 것(2026-12-03 에 좌표를 `places/fixes.csv` 와 `data/derived/` 산출물에 흡수,
-  12단계에 도시 중심 3곳을 `cities.json` 에), 12단계 전 판정표에 있던 관광안내소 주소 글의 이력(위), 라이선스
-  이름과 URL
+  12단계에 도시 중심 3곳을 `cities.json` 에), 12단계 전 판정표에 있던 관광안내소 주소 글과 공식 출처 재확인 전
+  정본·산출물에 있던 글 값 12개의 이력(위), 라이선스 이름과 URL
 - 라이선스 전문은 `LICENSES/CDLA-Permissive-2.0.txt`(SPDX license-list-data 원문)와
   `LICENSES/Apache-2.0.txt`(apache.org 원문)에 그대로 둔다. CDLA-Permissive-2.0 은 데이터를 공유할 때
   이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)

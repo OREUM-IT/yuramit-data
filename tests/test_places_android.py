@@ -332,7 +332,8 @@ class AbsorbedResultTest(unittest.TestCase):
         """웹 시트 「좌표 기준」(places.json sourceKo·sourceEn)이 지금 좌표를 얻은 방법을 말한다. Android 좌표가
         지금 좌표인 active 1,207곳 중 1,202곳은 끝 조각이 고침의 출처·정밀도 문구(COORD_BASIS)이고, 앞 조각에
         옛 좌표 근거(주소 기준 좌표·지오코딩·대략 위치 등)가 남지 않았다. 나머지 5곳은 Android 글자 고침이 src 를
-        직접 고친 곳이라 그 글 그대로다. sourceEn 은 웹 시작값에 영어가 있던 214곳만 영어 문구로 끝나고, 영어가
+        직접 고친 곳이라 COORD_BASIS 문구가 아니다(그 글은 공식 출처로 다시 확인한 글. docs/pipeline.md
+        '공식 출처 재확인'). sourceEn 은 웹 시작값에 영어가 있던 214곳만 영어 문구로 끝나고, 영어가
         없던 988곳은 null 그대로다(외국어 화면은 sourceKo 조각을 번역표 sources.json 으로 옮긴다)."""
         fx = {f["fixId"]: f for f in self.inp["fixes"]}
         by_text = {r["target"].split("/")[0] for r in self.text
