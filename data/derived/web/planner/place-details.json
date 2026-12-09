@@ -382,8 +382,8 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Korea-Gyeongju-Bomun_Lake_Resort-11.jpg/960px-Korea-Gyeongju-Bomun_Lake_Resort-11.jpg",
     "imgCredit": "Wikimedia Commons",
     "src": {
-      "ko": "엑스포로 55-12 라궁(공원 안 한옥호텔) 기준 · 공개 자료 좌표",
-      "en": "Lagung hanok hotel in the park, Expo-ro 55-12 · Coordinates corrected to public data"
+      "ko": "경주 한옥호텔 라궁 기준 · 공개 자료 좌표",
+      "en": "Ragung hanok hotel, Gyeongju · Coordinates corrected to public data"
     }
   },
   "gjx21": {
@@ -29897,12 +29897,12 @@
   },
   "ywx7": {
     "desc": {
-      "ko": "동강생태공원 안 곤충 표본관. 동강생태정보센터와 묶어 보기 좋다.",
-      "en": "An insect collection inside Donggang Eco Park, easily paired with the Donggang Eco Information Center next door."
+      "ko": "곤충 3,000여 점을 전시하는 박물관으로 2002년에 문을 열었다. 표는 동강생태정보센터에서 판다.",
+      "en": "An insect museum showing about 3,000 exhibits, opened in 2002. Tickets are sold at the Donggang Eco Information Center."
     },
     "src": {
-      "ko": "영월읍 동강로 716 동강생태공원 안 · 공개 자료 좌표",
-      "en": "Inside Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data"
+      "ko": "영월읍 동강로 716 · 공개 자료 좌표",
+      "en": "716 Donggang-ro, Yeongwol-eup · Coordinates corrected to public data"
     },
     "zh": "宁越昆虫博物馆",
     "ja": "寧越昆虫博物館"
@@ -32177,8 +32177,8 @@
       "en": "A single tree in open field, just below Saebyeol Oreum."
     },
     "src": {
-      "ko": "제주시 한림읍 금악리 · 광산로 길 안내 기준 대략 위치 (반경 300m)",
-      "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location from road directions (300 m radius)"
+      "ko": "제주시 한림읍 금악리 · 대략 위치 (반경 300m)",
+      "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location (300 m radius)"
     },
     "zh": "晓星岳独木",
     "ja": "セビョルオルムの一本木"
@@ -42472,8 +42472,8 @@
   },
   "ctm8beb23f0": {
     "desc": {
-      "ko": "동남구 성남면 천안예술의전당 안에 있는 천안시의 공립 미술관이다.",
-      "en": "Cheonan's municipal art museum inside the Cheonan Arts Center in Seongnam-myeon, Dongnam-gu."
+      "ko": "동남구 성남면에 있는 천안시 공립 미술관. 천안예술의전당미술관으로 공립미술관에 등록했다가 2019년 지금 이름으로 바꿨다.",
+      "en": "Cheonan's public art museum in Seongnam-myeon, Dongnam-gu. First registered as the Cheonan Arts Center Art Museum, it took its current name in 2019."
     },
     "src": {
       "ko": "미술관 · 앱 점검 좌표"

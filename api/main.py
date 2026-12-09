@@ -32,7 +32,8 @@ LICENSES = os.path.join(ROOT, "LICENSES")
 
 # 장소 좌표에 들어 있는 Overture Maps 좌표의 표기와 라이선스. NOTICE · README '외부 데이터 출처 표기' 와
 # 같은 사실이다. 적용 범위의 수는 산출물 places.manifest.json 의 externalSources.overture(빌드가
-# places/fixes.csv 에서 센 값)를 쓴다 — 이 서버는 fixes.csv 를 읽지 않는다
+# places/fixes.csv 에서 센 값)를 쓴다 — 이 서버는 fixes.csv 를 읽지 않는다. 12단계 도시 중심 3곳(Overture 와
+# 대조만 한 도시 좌표)은 이 서버가 주지 않으므로(웹 투영에만 있다) 세지 않고 NOTICE 전문에만 적힌다
 OVERTURE_LICENSES = (
     {"spdx": "CDLA-Permissive-2.0",
      "name": "Community Data License Agreement - Permissive, Version 2.0",
@@ -208,7 +209,7 @@ def places(region: Optional[str] = None, course: Optional[str] = None,
     한 장소가 여러 코스에 나올 수 있어 배열이다. **순서대로 걷는 화면을 만들 때는
     `/v1/courses` 를 쓰는 편이 낫다** — 그쪽이 코스 단위로 정렬돼 있다.
 
-    전체를 거르지 않고 받으면 약 6.1MB(6,114,464바이트, 압축 없이, active 4,827곳)다. 화면에 뿌릴
+    전체를 거르지 않고 받으면 약 6.1MB(6,114,506바이트, 압축 없이, active 4,827곳)다. 화면에 뿌릴
     때는 `region` 으로 거르거나 `offset`·`limit` 으로 나눠 받는 편이 낫다. `count` 는 거른 뒤의
     전체 수이고 `places` 는 그중 잘라 보낸 조각이다.
 

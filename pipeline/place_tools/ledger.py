@@ -18,6 +18,10 @@ seed.py 가 이 모듈의 scan_history() 로 '마지막으로 배포된 값' 과
 합친 까닭은 웹 <ref> 의 scripts/data/same-places.csv 에서 읽는다. 웹은 9단계부터 합치기를 이 레포에서
 받고(그 뒤 합친 28쌍은 그 표에 없다) 11단계에서 그 표를 지우므로, `make place-ledger` 는 기본 --ref 를
 시작값 커밋(868ae22)으로 둔다.
+
+웹 저장소: 웹 앱은 비공개 저장소 yuramit-web 으로 옮겼다(옛 공개 저장소 yuramit-frontend 는 동결). 868ae22 는
+yuramit-frontend 의 커밋이라 --web 은 그 커밋이 든 전체 이력 클론이어야 한다 — 공개 yuramit-frontend 클론이나,
+웹 이관 PR yuramit-web #31 이 머지 커밋 d6f5662 로 develop 에 들어간 뒤의 yuramit-web 클론. --ref 가 클론에 없으면 웹을 읽기 전에 멈춘다.
 """
 import argparse
 import csv
@@ -45,8 +49,18 @@ def require_full_history(repo):
     """얕은 클론이면 멈춘다. 원장과 시작값은 전체 이력이 있어야 맞다."""
     if git(repo, "rev-parse", "--is-shallow-repository").strip() == "true":
         sys.exit(f"{repo} 는 얕은 클론입니다. 원장·시작값은 전체 이력이 있어야 만들 수 있습니다.\n"
-                 "  전체 이력을 받은 클론을 주세요(예: git clone https://github.com/OREUM-IT/yuramit-frontend.git,\n"
+                 "  전체 이력을 받은 웹 클론을 주세요(yuramit-web 은 비공개라 권한이 있어야 받습니다. 시작값 커밋\n"
+                 "  868ae22 까지는 동결된 공개 저장소로도 됩니다: git clone https://github.com/OREUM-IT/yuramit-frontend.git.\n"
                  "  아직 올리지 않은 브랜치는 git fetch <로컬 클론> <브랜치> 로 더 받습니다).")
+
+
+def require_ref(repo, ref):
+    """ref 가 클론에 없으면 멈춘다. 기본 시작값 868ae22 는 yuramit-frontend 커밋이라 yuramit-web 에는 웹 이관
+    PR yuramit-web #31 의 머지 커밋 d6f5662 뒤에만 있다."""
+    if git(repo, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", check=False).strip():
+        return
+    sys.exit(f"{repo} 에 커밋 {ref} 가 없습니다. 시작값 868ae22 는 yuramit-frontend 의 커밋입니다 — 그 커밋이 든\n"
+             "  전체 이력 클론(공개 yuramit-frontend, 또는 웹 이관 PR #31 머지(d6f5662) 뒤의 yuramit-web)을 주세요.")
 
 
 def show_json(repo, sha, path):
@@ -225,14 +239,18 @@ def ids_in_file(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m pipeline.place_tools.ledger",
                                  description="웹 전체 이력으로 장소 id 원장을 다시 만들고 대조한다")
-    ap.add_argument("--web", required=True, help="웹(yuramit-frontend) 전체 이력 클론")
-    ap.add_argument("--ref", default="HEAD", help="원장을 만들 커밋(기본 HEAD)")
+    ap.add_argument("--web", required=True,
+                    help="웹 전체 이력 클론(yuramit-web, 비공개. 옛 yuramit-frontend 는 동결). --ref 가 든 클론이어야 "
+                         "한다 — 시작값 868ae22 는 yuramit-frontend 커밋이라 yuramit-web 에는 웹 이관 PR #31 머지(d6f5662) 뒤에 있다")
+    ap.add_argument("--ref", default="HEAD",
+                    help="원장을 만들 커밋(기본 HEAD. make place-ledger 는 시작값 868ae22)")
     ap.add_argument("--also", action="append", default=[],
                     help="id 가 모두 원장 안에 있어야 하는 파일(여러 번)")
     ap.add_argument("--out", help="원장 행을 JSON 으로 쓸 곳(선택)")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
 
     require_full_history(a.web)
+    require_ref(a.web, a.ref)
     hist = History(a.web, a.ref)
     state = current_state(a.web, a.ref)
     rows, problems = build_ledger(hist, state, merge_reasons_at(a.web, a.ref))

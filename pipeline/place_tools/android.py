@@ -33,7 +33,7 @@
     그대로인가)·정밀도로 정한 짧은 문구(COORD_BASIS)로 바꾸고 앞의 명단 조각은 둔다. 영어(en)는 있던 곳만
     바꾸고, 없던 곳은 없는 채로 둔다 — 웹·앱의 외국어 화면은 영어가 없으면 한국어 조각을 4개 언어 번역표
     (translations/sources.json)로 옮기므로, 새 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 표에 넣었다.
-    Android 글자 고침이 src 를 직접 고친 곳(그 글이 새 좌표의 근거다)은 그대로 둔다
+    Android 글자 고침이 src 를 직접 고친 곳(그 글이 새 좌표의 근거다)은 COORD_BASIS 로 바꾸지 않는다
   - 글자 고침 440건: 정본 몫(영어 이름·도시·상세·별칭·과천 좌표)은 흡수하고, 웹 전용 층
     (place-names es·zh·ja, citytour url, theme extras)은 9단계, 장소가 아닌 레코드는 12단계로 미룬다.
     앱이 지은 중·일 이름(names/zh·ja.json, place-details zh·ja 사본)은 공식 이름이 아니라 정본 공식 이름
@@ -47,9 +47,15 @@
     으로 빼고 판정표 메모에 남긴다. 앱이 옮긴 값은 이 결과와 같아야 한다(verify)
   - 흡수 뒤 수기 표(places/manual) 행이 '신규' 로 바뀌면 흡수 전 붙던 장소로 placeId 핀을 단다
   - 판정표 name 열에는 원장 이름이나 웹 공개 파일에 있는 이름만 쓴다(Android 가 쓴 꼬리표는 뺀다)
+  - 판정표 식별 칸(target·name·keys·note)에는 Overture 를 근거로 쓴 고침만이 새로 넣은 글을 쓰지 않는다(CLAUDE.md
+    1번). 번역표 addresses.en.json(키가 Android 고침이 넣은 관광안내소 주소 글) 행은 target·name·keys 를 비우고
+    판정표·row 로만 찾는다. 쓰기 전에 overture_text_cells 로 확인하고, 그런 칸이 있으면 쓰지 않는다(12단계)
+  - Overture 를 근거로 쓴 글자 고침이 정본에 넣는 글 값(영어 이름·도시 칸·상세 글)은 Android 값 대신 공식 출처로
+    다시 확인한 값·근거(OFFICIAL_TEXT·OFFICIAL_DETAILS, 사용자 결정 2026-12-09)를 쓴다. 표 없이는 흡수하지 않고,
+    쓰기 전에 overture_text_values 로 장소 값에 Overture 고침만이 넣은 글이 남지 않았는지 본다
 
-근거(evidence)는 한 줄 요약과 URL(카카오맵 링크, Overture 를 근거로 쓴 고침은 overturemaps.org)만
-적는다. Android 근거 원문(why)은 옮기지 않는다(CLAUDE.md 1번) — 태그를 짧은 분류명으로 바꿔 쓴다.
+근거(evidence)는 한 줄 요약과 URL(카카오맵 링크, Overture 를 근거로 쓴 좌표 고침은 overturemaps.org, 공식 출처로
+다시 확인한 글자 고침은 그 공식 출처)만 적는다. Android 근거 원문(why)은 옮기지 않는다(CLAUDE.md 1번) — 태그를 짧은 분류명으로 바꿔 쓴다.
 쓰기 전에 바뀐 입력 전체로 빌드·불변식(place_build.validate)을 돌리고, 통과하지 못하면 쓰지 않는다.
 """
 import argparse
@@ -123,6 +129,134 @@ OFFICIAL_NAME_CLEAR_DATE = "2026-12-03"     # 사용자가 정한 날(--date 와
 LANG_KO = {"zh": "중국어", "ja": "일본어"}
 NAME_KEY = {"zh": "nameZh", "ja": "nameJa"}
 
+# ── 공식 출처 재확인(사용자 결정 2026-12-09) ─────────────────────────────────────
+# 근거 글이 Overture 장소를 쓴 Android 글자 고침(uses_overture)이 넣던 글 값은 Overture 이름·주소일 수 있다. 그 값을
+# Overture 와 상관없는 공식 출처(운영사 누리집·한국관광공사·중앙·지방정부 누리집)로 다시 확인했다. 흡수는 Android 값
+# 대신 이 표의 값·근거를 쓴다 — 그래서 NOTICE 의 'Overture 에서 옮긴 것은 좌표 값뿐' 이 맞다(docs/pipeline.md
+# '공식 출처 재확인'). 근거로 쓰지 않는 곳: Overture·OpenStreetMap·지도(네이버·카카오·구글)·숙박 예약·블로그·위키백과.
+#   - 고침 행(fixes.csv): source 끝에 ' · user 2026-12-09', evidence 는 공식 출처 요약과 URL. 공식 값이 Android 값과
+#     다르면 set 을 그 값으로(대소문자만 다르면 지금 꼴). 영어 이름은 전국 목록에서 그 장소를 가려야 한다: 공식 페이지가
+#     브랜드 없이 시설 이름만 쓰면 그 같은 페이지에 적힌 글로만 브랜드 + 시설 이름을 잇고 evidence 에 그렇게 적는다.
+#     공식 영어 이름이 없으면 운영사 공식 한국어 이름을 웹 번역 원칙(yuramit-web docs/i18n.md: 국어의 로마자 표기법 +
+#     한국관광공사 영문 표기 관례, 브랜드·호텔은 그 브랜드의 영문 표기)대로 이 레포가 옮기고 그 한국어 페이지를 적는다
+#   - 상세 글(details.jsonl): 글의 사실이 모두 공식 출처로 확인되면 그 글을 두고("set" 없음), 확인하지 못한 사실이
+#     있으면 확인한 사실만 이 레포가 새로 쓴 글("set")이다 — 확인하지 못한 도로명 주소·길 안내·'공원 안' 은 빼고
+#     읍면·동네까지 둔다. "sources" 는 근거 URL(details.jsonl 에는 근거 칸이 없어 docs/pipeline.md 표에 적는다)
+# Overture 를 근거로 쓴 글자 고침이 이 표 없이 정본 값을 쓰려 하면 흡수하지 않는다(plan). 표의 항목은 모두 쓰여야
+# 한다(main)
+OFFICIAL_RECHECK_DATE = "2026-12-09"
+OFFICIAL_SOURCE = f"user {OFFICIAL_RECHECK_DATE}"      # 재확인한 고침 행 source 의 끝 조각
+_UIC = "https://www.uic.or.kr/UimcPageLink.do?link=open_content/inuri/info/info04&bbsId=info04"
+_GWD_MUSEUMS = "https://state.gwd.go.kr/portal/partinfo/culturePhysical/culture/museum"
+_KTO_KO = "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid="
+_HIGH1_ROOM = "https://www.high1.com/eng/tnrummanage/RumDetail.do?rumInnb="
+_PEACE_PLAZA = "평화광장은 원천 영어 이름의 Peace Plaza, 지점 '점' 은 뺌"
+_GWACHEON = "고르는 도시 과천(지역 locKo 는 웹 값 그대로): "
+# (id, field) → {"set": 공식 값(Android 값과 다를 때만), "evidence": 한 줄 요약 · URL}
+OFFICIAL_TEXT = {
+    ("rs432", "name"): {
+        "evidence": "공식 영어 이름 없음 — 운영사 누리집의 공식 한국어 이름 '하운드호텔 목포 평화광장점'을 이 레포가 옮김"
+                    f"(브랜드는 누리집 주소의 영문 hound, {_PEACE_PLAZA}) · "
+                    "http://www.mokpo-hound.com/homepage/KOR/rules/email · "
+                    "https://tour.mokpo.go.kr/tour/amusement/accommodations/fee"},
+    ("rs503", "name"): {
+        "evidence": "공식 영어 이름 없음 — 호텔 누리집의 공식 한국어 이름 '호텔야자 목포평화광장점'을 이 레포가 옮김"
+                    f"(브랜드는 누리집 주소의 영문 yaja, {_PEACE_PLAZA}) · https://yajamokpo.wywh.co.kr/"},
+    ("rs186", "name"): {
+        "set": {"en": "Windy Hill Resort"},
+        "evidence": "공식 영어 이름 없음(관광공사 영문의 Resort Bluemau 는 옛 이름) — 운영사 누리집·관광공사 한국어 "
+                    "페이지의 공식 이름 '바람의언덕 리조트'를 이 레포가 옮김(바람의언덕은 관광공사 영문 표기 Windy Hill) · "
+                    "https://xn--bn1by3foxedsmo4b.com/ · " + _KTO_KO + "ba62da89-eb0f-4bcc-8220-b74ae100202e"},
+    ("rs46", "name"): {
+        "evidence": "운영사 하이원리조트 영문 누리집의 시설 이름 Hill Condominium 앞에 같은 페이지에 적힌 브랜드 "
+                    "High1 Resort 를 붙임(페이지 제목은 시설 이름만) · " + _HIGH1_ROOM + "257&key=1549&pageIndex=1"},
+    ("rs138", "name"): {
+        "evidence": "운영사 하이원리조트 영문 누리집의 시설 이름 Valley Condominium 앞에 같은 페이지에 적힌 브랜드 "
+                    "High1 Resort 를 붙임(페이지 제목은 시설 이름만) · " + _HIGH1_ROOM + "237&key=1548&pageIndex=1"},
+    ("rs2", "name"): {
+        "evidence": "운영사 소노호텔앤리조트 영문 누리집의 공식 영어 이름 SONO CALM DEL PINO(대소문자만 다르다) · "
+                    "https://hotel.sonohotelsresorts.com/daemyung.mvl.yeosu.eng.main.ds/dmparse.dm"},
+    ("rs11", "name"): {
+        "evidence": "공식 영어 이름 없음 — 운영사 누리집의 공식 한국어 이름 '소노펠리체 빌리지 델피노'를 이 레포가 옮김"
+                    "(소노펠리체·델피노는 관광공사·운영사 영문 표기 Sono Felice·Del Pino) · "
+                    "https://www.sonohotelsresorts.com/village_dp/location"},
+    ("rs215", "name"): {
+        "set": {"en": "Take Hotel & Resort Inje Speedium"},
+        "evidence": "운영사 인제스피디움 호텔·콘도 영문 누리집의 공식 영어 이름 Take Hotel & Resort Inje Speedium · "
+                    "https://hc.speedium.co.kr/view/index.do?SS_SVC_LANG_CODE=ENG"},
+    ("rs99", "name"): {
+        "evidence": "운영사 소노호텔앤리조트 위치 안내의 공식 영어 이름 SONO BELLE CHEONAN(대소문자만 다르다. 관광공사 "
+                    "영문 Sono Belle Cheonan Ocean Adventure 도 같은 표기) · "
+                    "https://www.sonohotelsresorts.com/daemyung.saupjang.ca.introduce.location.ds/dmparse.dm · "
+                    "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=89151"},
+    ("rs245", "name"): {
+        "evidence": "Ananti Chord 는 한국관광공사 영문 VISITKOREA 가 쓰는 공식 영어 이름(운영사 영문 주소 안내의 ANANTI "
+                    "CHORD (Penthouse) 가 이 장소 주소) · "
+                    "https://english.visitkorea.or.kr/svc/contents/contentsViewCid.do?cmsCid=1526656 · "
+                    "https://ananti.kr/en/board/addressAndCall"},
+    ("rs548", "name"): {
+        "evidence": "신관의 공식 이름 없음(운영사는 리조트를 A·B·C 동으로 나눈다) — 운영사 누리집의 리조트 이름 "
+                    "'소노벨 제주'(SONO BELLE JEJU, rs30 의 영어 이름 Sono Belle Jeju)에 정본 이름의 '신관'을 이 레포가 "
+                    "New Building 으로 옮겨 붙임 · "
+                    "https://www.sonohotelsresorts.com/daemyung.front.saupjang.jeju.facility_group.ds/dmparse.dm"
+                    "?menuNo=02"},
+    ("ctm6d0240cd", "region"): {
+        "evidence": "도시 바로잡기: 운영사 울산시설공단의 오시는 길 주소가 울산광역시 동구 등대로 100 · " + _UIC},
+    ("ctm6d0240cd", "signgu"): {
+        "evidence": "도시 고침(울산)에 맞춘 시군구 코드: 운영사 주소의 울산광역시 동구 = 같은 동구 nax307(대왕암공원)의 "
+                    "31170 · " + _UIC},
+    ("nax321", "region"): {
+        "evidence": "도시 바로잡기: 남양주시 문화관광 누리집의 주소가 남양주시 조안면 북한강로 398 · "
+                    "https://www.nyj.go.kr/culture/viewTnResrceU.do?resrceNo=365&rcpp=6&si1=2&si2=2&cpn=3&key=253"},
+    ("nax704", "pickCity"): {
+        "evidence": _GWACHEON + "운영사 서울대공원의 오시는 길 주소가 과천시 대공원광장로 102 · "
+                    "https://grandpark.seoul.go.kr/map/directions/ko/S001001001003.do"},
+    ("nax705", "pickCity"): {
+        "evidence": _GWACHEON + "운영사 서울랜드 누리집의 주소가 과천시 광명로 181 · https://www.seoulland.co.kr/main.asp"},
+    ("ctmcf709ca2", "pickCity"): {
+        "evidence": _GWACHEON + "국립과천과학관 찾아오시는 길의 주소가 과천시 상하벌로 110 · "
+                    "https://smart.sciencecenter.go.kr/gcsci/info/info_map.php"},
+    ("ctmdeefdf21", "pickCity"): {
+        "evidence": _GWACHEON + "국립현대미술관 과천 관람정보의 주소가 과천시 광명로 313 · "
+                    "https://www.mmca.go.kr/visitingInfo/gwacheonInfo.do"},
+}
+# (id, 칸) → {"set": 이 레포가 다시 쓴 글 {"ko", "en"}(Android 글에 확인하지 못한 사실이 있을 때만), "sources": 근거 URL}
+OFFICIAL_DETAILS = {
+    ("ctm6d0240cd", "desc"): {
+        "sources": ("https://www.uic.or.kr/UimcPageLink.do?link=open_content%2Fthemepark%2Finfo%2Finfo01&bbsId=info01",
+                    _UIC)},
+    ("ctm8beb23f0", "desc"): {
+        "set": {"ko": "동남구 성남면에 있는 천안시 공립 미술관. 천안예술의전당미술관으로 공립미술관에 등록했다가 2019년 "
+                      "지금 이름으로 바꿨다.",
+                "en": "Cheonan's public art museum in Seongnam-myeon, Dongnam-gu. First registered as the Cheonan Arts "
+                      "Center Art Museum, it took its current name in 2019."},
+        "sources": ("https://www.cfac.or.kr/intro/OperativeGoals.php",
+                    _KTO_KO + "9a24ba2d-ffe6-4561-b943-51e3ad27c239")},
+    ("ywx7", "desc"): {
+        "set": {"ko": "곤충 3,000여 점을 전시하는 박물관으로 2002년에 문을 열었다. 표는 동강생태정보센터에서 판다.",
+                "en": "An insect museum showing about 3,000 exhibits, opened in 2002. Tickets are sold at the Donggang "
+                      "Eco Information Center."},
+        "sources": (_KTO_KO + "0b633010-4b4b-4519-9fde-af4d6d05246e", "http://www.insectarium.co.kr/")},
+    ("na4", "src"): {
+        "sources": ("https://www.high1.com/waterworld/contents.do?key=1839",
+                    "https://www.high1.com/waterworld/contents.do?key=695")},
+    ("ywx7", "src"): {
+        "set": {"ko": "영월읍 동강로 716 · 공개 자료 좌표",
+                "en": "716 Donggang-ro, Yeongwol-eup · Coordinates corrected to public data"},
+        "sources": (_GWD_MUSEUMS,)},
+    ("ywx9", "src"): {
+        "sources": (_GWD_MUSEUMS, _KTO_KO + "3934f063-71c0-4dfa-829e-ba0a349e9e9b")},
+    ("gjx20", "src"): {
+        "set": {"ko": "경주 한옥호텔 라궁 기준 · 공개 자료 좌표",
+                "en": "Ragung hanok hotel, Gyeongju · Coordinates corrected to public data"},
+        "sources": ("https://korean.visitkorea.or.kr/detail/rem_detail.do"
+                    "?cotid=9d562813-5d76-4635-9191-546ef9bbabf7",)},
+    ("jdx72", "src"): {
+        "set": {"ko": "제주시 한림읍 금악리 · 대략 위치 (반경 300m)",
+                "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location (300 m radius)"},
+        "sources": (_KTO_KO + "dace357c-7543-4dac-ad0d-c4603477242c",)},
+}
+
 TEXT_PLACE_FIELDS = {          # text-fixes set 키 → fixes.csv field
     frozenset({"en"}): "name",
     frozenset({"locKo", "pickCity"}): "region",
@@ -138,6 +272,13 @@ NOT_PLACE = {                  # 장소가 아닌 위치 레코드 → 12단계
     "planner/stays.json", "planner/ferry.json", "translations/names.en.json",
     "planner/wide.json",
 }
+# 키가 Android 고침이 새로 넣은 관광안내소 주소 글인 번역표(웹 영어 주소표). 1a77e1f 의 36행 모두 그 고침이나 같은
+# 주소를 tic.json 에 넣은 고침이 Overture 를 근거로 썼고, 주소를 Overture 에서 옮겼는지 대조만 했는지 기록하지
+# 않았다. 그래서 CLAUDE.md 1번(Overture 주소 원문을 옮기지 않는다)대로 판정표에 target·name·keys 를 쓰지 않고
+# 판정표·row(= 고침 번호)로만 찾는다(12단계. 12단계 판정표 android-locations.csv 도 같다)
+ADDRESS_KEY_TABLE = "translations/addresses.en.json"
+# 판정표의 식별 칸. Overture 를 근거로 쓴 고침만이 새로 넣은 글은 이 칸에 들어가지 않는다(overture_text_cells)
+IDENTITY_COLUMNS = ("target", "name", "keys", "note")
 
 ANDROID_FIX_COLUMNS = ("row", "file", "target", "name", "decision", "fixId", "review",
                        "wasLat", "wasLng", "setLat", "setLng", "canonLat", "canonLng",
@@ -185,6 +326,76 @@ def public_names(out, by, web_copy):
                 quoted = json.dumps(d["name"], ensure_ascii=False)
                 if quoted not in web_copy.get(d["file"], ""):
                     d["name"] = ""
+
+
+def _strings(v):
+    """값 안의 글(dict 의 값과 list 의 원소를 따라 들어간다. 안쪽 dict 의 키는 필드 이름이라 보지 않는다)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from _strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _strings(x)
+
+
+def overture_only_text(out, web_copy, names):
+    """Overture 를 근거로 쓴 고침(uses_overture)만이 새로 넣은 글: 그 고침의 set 값(was 와 다른 것) 안의 글과 새
+    키·경로 중 웹 공개 파일 사본(고치기 전 웹 값)에 없고 정본 장소 이름도 아닌 것. 그 고침이 글을 Overture 에서
+    옮겼는지 대조만 했는지 기록하지 않았으므로 판정표에 옮기지 않는다(CLAUDE.md 1번). names: 정본 이름(ko·en)."""
+    web = "".join(web_copy.values())
+    new = set()
+    for key in ("coord", "text"):
+        for _, f, _ in out[key]:
+            if not uses_overture(f.get("why")):
+                continue
+            was = f.get("was") or {}
+            cand = [p for p in f.get("path") or [] if isinstance(p, str)]
+            for k, v in (f.get("set") or {}).items():
+                if v != was.get(k):
+                    cand.extend(_strings(v))
+                if not f.get("match") and not f.get("path"):    # {키: 값} 표의 키
+                    cand.append(k)
+            for s in cand:
+                if len(s) >= 2 and json.dumps(s, ensure_ascii=False) not in web and s not in names:
+                    new.add(s)
+    return new
+
+
+def overture_text_cells(out, new):
+    """판정표 식별 칸(IDENTITY_COLUMNS) 중 new(overture_only_text) 의 글이 든 칸 [(판정표, row, 열)]. 비어야 한다."""
+    cells = []
+    for sheet, rows in (("android-fixes.csv", coord_table(out["coord"])),
+                        ("android-text-fixes.csv", text_table(out["text"]))):
+        for r in rows:
+            for col in IDENTITY_COLUMNS:
+                v = str(r.get(col) or "")
+                if v and any(s in v for s in new):
+                    cells.append((sheet, r["row"], col))
+    return cells
+
+
+def overture_text_values(out, inp, new):
+    """흡수가 새로 쓰는 장소 값 중 new(overture_only_text) 의 글이 든 자리 [(파일, 자리)]. 비어야 한다. 새 고침 행의
+    set 과 바뀐 상세 글을 본다. 공식 출처로 다시 확인한 고침 행(source 끝이 OFFICIAL_SOURCE)과 상세 글
+    (OFFICIAL_DETAILS)은 보지 않는다 — 그 값은 공식 출처로 확인한 값이거나 이 레포가 공식 출처로 쓴 값이라, Android
+    값과 같아도 근거가 공식 출처다."""
+    old_ids = {f["fixId"] for f in inp["fixes"]}
+    bad = []
+    for f in out["fixes"]:
+        if f["fixId"] in old_ids or f["source"].endswith(f" · {OFFICIAL_SOURCE}"):
+            continue
+        if any(s in v for v in _strings(f["set"]) for s in new):
+            bad.append(("places/fixes.csv", f"fixId {f['fixId']}"))
+    for pid, d in out["details"].items():
+        before = inp["details"].get(pid) or {}
+        for field, v in d.items():
+            if (pid, field) in OFFICIAL_DETAILS:
+                continue
+            if v != before.get(field) and any(s in t for t in _strings(v) for s in new):
+                bad.append(("places/details.jsonl", f"{pid}/{field}"))
+    return bad
 
 
 # ── 짧은 분류명 (근거 원문은 옮기지 않는다) ────────────────────────────────
@@ -448,6 +659,8 @@ def judge_text(inp, by, text, merges_keep):
             d.update(decision="deferred-9", note="웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접")
         elif cls == "장소 아님":
             d.update(decision="deferred-12", note="장소가 아닌 레코드: 12단계(places/locations.csv)")
+            if fl == ADDRESS_KEY_TABLE:
+                d.update(target="", name="", keys="")     # 주소 글을 옮기지 않는다(판정표·row 로 찾는다)
         elif fl in PLANNER:
             pid = f["match"]["id"]
             r = by.get(pid)
@@ -600,7 +813,20 @@ def plan(inp, coord, text, commit, date):
                              source=src, evidence=" · ".join(ev), precision=d["precision"],
                              review=d["review"])
 
-    # 2) 글자 고침 → master 값 (이름·도시·고르는 도시)
+    # 2) 글자 고침 → master 값 (이름·도시·고르는 도시). Overture 를 근거로 쓴 고침은 공식 출처로 다시 확인한 값·근거
+    #    (OFFICIAL_TEXT)를 쓴다
+    official = set()        # 쓴 OFFICIAL_TEXT·OFFICIAL_DETAILS 키 (종류, id, 칸)
+
+    def recheck(pid, field, f, new, src, ev):
+        rc = OFFICIAL_TEXT.get((pid, field))
+        if rc is None:
+            if uses_overture(f.get("why")):
+                raise ValueError(f"Overture 를 근거로 쓴 글자 고침({pid} {field})의 값은 공식 출처로 다시 확인한 값만 "
+                                 "쓴다(OFFICIAL_TEXT 에 넣는다)")
+            return new, src, ev
+        official.add(("text", pid, field))
+        return {**new, **rc.get("set", {})}, f"{src} · {OFFICIAL_SOURCE}", rc["evidence"]
+
     summary = {"name": "영어 이름 바로잡기: 다른 장소와 겹치거나 한글을 글자대로 옮긴 값을 시설 이름으로",
                "region": "도시 바로잡기: 주소와 고친 핀이 {to} 행정구역",
                "pickCity": "고르는 도시 {to}: 주소가 {to} 행정구역(지역 locKo 는 웹 값 그대로)"}
@@ -615,24 +841,30 @@ def plan(inp, coord, text, commit, date):
                 was["regionEn"], new["regionEn"] = r["regionEn"], en
         to = new.get("locKo") or new.get("pickCity")
         ev = summary[field].format(to=to) + f" (Android 글자 점검 채택) · {kakao_search(r['ko'])}"
-        d["fixId"] = add_fix(id=pid, field=field, was=was, set=new,
-                             source=f"android {commit} text-fixes#{i}", evidence=ev)
+        new, src, ev = recheck(pid, field, f, new, f"android {commit} text-fixes#{i}", ev)
+        d["fixId"] = add_fix(id=pid, field=field, was=was, set=new, source=src, evidence=ev)
         if pid in SIGNGU_WITH_REGION:
             code, ref = SIGNGU_WITH_REGION[pid]
             if r["signgu"] != code:
-                n = add_fix(id=pid, field="signgu", was={"signgu": r["signgu"]},
-                            set={"signgu": code}, source=f"android {commit} text-fixes#{i}",
-                            evidence=f"도시 고침({to})에 맞춘 시군구 코드: 가까운 {ref}"
-                                     f"({by[ref]['ko']})와 같은 {code} · {kakao_search(r['ko'])}",
-                            decidedBy="data/user-rule")
+                code_set, src, ev = recheck(pid, "signgu", f, {"signgu": code}, f"android {commit} text-fixes#{i}",
+                                            f"도시 고침({to})에 맞춘 시군구 코드: 가까운 {ref}"
+                                            f"({by[ref]['ko']})와 같은 {code} · {kakao_search(r['ko'])}")
+                n = add_fix(id=pid, field="signgu", was={"signgu": r["signgu"]}, set=code_set, source=src,
+                            evidence=ev, decidedBy="data/user-rule")
                 d["fixId"] = f"{d['fixId']} {n}"
 
-    # 3) 상세 직접 반영
+    # 3) 상세 직접 반영. 공식 출처로 다시 확인한 상세 글(OFFICIAL_DETAILS)은 확인한 Android 글이거나 이 레포가
+    #    다시 쓴 글("set")
     details = copy.deepcopy(inp["details"])
     for i, f, d in tj:
         if "detail" not in d:
             continue
         path, new = d["detail"]
+        rc = OFFICIAL_DETAILS.get(tuple(path[:2]))
+        if rc is not None:
+            if "set" in rc:
+                new = {k: rc["set"][k] for k in new}
+            official.add(("detail", *path[:2]))
         tgt = details.setdefault(path[0], {})
         if len(path) > 1:
             tgt = tgt.setdefault(path[1], {})
@@ -828,7 +1060,7 @@ def plan(inp, coord, text, commit, date):
            "coordDuplicates": dups, "pickcity": pick_allow, "regionShapes": region_allow,
            "coord": cj, "text": tj, "newDupGroups": new_groups, "unresolvedDups": unresolved,
            "aliasesAdded": list(aliases.items()), "skipped": skipped, "beyondApp": beyond,
-           "coordBasis": basis, "srcByText": sorted(src_fixed), "commit": commit}
+           "coordBasis": basis, "srcByText": sorted(src_fixed), "official": sorted(official), "commit": commit}
     return out
 
 
@@ -995,10 +1227,25 @@ def main(argv=None):
     commit, coord, text = read_android(a.android, a.ref)
     try:
         out = plan(inp, coord, text, commit, date)
-        public_names(out, {r["id"]: r for r in place_build.build(inp)},
-                     read_web_copy(a.android, a.ref, {f["file"] for f in coord + text}))
+        by = {r["id"]: r for r in place_build.build(inp)}
+        web_copy = read_web_copy(a.android, a.ref, {f["file"] for f in coord + text})
+        public_names(out, by, web_copy)
     except (ValueError, place_build.BuildError) as e:
         sys.exit(f"흡수하지 못했습니다: {e}")
+    names = {r["ko"] for r in by.values()} | {r["en"] for r in by.values() if r["en"]}
+    new = overture_only_text(out, web_copy, names)
+    bad = overture_text_cells(out, new)
+    if bad:   # 칸 위치만 적는다(글은 옮기지 않는다)
+        sys.exit("판정표 식별 칸에 Overture 를 근거로 쓴 고침만이 새로 넣은 글이 있어 쓰지 않습니다(CLAUDE.md 1번):\n  "
+                 + "\n  ".join(f"{s} #{r} {c}" for s, r, c in bad))
+    bad = overture_text_values(out, inp, new)
+    if bad:   # 자리만 적는다
+        sys.exit("장소 값에 Overture 를 근거로 쓴 고침만이 새로 넣은 글이 있어 쓰지 않습니다(공식 출처로 다시 확인해 "
+                 "OFFICIAL_TEXT·OFFICIAL_DETAILS 에 넣는다):\n  " + "\n  ".join(f"{p} {w}" for p, w in bad))
+    unused = ({("text", *k) for k in OFFICIAL_TEXT} | {("detail", *k) for k in OFFICIAL_DETAILS}) - set(out["official"])
+    if unused:
+        sys.exit("공식 출처 재확인 표에 이 흡수가 쓰지 않은 항목이 있습니다:\n  " +
+                 "\n  ".join(" ".join(k) for k in sorted(unused)))
     c, t = counts(out)
     print(f"Android {commit}: 좌표 고침 {len(coord)}행 · 글자 고침 {len(text)}행 · decidedAt {date}")
     for k, v in sorted(c.items()):

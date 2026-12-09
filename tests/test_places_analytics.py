@@ -9,6 +9,7 @@ seeded·accepted·history). 둘 다 아니면 한국어 이름. 1단계(analytic
 나가지 않는다. nameEnSource 는 고침이 en 을 바꿔도 그대로라, official 장소의 en 을 Android 글자 고침이 바꾼
 17곳은 앱이 고른 영어 이름이 English 에 나간다. 사용자 결정(2026-12-03)대로 웹과 같게 쓰며, 공식 중일 이름을 비운
 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그 이름이 상위 시설의 잘못된 공식 영어 이름을 대신한다.
+그중 10곳의 이름은 2026-12-09 에 공식 출처로 다시 확인했다(docs/pipeline.md '공식 출처 재확인').
 아래 시험이 그 17곳 목록을 고정한다.
 """
 import copy

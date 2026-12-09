@@ -98,7 +98,7 @@ v1(PoC HTML 추출본 3,109곳)의 필드 32개는 이름과 뜻을 그대로 �
 | `stayMin` | int \| null | 권장 체류시간(분) |
 | `hours` | string \| null | 운영시간. 자유 형식 문자열이라 파싱하지 말 것 |
 | `youtubeId` | string \| null | 연결된 영상 ID. 없으면 영상 없는 장소 |
-| `sourceKo` / `sourceEn` | string \| null | 좌표 근거. 웹·앱 장소 시트의 「좌표 기준」 줄이다(`places/details.jsonl` 의 `src`). ` · ` 로 이은 조각으로, 앞은 장소가 들어온 명단(예: `국가유산 보물 소재지(보물 1건)`), 끝은 좌표를 얻은 방법(`주소 기준 좌표` · `위키백과 좌표` · `대략 위치` 등)이다. 좌표를 고칠 때 이 글도 같이 고치는 것이 규칙이지만(`docs/pipeline.md`) 지난 웹 고침은 늘 그러지 않았다: 지금 좌표가 웹 고침인 active 265곳 중 81곳은 웹이 좌표만 고치고 이 글은 고치기 전 그대로 두어, 끝 조각(`… 구글 지오코딩` · `대략 위치` · `… 주소 기반 좌표` 등)이 지금 좌표가 아니라 고치기 전 좌표를 얻은 방법일 수 있다. 8단계 Android 좌표가 지금 좌표인 active 1,202곳은 `sourceKo` 끝 조각이 그 고침의 출처·정밀도 문구다: Overture 장소 점 그대로면 `Overture 장소 좌표`(대략 위치면 `Overture 장소 기준 대략 위치`), 그 밖은 `앱 점검 좌표`(대략 위치면 `앱 점검 기준 대략 위치`). `sourceEn` 은 영어가 있던 214곳만 같은 방법으로 끝 조각을 `Overture Maps place coordinates` · `Approximate location from an Overture Maps place` · `App-checked coordinates` · `App-checked approximate location` 으로 바꾸고, 영어가 없던 988곳은 null 그대로다. Android 좌표를 받은 나머지 5곳은 Android 글자 고침이 쓴 근거 글이다. 한국어 화면은 `sourceKo`(없으면 `sourceEn`) 원문을 보인다. 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다(같은 조각은 한 번만 보이고, 남는 것이 없으면 그 줄을 숨긴다). 위 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 번역표에 en·zh·ja·es 로 넣었다. 이 문구가 표에 없는 예전 웹·앱에서는 영어가 없는 988곳의 외국어 화면에서 그 한국어 문구가 빠지고, 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다 |
+| `sourceKo` / `sourceEn` | string \| null | 좌표 근거. 웹·앱 장소 시트의 「좌표 기준」 줄이다(`places/details.jsonl` 의 `src`). ` · ` 로 이은 조각으로, 앞은 장소가 들어온 명단(예: `국가유산 보물 소재지(보물 1건)`), 끝은 좌표를 얻은 방법(`주소 기준 좌표` · `위키백과 좌표` · `대략 위치` 등)이다. 좌표를 고칠 때 이 글도 같이 고치는 것이 규칙이지만(`docs/pipeline.md`) 지난 웹 고침은 늘 그러지 않았다: 지금 좌표가 웹 고침인 active 265곳 중 81곳은 웹이 좌표만 고치고 이 글은 고치기 전 그대로 두어, 끝 조각(`… 구글 지오코딩` · `대략 위치` · `… 주소 기반 좌표` 등)이 지금 좌표가 아니라 고치기 전 좌표를 얻은 방법일 수 있다. 8단계 Android 좌표가 지금 좌표인 active 1,202곳은 `sourceKo` 끝 조각이 그 고침의 출처·정밀도 문구다: Overture 장소 점 그대로면 `Overture 장소 좌표`(대략 위치면 `Overture 장소 기준 대략 위치`), 그 밖은 `앱 점검 좌표`(대략 위치면 `앱 점검 기준 대략 위치`). `sourceEn` 은 영어가 있던 214곳만 같은 방법으로 끝 조각을 `Overture Maps place coordinates` · `Approximate location from an Overture Maps place` · `App-checked coordinates` · `App-checked approximate location` 으로 바꾸고, 영어가 없던 988곳은 null 그대로다. Android 좌표를 받은 나머지 5곳(na4·ywx7·ywx9·gjx20·jdx72)은 Android 글자 고침이 근거를 적은 곳이고, 그 글은 공식 출처로 다시 확인했다 — 사실이 모두 확인된 na4·ywx9 는 그대로, ywx7·gjx20·jdx72 는 확인한 사실만으로 이 레포가 다시 썼다(`docs/pipeline.md` '공식 출처 재확인'). 한국어 화면은 `sourceKo`(없으면 `sourceEn`) 원문을 보인다. 외국어 화면(웹 `sourceText`, 앱의 같은 함수)은 `sourceEn ?? sourceKo` 를 ` · ` 조각으로 나눠, 4개 언어 번역표(웹 `src/features/translations/data/sources.json`, 앱은 그 사본)에 있는 조각은 그 언어로 옮기고, 한글이 없는 조각은 그대로 두고, `Google geocoding: 중구 …` 처럼 한글 없는 머리말 뒤에 한국어 주소가 붙은 조각은 머리말만(번역표에 있으면 옮겨서) 남기고, 나머지 한국어 조각은 뺀다(같은 조각은 한 번만 보이고, 남는 것이 없으면 그 줄을 숨긴다). 위 한국어 문구 4개와 영어 문구 4개는 9단계 웹이 그 번역표에 en·zh·ja·es 로 넣었다. 이 문구가 표에 없는 예전 웹·앱에서는 영어가 없는 988곳의 외국어 화면에서 그 한국어 문구가 빠지고, 영어가 있는 214곳은 영어 문구가 옮겨지지 않은 채 나온다 |
 | `descKo` / `descEn` | string \| null | 장소 상세 설명. 한국어는 전부, 영어는 일부만 |
 | `imageUrl` / `imageCredit` | string \| null | 대표 사진과 출처. 183곳만 있다 |
 | `kakaoUrl` | string \| null | 카카오맵 장소 페이지. active 1,931곳 |
@@ -123,7 +123,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | `yt` | bool | 영상 장소 표식 |
 | `signgu` | string | 5자리 시군구 코드 또는 `""` |
 | `nameZh` / `nameJa` | string \| null | 공식 중·일 이름(앱 번역 이름은 웹 번역 파일에만 있다). 상위 시설 이름이 잘못 붙어 있던 7곳 13개는 고침으로 비웠다(null, 사용자 결정 2026-12-03) |
-| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android)이 고른 이름이고, 그래서 analytics English 열에 나간다. 사용자 결정(2026-12-03): 이 17곳의 앱 이름을 웹과 같게 analytics English 에도 쓰고, 출처 표기는 `official` 그대로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 그 장소가 아니라 상위 시설의 이름이었으므로, 앱 이름이 그 잘못된 영어 이름을 대신한다 |
+| `nameEnSource` | string | `official`(시작값 영어 이름이 원천 영어 이름) · `app`(원천에 없어 앱이 만든 번역). 고침이 `nameEn` 을 바꿔도 이 값은 그대로다 — 8단계 Android 글자 고침이 official 영어 이름을 바꾼 17곳(ctt111·ctt234·ctt281·ctt283·rs2·rs3·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs508·rs525·rs548)은 `official` 이지만 지금 `nameEn` 은 앱(Android) 고침이 바꾼 이름이고, 그래서 analytics English 열에 나간다. 그중 근거 글이 Overture 장소를 쓴 고침의 10곳(rs2·rs11·rs46·rs99·rs138·rs186·rs215·rs432·rs503·rs548)의 이름은 공식 출처로 다시 확인했다: 공식 영어 이름(하이원 콘도 2곳은 같은 공식 페이지의 브랜드를 붙인 것)이거나, 공식 영어 이름이 없어 운영사 공식 한국어 이름을 이 레포가 옮긴 것이다(2026-12-09, `docs/pipeline.md` '공식 출처 재확인'). 사용자 결정(2026-12-03): 이 17곳의 앱 이름을 웹과 같게 analytics English 에도 쓰고, 출처 표기는 `official` 그대로 둔다. 그중 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 원래 공식 영어 이름도 그 장소가 아니라 상위 시설의 이름이었으므로, 앱 이름이 그 잘못된 영어 이름을 대신한다 |
 | `contentId` | string \| null | TourAPI contentid(아직 비어 있다) |
 | `coordSource` / `coordPrecision` | int \| null / string \| null | 지금 좌표를 만든 고침(`places/fixes.csv` fixId)과 정밀도(`exact` · `approx` = 고친 점이 반경 몇백 m 안의 대략 위치. 고침에 적지 않았으면 null) |
 | `badgeSource` | int \| null | 배지를 바꾼 고침 fixId |
@@ -145,11 +145,11 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 | 파일 | 웹·analytics 자리 | 비고 |
 |---|---|---|
 | `web/planner/{places,added-places,place-details,signgu,place-aliases,place-ledger,place-tombstones}.json` | `src/features/planner/data/` | 통째로 같은 바이트 |
-| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴) |
+| `web/planner/regions.core.json` | `regions.json` 의 `regions`·`cities`·`placeCounts` | 웹이 hubs·origins 와 합친다(prettier 꼴). `cities` 의 `lat`·`lng` 는 `data/mapping/cities.json` 의 도시 중심(그 도시 장소들의 평균점, 평균점이 바다이거나 다른 시군이면 시청·군청. 예산은 사용자가 정한 예외로 군청 쪽이다 — `docs/pipeline.md` '장소가 아닌 위치 레코드') |
 | `web/translations/place-names.en.json` | 같은 이름 | `nameEnSource=app` 인 곳의 영어 이름 |
 | `web/names/{zh,ja}.places.json` | `names/data/{zh,ja}.json` 의 `places` | 공식 이름만 |
 | `web/course/places.fields.json` | `course/data/places.json` 의 같은 id | 좌표·배지(lat·lng·k100·un·bf)만. 테마 층 소유 4행 제외 |
-| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 앱이 고른 영어 이름이 웹과 같게 나간다(사용자 결정 2026-12-03). 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그래서 상위 시설의 영어 이름 대신 그 장소의 이름이 나간다 |
+| `analytics/tour-places.csv` | `analysis/tour-places.csv` | 17열, BOM·CRLF. 카테고리=catFinal, 中文·日本語=공식 이름만, English=`nameEnSource=official` 인 장소의 en 또는 사람이 고친 이름(fixes.csv name 의 en. 앱이 만든 고침은 세지 않는다), 둘 다 아니면 한국어 이름. 그래서 `nameEnSource=app` 장소의 앱 이름은 빠지지만, official 장소의 en 을 Android 글자 고침이 바꾼 17곳(`nameEnSource` 행)은 그 고침이 바꾼 영어 이름(10곳은 공식 출처로 다시 확인한 이름)이 웹과 같게 나간다(사용자 결정 2026-12-03). 공식 중일 이름을 비운 7곳(rs525·rs186·rs46·rs138·rs508·rs215·rs548)은 그래서 상위 시설의 영어 이름 대신 그 장소의 이름이 나간다 |
 | `analytics/{place_signgu.json, place_aliases.csv, place_tombstones.csv}` | `analysis/` | |
 
 ### 주의
@@ -175,7 +175,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
   한 덩어리로 뒤에 밀려, 사실상 "데이터랩에 있나 없나"로 목록이 갈린다.
   **화면에는 `데이터랩 인기 3위` 같은 배지로 붙인다.** 지역 CSV 를 더 받으면
   한 지역당 18~44곳씩 는다
-- **전체 응답이 약 6.1MB 다**(6,114,464바이트, 압축 없이, active 4,827곳 — `TestClient` 로 잰 값. `tests/test_places_api.py` 가 지금 응답과 같은지 본다). `GET /v1/places` 는 `region` 으로 거르거나
+- **전체 응답이 약 6.1MB 다**(6,114,506바이트, 압축 없이, active 4,827곳 — `TestClient` 로 잰 값. `tests/test_places_api.py` 가 지금 응답과 같은지 본다). `GET /v1/places` 는 `region` 으로 거르거나
   `offset`·`limit` 으로 나눠 받는다. `count` 는 거른 뒤의 전체 수이고
   `places` 는 그중 잘라 보낸 조각이다
 - **`stayMin` 은 추정값이다.** 고유값이 21개뿐이고 99.9%가 10분 배수라,
@@ -214,7 +214,7 @@ v2 에서 더한 필드(backend `PlaceResponse` 는 아직 32개만 읽어 새 �
 |---|---|
 | `sources[].attribution` | 화면에 그대로 보여 줄 표기 한 줄 |
 | `sources[].licenses[]` | SPDX id·이름·URL·적용 대상. 어느 좌표가 Foursquare 레코드에서 왔는지 기록하지 않았으므로 둘 다 적는다(NOTICE). `text` 는 전문 경로이고, 서버에 전문이 없으면 `null` |
-| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다 |
+| `sources[].covers` | 해당하는 데이터: `/v1/places` 의 `lat`·`lng` 중 지금 좌표(`coordSource`)가 Overture 를 근거로 쓴 좌표 고침(`places/fixes.csv`)인 active 장소. `fixes` 는 그 고침 수(= 장소 수, 지금 1,192곳), `pointCoords` 는 고친 좌표가 Overture 장소 점 좌표 그대로인 수(693), `checkedOnly` 는 Overture 장소와 대조만 한 수(499). 수는 `places.manifest.json` 의 `externalSources.overture`(빌드가 fixes.csv 에서 센 값)이고, `tests/test_places_api.py` 가 fixes.csv 와 places.json `coordSource` 로 다시 세어 맞는지 본다. 이름·주소·카테고리는 옮기지 않았다. 도시 중심 3곳(`data/mapping/cities.json` 예산·신안·안산, Overture 와 대조만 함)은 이 API 가 주지 않는 좌표라(웹 투영 `regions.core.json` 에만 있다) 세지 않고 `notice` 에만 적힌다 |
 | `notice` | 레포 루트 `NOTICE` 전문(영어 본문 + 한국어 요약) |
 
 `GET /v1/attribution/licenses/{spdx}` 는 `LICENSES/<spdx>.txt` 원문을 `text/plain` 으로 준다(없는 id 는 404).

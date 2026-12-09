@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "buildCmd": "make places",
-  "inputsSha": "49d11584f220300b440717abee5df3bb58933c5d8eea3f1351b5355e6e63ed18",
+  "inputsSha": "fd41e767fb3c64fb507a09742655ac92cd2b6336c396128980aaaafa8de0cf3f",
   "inputs": [
     {
       "path": "data/derived/categories.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/mapping/cities.json",
-      "sha256": "0764181a4eebf4d7ecc944d61db2e44fd75dbff0dd8400389ca55eda470efaaf",
+      "sha256": "8371e08fca85486e14b5e2ff7b6689a9e37f3f6ff946a727810460f8c6290b35",
       "rows": 6
     },
     {
@@ -45,12 +45,12 @@
     },
     {
       "path": "places/details.jsonl",
-      "sha256": "ae83af696cceb90b6663d217bf8c7d2b8048676b9577b0ad3c8661e1c5061be9",
+      "sha256": "d25bcd118198f35595a276c373bb409c77b49ff603d149b18a3734967cf86932",
       "rows": 4987
     },
     {
       "path": "places/fixes.csv",
-      "sha256": "7d135c48c83ea22b6d04098154ad66166ccb7fbbc48e9035a9e0d7b67c9a1296",
+      "sha256": "c3f102e4b1e4290acce6af7c5b77c7b0c692adc18641bd8c1d70bb0ff38d78c3",
       "rows": 1663
     },
     {
@@ -108,7 +108,7 @@
       "rows": 42
     },
     "data/derived/analytics/tour-places.csv": {
-      "sha256": "6270b9f678dadfb45d94a0e86b3dda5bc201dee42e0a7ad52d69e156b5129a40",
+      "sha256": "784e68d444794d8ce5c287225553f64d8a1c7b6c16439c0482173769d1c1f0bb",
       "rows": 4827
     },
     "data/derived/place-aliases.json": {
@@ -116,7 +116,7 @@
       "rows": 118
     },
     "data/derived/places.json": {
-      "sha256": "5b3cf65e420390c43fdf9a22ddc4e3a4c0e56fefe7c9876838fb10d112bbbf26",
+      "sha256": "6ad8f08969e8907d9ed16a92ac586638938f5dbc66975ab8d4b2c41a4318957b",
       "rows": 4987
     },
     "data/derived/web/course/places.fields.json": {
@@ -140,7 +140,7 @@
       "rows": 118
     },
     "data/derived/web/planner/place-details.json": {
-      "sha256": "f9b4a1e7a8ed78e086c9e9c8b94501b0ddc6a4c63d9a309ce90c6f28a474e009",
+      "sha256": "38acfd15d062ccc20670a763746caf016a7aca2a3f0db1ac77054bc3c4a3e8fc",
       "rows": 4827
     },
     "data/derived/web/planner/place-ledger.json": {
@@ -152,11 +152,11 @@
       "rows": 42
     },
     "data/derived/web/planner/places.json": {
-      "sha256": "ab78bfa0292445994b6a284ed6906dfb598bf81085ab54675d721de8ba3e4b2a",
+      "sha256": "d20ec874c69fe4472e9494c04d9b8ea17c2e0ddf1c663d0bf7b01d4a5cedb24b",
       "rows": 3020
     },
     "data/derived/web/planner/regions.core.json": {
-      "sha256": "c2b6180e9f7b1a3b6084431600afdb343688b7fb4d6247a5509dfd4ff5959479",
+      "sha256": "31422e26dce1159a87e94281cc1e4a41a5d2d8966f08685b6fb13e65ddfe4a14",
       "rows": 3
     },
     "data/derived/web/planner/signgu.json": {
@@ -216,5 +216,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-03T05:13:37+00:00"
+  "generatedAt": "2026-12-09T04:50:27+00:00"
 }
