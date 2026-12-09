@@ -2,9 +2,8 @@ yuramit-data
 Third-party data notice
 
 This repository redistributes coordinate values that come from Overture Maps
-data, and address text of tourist information centers part of which may come
-from Overture Maps data. The notice below applies to those values wherever
-they appear in this repository:
+data. The notice below applies to those values wherever they appear in this
+repository:
   - places/fixes.csv (`set`, and the Kakao Map links in `evidence`);
   - data/mapping/cities.json (`lat`, `lng` of the cities Yesan, Sinan and
     Ansan);
@@ -13,9 +12,6 @@ they appear in this repository:
     `kakaoAndroid` link), places/review/bed0775-13.csv (`androidLat`,
     `androidLng`) and places/review/android-locations.csv (`setLat`,
     `setLng`);
-  - the review sheet places/review/android-text-fixes.csv (`target` and
-    `keys` of its 36 rows for translations/addresses.en.json: address text of
-    tourist information centers, see "Address text" below);
   - the outputs built from them under data/derived/ (places.json, web/* and
     analytics/* projections).
 
@@ -29,9 +25,8 @@ Source
   Overture Maps, places theme, release 2026-09-23.1.
 
 What was taken
-  Coordinate values (latitude and longitude), and possibly some address text
-  of tourist information centers (see "Address text" below). No Overture
-  names, categories or other attributes were copied.
+  Coordinate values (latitude and longitude) only. No Overture names,
+  addresses, categories or other attributes were copied.
   The coordinates came in through the coordinate fixes of the Android app
   (OREUM-IT/yuramit-android). 1,192 of the 1,207 absorbed Android coordinate
   fixes used Overture places as evidence:
@@ -44,19 +39,6 @@ What was taken
   Sinan and Ansan) in data/mapping/cities.json also come from Android
   coordinate fixes. All 3 were only checked against Overture places; none of
   them is an Overture place point coordinate.
-  Address text: the step-8 review sheet places/review/android-text-fixes.csv
-  lists the Android text fixes that step 8 deferred. In its 36 rows for
-  translations/addresses.en.json (the web app's English address table),
-  `target` and `keys` hold the Korean address of a tourist information center
-  that the Android fixes put in as a new key. For all 36, the Android fix of
-  the address table or the fix that set the same address in planner/tic.json
-  used Overture places as evidence. We did not record whether each address was
-  copied from an Overture place or was an official address only checked
-  against Overture, so some of this address text may come from Overture Maps
-  data, and this notice applies to it. 33 of the 36 address strings appear
-  nowhere else in this repository; the other 3 are also the addresses of
-  places that this repository took from the web app's public data. The step-12
-  review sheet places/review/android-locations.csv leaves these cells empty.
 
 What changed
   On 2026-12-03 these coordinates were absorbed into places/fixes.csv as
@@ -68,16 +50,21 @@ What changed
   data/mapping/cities.json, the build wrote them into
   data/derived/web/planner/regions.core.json, and the review sheet
   places/review/android-locations.csv repeats them next to the earlier
-  values. The step-8 review sheet places/review/android-text-fixes.csv
-  (also 2026-12-03) records the address text above as the target of deferred
-  text fixes; it was not absorbed into the place data or the data/derived/
-  outputs. Consumers of this repository (yuramit-frontend, yuramit-analytics,
-  the data API) copy or serve those outputs. The data API also serves this
+  values. Consumers of this repository (the web app yuramit-web, a private
+  repository that replaced the frozen yuramit-frontend; yuramit-analytics; the
+  data API) copy or serve those outputs. The data API also serves this
   notice and the license texts (GET /v1/attribution). The counts are also
   recorded in data/derived/places.manifest.json under
-  externalSources.overture. The data API does not serve city coordinates or
-  the address text above, so the counts in GET /v1/attribution and in the
-  manifest cover the place coordinate fixes only.
+  externalSources.overture. The data API does not serve city coordinates, so
+  the counts in GET /v1/attribution and in the manifest cover the place
+  coordinate fixes only.
+  History: before step 12, `target` and `keys` of the 36 rows for
+  translations/addresses.en.json in the review sheet
+  places/review/android-text-fixes.csv (72 cells) held Korean address text of
+  tourist information centers that Android fixes whose evidence used Overture
+  places had put in, some of which may be Overture address text; step 12
+  emptied those 72 cells (no other cell held such text), earlier commits of
+  this repository still contain the text, and this notice covers it there.
 
 License
   The Overture Maps places theme is licensed under the
@@ -111,15 +98,13 @@ Overture 장소를 근거로 썼다: 693행은 Overture 장소 점 좌표를 그
 (source 끝이 "overture 2026-09-23.1"). 12단계(2026-12-03)에는 data/mapping/cities.json 의
 도시 중심 3곳(예산·신안·안산) 좌표도 Android 좌표 고침에서 받았다(판정표
 places/review/android-locations.csv 의 setLat·setLng, 산출물 web/planner/regions.core.json). 셋 다
-Overture 장소와 대조만 했고 Overture 점 좌표가 아니다. 8단계 글자 판정표
-places/review/android-text-fixes.csv 의 번역표 translations/addresses.en.json 36행 target·keys 에는
-Android 고침이 새 키로 넣은 관광안내소 한국어 주소가 있다. 36행 모두 그 번역표 고침이나 같은 주소를
-planner/tic.json 에 넣은 고침이 Overture 장소를 근거로 썼고, 주소를 Overture 장소에서 그대로 옮겼는지
-공식 주소를 Overture 와 대조만 했는지 기록하지 않았으므로 그 주소 글 일부는 Overture 에서 왔을 수 있어
-이 표기를 적용한다(36개 중 33개는 이 레포의 다른 곳에 없고, 3개는 웹 공개 데이터에서 받은 장소 주소와
-같다. 12단계 판정표 android-locations.csv 는 그 칸을 비운다). data API 는 도시 좌표와 이 주소 글을 주지
-않으므로 GET /v1/attribution 과 manifest 의 수는 장소 좌표 고침만 센다. 그 밖에 옮긴 것은 좌표
-값뿐이다(이름·카테고리 없음).
+Overture 장소와 대조만 했고 Overture 점 좌표가 아니다. data API 는 도시 좌표를 주지 않으므로
+GET /v1/attribution 과 manifest 의 수는 장소 좌표 고침만 센다. 옮긴 것은 좌표 값뿐이다
+(이름·주소·카테고리 없음).
+이력: 12단계 전에는 판정표 places/review/android-text-fixes.csv 의 번역표
+translations/addresses.en.json 36행 target·keys(72칸)에 Overture 장소를 근거로 쓴 Android 고침이 넣은
+관광안내소 한국어 주소 글(일부는 Overture 주소 원문일 수 있다)이 있었으나, 12단계에서 그 72칸을 모두
+비웠고(그 밖에 그런 글이 든 칸은 없다) 그 글이 남은 이 레포의 이전 커밋에는 이 표기를 적용한다.
 라이선스는 CDLA-Permissive-2.0(https://cdla.dev/permissive-2-0/)과, Foursquare 에서 온 레코드에
 붙는 Apache-2.0(https://www.apache.org/licenses/LICENSE-2.0)이다. 어느 레코드가 Foursquare 에서
 왔는지 기록하지 않았으므로 둘 다 적는다. 전문은 LICENSES/ 에 있다. OpenStreetMap 데이터가 없어

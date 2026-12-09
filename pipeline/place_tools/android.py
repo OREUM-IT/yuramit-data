@@ -47,6 +47,9 @@
     으로 빼고 판정표 메모에 남긴다. 앱이 옮긴 값은 이 결과와 같아야 한다(verify)
   - 흡수 뒤 수기 표(places/manual) 행이 '신규' 로 바뀌면 흡수 전 붙던 장소로 placeId 핀을 단다
   - 판정표 name 열에는 원장 이름이나 웹 공개 파일에 있는 이름만 쓴다(Android 가 쓴 꼬리표는 뺀다)
+  - 판정표 식별 칸(target·name·keys·note)에는 Overture 를 근거로 쓴 고침만이 새로 넣은 글을 쓰지 않는다(CLAUDE.md
+    1번). 번역표 addresses.en.json(키가 Android 고침이 넣은 관광안내소 주소 글) 행은 target·name·keys 를 비우고
+    판정표·row 로만 찾는다. 쓰기 전에 overture_text_cells 로 확인하고, 그런 칸이 있으면 쓰지 않는다(12단계)
 
 근거(evidence)는 한 줄 요약과 URL(카카오맵 링크, Overture 를 근거로 쓴 고침은 overturemaps.org)만
 적는다. Android 근거 원문(why)은 옮기지 않는다(CLAUDE.md 1번) — 태그를 짧은 분류명으로 바꿔 쓴다.
@@ -138,6 +141,13 @@ NOT_PLACE = {                  # 장소가 아닌 위치 레코드 → 12단계
     "planner/stays.json", "planner/ferry.json", "translations/names.en.json",
     "planner/wide.json",
 }
+# 키가 Android 고침이 새로 넣은 관광안내소 주소 글인 번역표(웹 영어 주소표). 1a77e1f 의 36행 모두 그 고침이나 같은
+# 주소를 tic.json 에 넣은 고침이 Overture 를 근거로 썼고, 주소를 Overture 에서 옮겼는지 대조만 했는지 기록하지
+# 않았다. 그래서 CLAUDE.md 1번(Overture 주소 원문을 옮기지 않는다)대로 판정표에 target·name·keys 를 쓰지 않고
+# 판정표·row(= 고침 번호)로만 찾는다(12단계. 12단계 판정표 android-locations.csv 도 같다)
+ADDRESS_KEY_TABLE = "translations/addresses.en.json"
+# 판정표의 식별 칸. Overture 를 근거로 쓴 고침만이 새로 넣은 글은 이 칸에 들어가지 않는다(overture_text_cells)
+IDENTITY_COLUMNS = ("target", "name", "keys", "note")
 
 ANDROID_FIX_COLUMNS = ("row", "file", "target", "name", "decision", "fixId", "review",
                        "wasLat", "wasLng", "setLat", "setLng", "canonLat", "canonLng",
@@ -185,6 +195,54 @@ def public_names(out, by, web_copy):
                 quoted = json.dumps(d["name"], ensure_ascii=False)
                 if quoted not in web_copy.get(d["file"], ""):
                     d["name"] = ""
+
+
+def _strings(v):
+    """값 안의 글(dict 의 값과 list 의 원소를 따라 들어간다. 안쪽 dict 의 키는 필드 이름이라 보지 않는다)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from _strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _strings(x)
+
+
+def overture_only_text(out, web_copy, names):
+    """Overture 를 근거로 쓴 고침(uses_overture)만이 새로 넣은 글: 그 고침의 set 값(was 와 다른 것) 안의 글과 새
+    키·경로 중 웹 공개 파일 사본(고치기 전 웹 값)에 없고 정본 장소 이름도 아닌 것. 그 고침이 글을 Overture 에서
+    옮겼는지 대조만 했는지 기록하지 않았으므로 판정표에 옮기지 않는다(CLAUDE.md 1번). names: 정본 이름(ko·en)."""
+    web = "".join(web_copy.values())
+    new = set()
+    for key in ("coord", "text"):
+        for _, f, _ in out[key]:
+            if not uses_overture(f.get("why")):
+                continue
+            was = f.get("was") or {}
+            cand = [p for p in f.get("path") or [] if isinstance(p, str)]
+            for k, v in (f.get("set") or {}).items():
+                if v != was.get(k):
+                    cand.extend(_strings(v))
+                if not f.get("match") and not f.get("path"):    # {키: 값} 표의 키
+                    cand.append(k)
+            for s in cand:
+                if len(s) >= 2 and json.dumps(s, ensure_ascii=False) not in web and s not in names:
+                    new.add(s)
+    return new
+
+
+def overture_text_cells(out, new):
+    """판정표 식별 칸(IDENTITY_COLUMNS) 중 new(overture_only_text) 의 글이 든 칸 [(판정표, row, 열)]. 비어야 한다."""
+    cells = []
+    for sheet, rows in (("android-fixes.csv", coord_table(out["coord"])),
+                        ("android-text-fixes.csv", text_table(out["text"]))):
+        for r in rows:
+            for col in IDENTITY_COLUMNS:
+                v = str(r.get(col) or "")
+                if v and any(s in v for s in new):
+                    cells.append((sheet, r["row"], col))
+    return cells
 
 
 # ── 짧은 분류명 (근거 원문은 옮기지 않는다) ────────────────────────────────
@@ -448,6 +506,8 @@ def judge_text(inp, by, text, merges_keep):
             d.update(decision="deferred-9", note="웹 전용 층: 9단계 웹 PR 에서 웹 파일에 직접")
         elif cls == "장소 아님":
             d.update(decision="deferred-12", note="장소가 아닌 레코드: 12단계(places/locations.csv)")
+            if fl == ADDRESS_KEY_TABLE:
+                d.update(target="", name="", keys="")     # 주소 글을 옮기지 않는다(판정표·row 로 찾는다)
         elif fl in PLANNER:
             pid = f["match"]["id"]
             r = by.get(pid)
@@ -995,10 +1055,16 @@ def main(argv=None):
     commit, coord, text = read_android(a.android, a.ref)
     try:
         out = plan(inp, coord, text, commit, date)
-        public_names(out, {r["id"]: r for r in place_build.build(inp)},
-                     read_web_copy(a.android, a.ref, {f["file"] for f in coord + text}))
+        by = {r["id"]: r for r in place_build.build(inp)}
+        web_copy = read_web_copy(a.android, a.ref, {f["file"] for f in coord + text})
+        public_names(out, by, web_copy)
     except (ValueError, place_build.BuildError) as e:
         sys.exit(f"흡수하지 못했습니다: {e}")
+    names = {r["ko"] for r in by.values()} | {r["en"] for r in by.values() if r["en"]}
+    bad = overture_text_cells(out, overture_only_text(out, web_copy, names))
+    if bad:   # 칸 위치만 적는다(글은 옮기지 않는다)
+        sys.exit("판정표 식별 칸에 Overture 를 근거로 쓴 고침만이 새로 넣은 글이 있어 쓰지 않습니다(CLAUDE.md 1번):\n  "
+                 + "\n  ".join(f"{s} #{r} {c}" for s, r, c in bad))
     c, t = counts(out)
     print(f"Android {commit}: 좌표 고침 {len(coord)}행 · 글자 고침 {len(text)}행 · decidedAt {date}")
     for k, v in sorted(c.items()):

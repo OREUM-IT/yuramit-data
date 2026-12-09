@@ -72,7 +72,7 @@ PoC HTML 과 데이터랩 원본을 읽지 않는다. `places/` 와 id 를 키�
 | 좌표·이름 등 고치기 | `make place-fix ID= FIELD= SET='{json}' SOURCE= EVIDENCE= [STATUS=accepted]` (공식 중일 이름 비우기: `FIELD=name SET='{"nameZh":null}'`) |
 | 점검·웹 대조 | `make place-audit [WEB=<웹 클론> REF=<커밋>] [ANALYTICS=<analysis 폴더>]` |
 | Android 앱 고침 흡수(8단계, 한 번 — 2026-12-03 에 끝났다. 재현용으로만 둔다) | `make place-android ANDROID=<yuramit-android 클론> [REF=<커밋>] [DATE=YYYY-MM-DD] [APPLY=1]` → `make places` (`fixes.csv` 에 Android 고침이 있으면 멈춘다. 재현 절차는 아래 'Android 앱 고침 흡수') |
-| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> [REF=<커밋>]` (기본 REF 는 시작값 커밋 868ae22. 합친 까닭을 웹 `scripts/data/same-places.csv` 에서 읽는데, 웹이 11단계에서 그 표를 지우면 그 뒤 커밋으로는 까닭이 비어 틀린 차이가 난다) |
+| 원장 대조 | `make place-ledger WEB=<웹 전체 이력 클론> [REF=<커밋>]` (기본 REF 는 시작값 커밋 868ae22. 합친 까닭을 웹 `scripts/data/same-places.csv` 에서 읽는데, 웹이 11단계에서 그 표를 지우면 그 뒤 커밋으로는 까닭이 비어 틀린 차이가 난다. 868ae22 는 동결된 옛 웹 저장소 `yuramit-frontend` 의 커밋이라 `WEB` 은 그 커밋이 든 클론이어야 한다: 공개 `yuramit-frontend` 클론이나, 웹 이관 PR(PR-1)이 머지 커밋으로 들어간 뒤의 `yuramit-web`(비공개) 클론. 없으면 도구가 웹을 읽기 전에 멈춘다) |
 | 시작값 다시 뜨기(4단계, 끝났다) | `make place-seed WEB=<전체 이력 클론> REF=<sha> FORCE=1 [POC=<PoC 클론>]` (사람이 고친 것이 덮인다. `FORCE=1` 이 없으면 멈추고, 있어도 `places/` 가 시작값 뒤에 고쳐졌으면 — `seed.json` 의 `inputsSha` 가 지금과 다르면, 8단계 흡수 뒤 지금이 그렇다 — 웹을 읽기 전에 멈춘다. 정말 처음부터 다시 뜨려면 `places/master.csv` 를 먼저 지운다. 수기 표의 `placeId` 핀만 (도시, 이름)으로 옮겨 붙이고, 옮길 행이 없으면 멈춘다) |
 
 - **id 는 저장된 값이다.** 다시 계산하지 않고, 기존 id 문자열을 바꾸지 않는다. 원장은 줄지 않는다
@@ -163,7 +163,9 @@ Android 고침이 있으면 멈춘다(그 뒤 고침은 `place-fix` pending 행)
 (`OFFICIAL_NAME_CLEAR_DATE`, 2026-12-03)이다. 결과는 입력·`--ref`·`--date` 로만 정해진다.
 커밋된 흡수는 아래처럼 다시 만들 수 있다(바이트까지 같다. manifest `generatedAt` 은 입력이 같으면 앞 값을 그대로 둔다).
 12단계가 흡수 뒤에 `data/mapping/cities.json` 의 도시 3곳과 `note` 를 바꿨으므로, 지금 HEAD 와 견주면 그
-차이만 나온다:
+차이만 나온다. 12단계는 도구도 고쳐 글자 판정표의 번역표 `addresses.en.json` 36행 `target`·`name`·`keys` 를 비워
+쓰게 하고 이 재현으로 그 판정표를 다시 만들었다(아래 '장소가 아닌 위치 레코드') — 재현은 지금 도구를 쓰므로
+`places/review` 는 HEAD 와 같다:
 
 ```bash
 git checkout 262ad91 -- places data/mapping/cities.json   # 흡수 전 입력으로(도구는 지금 것)
@@ -171,45 +173,53 @@ python -m pipeline.place_tools.android --android <yuramit-android 클론> --ref 
     --date 2026-12-03 --apply
 make places
 git diff --stat HEAD -- places data   # 12단계 차이만: cities.json(note · 예산·신안·안산 좌표),
-                                      # web/planner/regions.core.json(세 도시 좌표), places.manifest.json(해시)
+                                      # web/planner/regions.core.json(세 도시 좌표), places.manifest.json(해시).
+                                      # places/review 는 차이 없음
 git reset -q && git checkout -- places data   # 되돌리기
 ```
 
 #### 장소가 아닌 위치 레코드 (12단계, `places/review/android-locations.csv`)
 
 8단계가 미룬 Android 1a77e1f 고침 656건(좌표 판정표 `deferred` 467행 + 글자 판정표 `deferred-12` 189행)을
-사용자 결정(2026-12-03)대로 판정해 `places/review/android-locations.csv` 에 한 행씩 적었다. 8단계 판정표는
-고치지 않는다(위 재현이 그 판정표를 바이트까지 같게 만든다). 사람이 고치는 표라 도구가 쓰지 않는다.
+사용자 결정(2026-12-03)대로 판정해 `places/review/android-locations.csv` 에 한 행씩 적었다. 사람이 고치는 표라
+도구가 쓰지 않는다. 8단계 판정표는 흡수 도구가 쓰는 표라 손으로 고치지 않는다 — 12단계는 도구를 고쳐(번역표 주소
+36행의 `target`·`name`·`keys` 를 비운다, 아래) 위 재현으로 다시 만들었고, 그 밖의 행은 바뀌지 않았다.
 
 | 판정 | 행 | 내용 |
 |---|---|---|
 | `cities-accepted` | 3 | 도시 중심 예산·신안·안산(좌표 판정표 127·467·1422행). Android 값을 `data/mapping/cities.json` 에 넣었다. `make places` 가 `web/planner/regions.core.json` 으로 투영하고 웹이 `pull-places` 로 받는다 |
-| `web-12` | 652 | 관문·출발지(웹 `planner/regions.json` hubs·origins 와 그 사본 `course/hubs.json`)·전철역(`wide.json`)·관광안내소(`tic.json`, 번역표 `addresses.en.json`·`names.en.json`)·숙소 표본(`stays.json`)·배편(`ferry.json`). 웹이 소유하는 레코드라 12단계 웹 PR 이 웹 파일에 넣는다 |
+| `web-12` | 652 | 관문·출발지(웹 `planner/regions.json` hubs·origins 와 그 사본 `course/hubs.json`)·전철역(`wide.json`)·관광안내소(`tic.json`, 번역표 `addresses.en.json`·`names.en.json`)·숙소 표본(`stays.json`)·배편(`ferry.json`). 웹이 소유하는 레코드라 `yuramit-web` 의 12단계 PR(`claude/locations-step12` 브랜치)이 웹 파일에 넣는다 |
 | `history` | 1 | 글자 판정표 191행(`names.en.json` 키 하나). 웹 값이 이미 같아 10단계에서 Android 가 지웠다 |
 
 - 열: `sheet`·`row`(8단계 판정표와 그 행 = 1a77e1f 의 고침 번호), `file`·`target`·`name`(8단계 판정표
-  그대로)·`keys`(고치는 칸. 글자 행은 8단계 판정표 그대로. 번역표 `addresses.en.json` 36행만 `target`·`keys` 를
-  비운다 — 아래), `wasLat`·`wasLng`·`setLat`·`setLng`(고치기 전·뒤 값), `distanceM`(좌표를 옮기는 고침의
-  이동 거리 m. 새로 넣는 좌표와 글자 고침은 빈칸), `overture`(좌표 고침이 Overture 장소 점 그대로면 `point`,
+  그대로)·`keys`(고치는 칸. 글자 행은 8단계 판정표 그대로. 번역표 `addresses.en.json` 36행은 두 표 모두
+  `target`·`name`·`keys` 가 빈칸이다 — 아래), `wasLat`·`wasLng`·`setLat`·`setLng`(고치기 전·뒤 값),
+  `distanceM`(좌표를 옮기는 고침의 이동 거리 m. 새로 넣는 좌표와 글자 고침은 빈칸), `overture`(좌표 고침이 Overture 장소 점 그대로면 `point`,
   대조만 했으면 `compared`, 쓰지 않았으면 빈칸), `decision`, `verdict`(사람이 확인하면 적는다. 빈칸 = 아직 안 봄)
 - 값만 적고 Android 근거 글(why)은 옮기지 않는다(CLAUDE.md 1번). 값은 이 레포가 소유하는 도시 3행만
-  적는다. 웹 몫 행의 값은 12단계 웹 PR 이 웹 파일에 넣고 웹 NOTICE 에 출처를 적는다 — 그래서 12단계로 이
-  레포의 Overture 범위에 새로 드는 값은 도시 3곳의 대조 좌표뿐이다(`NOTICE`. 8단계부터 있던 주소 글은 아래)
-- 번역표 `addresses.en.json` 36행(관광안내소의 새 주소에 영어 주소를 다는 고침)은 `target`·`keys` 를 비우고
-  `sheet`·`row` 로만 찾는다. 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고(36개 중 33개는 웹 공개 데이터와
-  이 레포의 다른 곳에 없다), 36행 모두 그 번역표 고침이나 같은 주소를 넣은 안내소 고침이 Overture 를 근거로 썼다.
-  주소를 Overture 에서 그대로 옮겼는지 공식 주소를 대조만 했는지 기록하지 않아 그 글 일부는 Overture 주소
-  원문일 수 있다. 그 글은 8단계 글자 판정표 `android-text-fixes.csv` 의 `target`·`keys` 에 이미 있다 — 위 재현이
-  그 판정표를 바이트까지 같게 만들므로 비우지 않고, `NOTICE` 가 그 칸을 Overture 범위로 적는다(README '외부 데이터
-  출처 표기'). 이 표는 그 글을 다시 옮기지 않는다. 웹은 그 글을 받아 웹 NOTICE 에 출처를 적는다(사용자 결정
-  2026-12-03)
+  적는다. 웹 몫 행의 값은 `yuramit-web` 의 12단계 PR 이 웹 파일에 넣고 웹 NOTICE 에 출처를 적는다 — 그래서 이 레포의
+  Overture 범위에 새로 드는 것은 도시 3곳의 대조 좌표뿐이다(`NOTICE`)
+- 번역표 `addresses.en.json` 36행(관광안내소의 새 주소에 영어 주소를 다는 고침)은 이 표와 8단계 글자 판정표
+  `android-text-fixes.csv` 모두 `target`·`name`·`keys` 를 비우고 `sheet`·`row`(= 1a77e1f 의 고침 번호)로만 찾는다.
+  그 키는 Android 고침이 새로 넣은 안내소 주소 글이고(36개 중 33개는 웹 공개 데이터와 이 레포의 다른 곳에 없다),
+  36행 모두 그 번역표 고침이나 같은 주소를 `planner/tic.json` 에 넣은 고침이 Overture 를 근거로 썼다. 주소를
+  Overture 에서 옮겼는지 대조만 했는지 기록하지 않아 일부는 Overture 주소 원문일 수 있다. 그래서 CLAUDE.md
+  1번(Overture 주소 원문을 옮기지 않는다)대로 두 표에 적지 않는다. 흡수 도구가 그 칸을 비워 쓰고(`ADDRESS_KEY_TABLE`), 쓰기
+  전에 판정표 식별 칸(`target`·`name`·`keys`·`note`)에 Overture 를 근거로 쓴 고침만이 새로 넣은 글이 있는지 보고
+  (`overture_only_text`·`overture_text_cells`) 있으면 쓰지 않는다. 그 밖에 그런 글이 든 칸은 없다. 12단계 전에는
+  8단계 판정표의 그 72칸에 그 글이 있었다(이 표는 처음부터 그 칸을 비웠다) — 그 글이 남은 이전 커밋에는
+  `NOTICE` 를 적용한다(`NOTICE` 'History'). 그 글은 웹이 받아 웹 NOTICE 에 출처를 적는다(사용자 결정 2026-12-03)
 - 웹 몫 좌표 중 웹 값과 1km 넘게 다른 것은 248행이고, 그중 관광안내소가 50km 넘게 옮기는 것은 14행이다
   (`distanceM`). 사람 표본 확인 대상이다
 - 8단계 판정표 메모의 `places/locations.csv` 는 만들지 않았다. 장소가 아닌 위치 레코드는 웹이 계속 소유한다
-- `tests/test_places_locations.py` 가 본다: 미룬 행이 한 번씩(8단계 판정표와 같은 파일·대상·이름, 주소 키 행은
-  파일만), 주소 키 글이 어느 칸에도 없음, 그 글이 추적 파일 중 8단계 글자 판정표 밖에 새로 나오지 않고 NOTICE·README
-  가 그 칸을 Overture 범위로 적음, 판정 수 3·652·1, 도시 3행의 `set` = `cities.json` = `regions.core.json`,
-  아래 도시 중심 표의 기준·예외, 웹 몫 행에 값이 없음, NOTICE 의 도시 문구와 `/v1/attribution` 의 수
+- `tests/test_places_locations.py` 가 본다: 미룬 행이 한 번씩(8단계 판정표와 같은 파일·대상·이름·키, 주소 키 행은
+  두 표 모두 빈칸), 판정 수 3·652·1, 도시 3행의 `set` = `cities.json` = `regions.core.json`, 아래 도시 중심 표의
+  기준·예외, 웹 몫 행에 값이 없음, NOTICE 의 도시 문구와 `/v1/attribution` 의 수
+- `tests/test_places_address_text.py` 가 본다: 지운 주소 글의 칸이 두 표 모두 빈칸이고, 그 글이 어느 판정표에도,
+  웹 공개 데이터에서 받은 같은 주소 3개의 장소 파일·산출물 말고는 어느 추적 파일에도 없음(시험은 글 대신 SHA-256
+  만 담는다), 도구가 그 행을 커밋된 행과 같게 빈칸으로 쓰고 식별 칸 검사가 그런 글을 잡음, NOTICE·README 가 '좌표
+  값만' 과 이력 한 문장을 적음. `YURAMIT_ANDROID_DIR=<1a77e1f 가 든 yuramit-android 클론>` 을 주면 위 재현을 임시
+  폴더에서 돌려 판정표가 바이트까지 같은지도 본다(CI 에는 Android 레포가 없어 건너뛴다)
 
 **도시 중심(`cities.json` 의 `cities.<도시>.lat·lng`).** 기준은 그 도시 장소들의 평균점이다. 평균점이 바다이거나
 다른 시군이면 시청·군청으로 둔다(사용자 결정 2026-12-03, `cities.json` `note`). 저장된 값이라 빌드가 다시 계산하지

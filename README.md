@@ -21,8 +21,9 @@ git remote set-url origin https://github.com/OREUM-IT/yuramit-data.git
 - 파이프라인(`make all`)은 PoC 앱 옆 폴더 `../Tour-Navigator-App` 을 읽지 않는다. 장소는
   `places/` 정본, 코스는 `places/courses.jsonl` 이 원천이다. 그 폴더(`APP_REPO`)는 legacy
   `make legacy-extract` 와 `recommend/` 만 찾는다
-- `yuramit-frontend` 의 `scripts/pull-places.mjs` 는 이 레포를 `--data` → `YURAMIT_DATA_DIR` →
-  `../yuramit-data` 순으로 찾는다(git 클론이어야 한다). 옛 폴더 이름 `../data-server` 는 찾지 않는다
+- 웹 앱 저장소는 `yuramit-web` 이다(비공개. 옛 공개 저장소 `yuramit-frontend` 는 동결). 웹의
+  `scripts/pull-places.mjs` 는 이 레포를 `--data` → `YURAMIT_DATA_DIR` → `../yuramit-data` 순으로
+  찾는다(git 클론이어야 한다). 옛 폴더 이름 `../data-server` 는 찾지 않는다
 - CD 이미지는 레포 이름을 따라 `ghcr.io/oreum-it/yuramit-data` 로 바뀐다. EC2 의 배포
   폴더(`~/data-server`)와 컨테이너 이름(`data-server`)은 그대로다
 
@@ -135,7 +136,8 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 - 좌표가 바뀐 장소의 `signgu` 재계산. 8단계에서 Android 좌표 1,207곳을 받았지만 `signgu`(카카오
   coord2RegionCode 값)는 도시를 바꾼 2곳만 고쳤다. 나머지는 키가 있는 곳에서 다시 계산해야 한다
 - 장소가 아닌 위치 레코드(관문·출발지·전철역·관광안내소·숙소 표본·배편)의 Android 고침 652건을 웹이
-  받는 것. 웹이 소유하는 레코드라(사용자 결정 2026-12-03) 12단계 웹 PR 이 웹 파일에 넣는다. 판정은
+  받는 것. 웹이 소유하는 레코드라(사용자 결정 2026-12-03) `yuramit-web` 의 12단계 PR(`claude/locations-step12`
+  브랜치)이 웹 파일에 넣는다. 판정은
   `places/review/android-locations.csv`(`web-12`)에 있고, 도시 중심 3곳은 이 레포가 받았다(`cities-accepted`,
   `docs/pipeline.md` '장소가 아닌 위치 레코드')
 
@@ -156,7 +158,7 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 | 한국관광 데이터랩 | `data/derived/` 의 순위·TFI·체류시간 | 원본 CSV 재배포 불가. 계산 결과만 커밋한다 |
 | TourAPI (공공데이터포털) | `categories.json` 재분류 | 응답 캐시는 커밋하지 않는다 |
 | 웹(yuramit-frontend) 공개 데이터 | `places/` 시작값(장소 값·수기 표·공식 명단·고침 근거) | 공개 저장소의 공개 값만 옮겼다(`places/seed.json`) |
-| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 같은 좌표를 옮겨 적은 판정표 `places/review/android-fixes.csv` 의 `setLat`·`setLng`·`coord-over-1km.csv` 의 `androidLat`·`androidLng`·`kakaoAndroid`·`bed0775-13.csv` 의 `androidLat`·`androidLng`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다. 12단계의 도시 중심 3곳(`data/mapping/cities.json` 예산·신안·안산의 `lat`·`lng`, 판정표 `places/review/android-locations.csv` 의 `setLat`·`setLng`, 산출물 `web/planner/regions.core.json`)은 Overture 와 대조만 했다. 그리고 8단계 글자 판정표 `places/review/android-text-fixes.csv` 의 번역표 `addresses.en.json` 36행 `target`·`keys`(관광안내소 주소 글. 일부는 Overture 에서 왔을 수 있다) | 아래 참고. CDLA-Permissive-2.0 · Apache-2.0 — `NOTICE`, `LICENSES/` |
+| Overture Maps Foundation | 장소 좌표 값과 그 근거 요약(`places/fixes.csv` 의 `set`·`source`·`evidence`, 같은 좌표를 옮겨 적은 판정표 `places/review/android-fixes.csv` 의 `setLat`·`setLng`·`coord-over-1km.csv` 의 `androidLat`·`androidLng`·`kakaoAndroid`·`bed0775-13.csv` 의 `androidLat`·`androidLng`, 그 좌표를 담은 `data/derived/` 산출물). 8단계에서 흡수한 Android 좌표 고침 중 Overture places 테마(릴리스 2026-09-23.1)를 쓴 고침 1,192행 — 그중 693행은 고친 좌표가 Overture 장소 점 좌표 그대로다. 12단계의 도시 중심 3곳(`data/mapping/cities.json` 예산·신안·안산의 `lat`·`lng`, 판정표 `places/review/android-locations.csv` 의 `setLat`·`setLng`, 산출물 `web/planner/regions.core.json`)은 Overture 와 대조만 했다 | 아래 참고. CDLA-Permissive-2.0 · Apache-2.0 — `NOTICE`, `LICENSES/` |
 
 **Overture Maps.** © Overture Maps Foundation, https://overturemaps.org — places 테마
 2026-09-23.1. 8단계에서 흡수한 Android 좌표 고침 1,207행 중 1,192행이 Overture 를 근거로 썼다.
@@ -175,21 +177,14 @@ API 기동 검증(`python -m tests.smoke_api`)을 돌린다.
 - **도시 중심 3곳(12단계)**: `data/mapping/cities.json` 의 예산·신안·안산 좌표는 Android 좌표 고침 값이고,
   셋 다 Overture 장소와 대조만 했다(Overture 점 좌표가 아니다). 판정표 `places/review/android-locations.csv`
   (`setLat`·`setLng`)와 산출물 `web/planner/regions.core.json` 에도 들어 있다. 같은 판정표의 웹 몫 행(`web-12`)
-  에는 값을 적지 않는다 — 그 값은 웹이 받아 웹 NOTICE 에 출처를 적는다. 번역표 `addresses.en.json` 36행은
-  `target`·`keys` 도 비운다: 그 키는 아래 관광안내소 주소 글이라, 8단계 판정표에 이미 있는 것을 새 표에 또 옮기지 않는다
-- **관광안내소 주소 글(8단계 판정표)**: 8단계 글자 판정표 `places/review/android-text-fixes.csv` 의 번역표
-  `addresses.en.json` 36행은 `target`·`keys` 에 Android 고침이 웹 영어 주소표의 새 키로 넣은 관광안내소 한국어
-  주소를 적었다(8단계, 2026-12-03). 36행 모두 그 번역표 고침이나 같은 주소를 `planner/tic.json` 에 넣은 고침이
-  Overture 장소를 근거로 썼고, 주소를 Overture 장소에서 그대로 옮겼는지 공식 주소를 Overture 와 대조만 했는지
-  기록하지 않았다. 그래서 그 주소 글 일부는 Overture 에서 왔을 수 있다 — 그렇다면 CLAUDE.md 1번(Overture 주소
-  원문을 옮기지 않는다)의 예외다. 8단계 재현(`docs/pipeline.md`)이 그 판정표를 바이트까지 같게 만들므로 칸을
-  비우지 않고 `NOTICE` 범위에 넣었다(관광안내소 주소 글 일부가 Overture 에서 왔다고 웹 NOTICE 에 적기로 한
-  사용자 결정 2026-12-03 과 같은 방식).
-  36개 중 33개는 이 레포의 다른 곳에 없고, 3개는 웹 공개 데이터에서 받은 장소 주소와 같은 글이다. 장소 정본·
-  `data/derived/` 산출물에는 흡수하지 않았고 data API 도 주지 않는다. 공식 주소를 대조만 한 것으로 확인되면
-  (사용자 결정) `NOTICE` 에서 뺀다
-- 장소명·주소·카테고리 같은 Overture 원문은 옮기지 않는다(CLAUDE.md 1번). 옮긴 것은 위 좌표 값이고, 예외는
-  위 8단계 판정표의 관광안내소 주소 글(Overture 에서 왔을 수 있다)뿐이다
+  에는 값을 적지 않는다 — 그 값은 웹이 받아 웹 NOTICE 에 출처를 적는다. 번역표 `addresses.en.json` 36행은 이
+  판정표와 8단계 글자 판정표 `android-text-fixes.csv` 모두 `target`·`name`·`keys` 를 비운다: 그 키는 Overture 를
+  근거로 쓴 Android 고침이 넣은 관광안내소의 새 주소 글이라 옮기지 않는다(CLAUDE.md 1번)
+- 장소명·주소·카테고리 같은 Overture 원문은 옮기지 않는다(CLAUDE.md 1번). 옮긴 것은 위 좌표 값뿐이다
+- 이력: 12단계 전에는 8단계 글자 판정표 `places/review/android-text-fixes.csv` 의 번역표 `addresses.en.json`
+  36행 `target`·`keys`(72칸)에 Overture 를 근거로 쓴 Android 고침이 넣은 관광안내소 주소 글(일부는 Overture 주소
+  원문일 수 있다)이 있었으나, 12단계에서 흡수 도구가 그 칸을 비워 쓰게 고쳐 72칸을 모두 비웠고(그 밖에 그런 글이
+  든 칸은 없다) 그 글이 남은 이 레포의 이전 커밋에는 `NOTICE` 를 적용한다
 - 산출물 `places.manifest.json` 의 `externalSources.overture` 에 릴리스별 고침 수(`releases`)와 점 좌표를
   그대로 쓴 수(`pointCoords`)를 적는다
 - 장소 시트의 「좌표 기준」(places.json `sourceKo`)은 점 좌표를 그대로 쓴 곳에서 `Overture 장소 좌표`
@@ -204,20 +199,20 @@ Foursquare 에서 온 레코드(2025-09 부터 places 테마에 들어 있다)�
 해당하지 않는다. 우리가 쓴 좌표 중 어느 것이 Foursquare 레코드에서 왔는지 기록하지 않았으므로 두
 라이선스를 모두 적는다(사용자 결정 2026-12-03).
 
-- 표기는 레포 루트 `NOTICE` 에 있다: 저작권 표기, 테마·릴리스, 가져온 것(좌표 값, 그리고 Overture 에서
-  왔을 수 있는 관광안내소 주소 글. 이름·카테고리 없음), 그 값이 들어 있는 파일(`places/fixes.csv`,
-  `data/mapping/cities.json` 의 도시 3곳, 위 좌표 판정표 네 개, 8단계 글자 판정표 `android-text-fixes.csv` 의
-  주소 36행 `target`·`keys`, `data/derived/` 산출물), 바꾼 것(2026-12-03 에 좌표를 `places/fixes.csv` 와
-  `data/derived/` 산출물에 흡수, 12단계에 도시 중심 3곳을 `cities.json` 에), 라이선스 이름과 URL
+- 표기는 레포 루트 `NOTICE` 에 있다: 저작권 표기, 테마·릴리스, 가져온 것(좌표 값만. 이름·주소·카테고리
+  없음), 그 좌표가 들어 있는 파일(`places/fixes.csv`, `data/mapping/cities.json` 의 도시 3곳, 위 판정표 네 개,
+  `data/derived/` 산출물), 바꾼 것(2026-12-03 에 좌표를 `places/fixes.csv` 와 `data/derived/` 산출물에 흡수,
+  12단계에 도시 중심 3곳을 `cities.json` 에), 12단계 전 판정표에 있던 관광안내소 주소 글의 이력(위), 라이선스
+  이름과 URL
 - 라이선스 전문은 `LICENSES/CDLA-Permissive-2.0.txt`(SPDX license-list-data 원문)와
   `LICENSES/Apache-2.0.txt`(apache.org 원문)에 그대로 둔다. CDLA-Permissive-2.0 은 데이터를 공유할 때
   이 라이선스 문구를 함께 제공하라고 요구한다(2.1항)
-- 같은 좌표를 다시 배포하는 소비자(웹 `yuramit-frontend` 등)도 같은 사실을 담은 `NOTICE` 를 두고 이
+- 같은 좌표를 다시 배포하는 소비자(웹 `yuramit-web` 등)도 같은 사실을 담은 `NOTICE` 를 두고 이
   레포의 `NOTICE`·`LICENSES/` 를 가리키거나 두 전문을 함께 둔다
 - data API 는 같은 표기를 `GET /v1/attribution` 으로 준다: 표기 한 줄 `© Overture Maps Foundation`, 두
   라이선스의 SPDX id·URL, 해당하는 데이터(`/v1/places` 좌표 중 지금 좌표가 Overture 를 근거로 쓴 고침인
-  active 장소 — 고침 1,192행 = 점 좌표 그대로 693 + 대조만 한 499), `NOTICE` 전문. 도시 좌표와 위 관광안내소
-  주소 글은 data API 가 주지 않으므로 이 수에 넣지 않는다(`NOTICE` 에는 적는다). 라이선스 전문은
+  active 장소 — 고침 1,192행 = 점 좌표 그대로 693 + 대조만 한 499), `NOTICE` 전문. 도시 좌표는 data API 가
+  주지 않으므로 이 수에 넣지 않는다(`NOTICE` 에는 적는다). 라이선스 전문은
   `GET /v1/attribution/licenses/{spdx}` 다. 이미지(Dockerfile)가 `NOTICE`·`LICENSES/` 를 싣는다
   (`docs/contract.md` 'GET /v1/attribution')
 - 새 Overture 릴리스나 다른 테마를 근거로 쓰면 `NOTICE` 의 릴리스·수와 이 절을 함께 고친다

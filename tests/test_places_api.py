@@ -160,6 +160,11 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(l["text"], f"/v1/attribution/licenses/{l['spdx']}")
         self.assertEqual(src["covers"]["data"], "/v1/places")
         self.assertEqual(src["covers"]["fields"], ["lat", "lng"])
+        # [D7] 옮긴 것은 좌표 값뿐이다(NOTICE 'What was taken' 과 같다)
+        self.assertIn("Only coordinate values were taken: no Overture names, addresses, categories or other "
+                      "attributes.", src["covers"]["description"])
+        self.assertIn("Coordinate values (latitude and longitude) only. No Overture names, addresses, "
+                      "categories or other attributes were copied.", flat)
 
     def test_attribution_counts_follow_fixes(self):
         """적용 범위의 수는 fixes.csv 로 센 수와 같다: Overture 를 근거로 쓴 좌표 고침이 지금 좌표인 active

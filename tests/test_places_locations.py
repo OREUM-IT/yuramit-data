@@ -6,11 +6,10 @@
 8단계(Android 1a77e1f 흡수)는 장소가 아닌 위치 레코드(도시 중심·관문·출발지·역·안내소·숙소 표본·배편)의
 고침을 12단계로 미뤘다: 좌표 판정표 android-fixes.csv 의 deferred 467행과 글자 판정표 android-text-fixes.csv 의
 deferred-12 189행. 12단계(사용자 결정 2026-12-03)는 그 행마다 판정을 이 표에 적는다(값만, 근거 글 없음).
-  - 8단계 판정표의 미룬 행이 한 번씩, 같은 순서·파일·대상·이름으로 나온다(8단계 판정표는 고치지 않는다).
-    번역표 addresses.en.json 36행만 target·keys 를 비운다: 그 키는 Android 고침이 새로 넣은 안내소 주소 글이고
-    그 고침(또는 같은 주소를 넣은 안내소 고침)이 Overture 를 근거로 써 일부는 Overture 주소 원문일 수 있다.
-    8단계 글자 판정표의 target·keys 에 이미 있으므로(8단계 재현이 바이트까지 같게 만든다) 이 표는 다시 옮기지
-    않고 sheet·row 로만 찾으며, NOTICE·README 가 그 8단계 판정표 칸을 Overture 범위로 적는다
+  - 8단계 판정표의 미룬 행이 한 번씩, 같은 순서·파일·대상·이름·키로 나온다. 번역표 addresses.en.json 36행은 두
+    표 모두 target·name·keys 가 빈칸이다: 그 키는 Overture 를 근거로 쓴 Android 고침이 새로 넣은 안내소 주소 글이라
+    CLAUDE.md 1번대로 옮기지 않고 sheet·row 로만 찾는다(12단계가 흡수 도구를 고쳐 8단계 판정표도 다시 만들었다.
+    그 글이 돌아오지 않는지는 tests/test_places_address_text.py 가 본다)
   - cities-accepted 3행(예산·신안·안산 도시 중심): set 이 data/mapping/cities.json 과 산출물 regions.core.json 의
     좌표와 같다. 정본이 소유하는 레코드라 이 3행만 was·set 값을 적는다. 도시 중심 기준(장소 평균점, 바다·다른
     시군이면 시청·군청)에서 신안·안산은 기준대로이고 예산은 사용자가 따로 정한 예외라고 문서가 적는다
@@ -24,7 +23,6 @@ import csv
 import json
 import os
 import re
-import subprocess
 import unittest
 from collections import Counter
 
@@ -81,97 +79,14 @@ class AndroidLocationsSheetTest(unittest.TestCase):
         for r in self.sheet:
             old = by[(r["sheet"], r["row"])]
             if r["file"] == ADDRESS_TABLE:
-                # 주소 키 행은 sheet·row 로만 찾는다(target·keys 빈칸, 아래 test_no_android_address_text)
-                self.assertEqual((r["file"], r["name"]), (old["file"], old["name"]), r["row"])
-                self.assertEqual((r["target"], r["keys"]), ("", ""), r["row"])
-                self.assertTrue(old["target"], r["row"])
+                # 주소 키 행은 두 표 모두 sheet·row 로만 찾는다(target·name·keys 빈칸). 실패해도 칸 이름만 보인다
+                self.assertEqual(old["file"], ADDRESS_TABLE, r["row"])
+                self.assertEqual([k for k in ("target", "name", "keys") if r[k] or old[k]], [], r["row"])
                 continue
             self.assertEqual((r["file"], r["target"], r["name"]), (old["file"], old["target"], old["name"]),
                              (r["sheet"], r["row"]))
             if r["sheet"] == "android-text-fixes.csv":
                 self.assertEqual(r["keys"], old["keys"], r["row"])
-
-    def test_no_android_address_text(self):
-        """[D7] 번역표 addresses.en.json 의 새 키는 Android 고침이 새로 넣은 안내소 주소 글이다(36개 중 33개는 웹
-        공개 데이터에 없다). 그 고침이 Overture 를 근거로 써 일부는 Overture 주소 원문일 수 있다. 그 글은 8단계
-        글자 판정표에 이미 있고 NOTICE 가 그 칸을 범위로 적으므로(test_step8_address_text_is_in_the_notice_scope),
-        이 표는 그 글을 어느 칸에도 다시 옮기지 않는다. 웹은 그 글을 받아 웹 NOTICE 에 적는다."""
-        rows = [r for r in self.sheet if r["file"] == ADDRESS_TABLE]
-        self.assertEqual(len(rows), 36)
-        addresses = {r["target"] for r in self.step8["android-text-fixes.csv"]
-                     if r["decision"] == "deferred-12" and r["file"] == ADDRESS_TABLE}
-        self.assertEqual(len(addresses), 36)
-        for r in self.sheet:
-            for k, v in r.items():
-                for a in addresses:
-                    self.assertNotIn(a, v, (r["sheet"], r["row"], k))
-
-    def test_step8_address_text_is_in_the_notice_scope(self):
-        """[D7] 8단계 글자 판정표 android-text-fixes.csv 의 addresses.en.json 36행 target·keys 에는 Android 고침이 넣은
-        안내소 주소 글이 있다. 36행 모두 그 고침이나 같은 주소를 넣은 안내소 고침이 Overture 를 근거로 썼고(Android
-        레포가 있어야 셀 수 있어 여기서는 보지 않는다), 주소를 그대로 옮겼는지 대조만 했는지 기록하지 않았다. 8단계
-        재현이 그 판정표를 바이트까지 같게 만들므로 칸은 그대로 두고, NOTICE(영어 본문·한국어 요약)와 README 가 그
-        칸을 Overture 범위로 적는지 본다. 그 글은 추적 파일 중 그 판정표 밖에는 웹 공개 데이터에서 받은 장소 주소와
-        같은 3개만 나오고(places/details.jsonl 과 그 산출물), 33개는 다른 곳에 없다 — 다른 파일에 새로 퍼지면 NOTICE
-        범위를 다시 정해야 하므로 이 시험이 멈춘다. 공식 주소를 대조만 한 것으로 확인되면(사용자 결정) 이 시험과
-        NOTICE 를 함께 고친다."""
-        rows = [r for r in self.step8["android-text-fixes.csv"] if r["file"] == ADDRESS_TABLE]
-        self.assertEqual(len(rows), 36)
-        for r in rows:
-            self.assertEqual((r["decision"], r["keys"]), ("deferred-12", r["target"]), r["row"])
-        addresses = {r["target"] for r in rows}
-        tracked = None
-        try:
-            out = subprocess.run(["git", "-C", pm.ROOT, "ls-files", "-z"], capture_output=True)
-            if out.returncode == 0:
-                tracked = sorted(filter(None, out.stdout.decode("utf-8").split("\0")))
-        except OSError:
-            pass
-        if tracked is None:
-            if os.environ.get("CI"):
-                self.fail("CI 에서 git ls-files 를 돌리지 못했다(추적 파일 목록이 없으면 주소 글을 찾을 수 없다)")
-            self.skipTest("git 체크아웃이 아니라 추적 파일 목록을 구할 수 없다")
-        elsewhere = {}
-        for rel in tracked:
-            path = os.path.join(pm.ROOT, *rel.split("/"))
-            if rel == "places/review/android-text-fixes.csv" or not os.path.isfile(path):
-                continue
-            try:
-                with open(path, encoding="utf-8") as fh:
-                    text = fh.read()
-            except UnicodeDecodeError:
-                continue
-            for a in addresses:
-                if a in text:
-                    elsewhere.setdefault(a, set()).add(rel)
-        self.assertEqual(len(addresses) - len(elsewhere), 33)
-        for a, files in elsewhere.items():
-            self.assertIn("places/details.jsonl", files)
-            self.assertLessEqual(files, {"places/details.jsonl", "data/derived/places.json",
-                                         "data/derived/web/planner/place-details.json",
-                                         "data/derived/analytics/tour-places.csv"})
-        with open(os.path.join(pm.ROOT, "NOTICE"), encoding="utf-8") as fh:
-            en, ko = (" ".join(part.split()) for part in fh.read().split("한국어 요약"))
-        n, alone = len(addresses), len(addresses) - len(elsewhere)
-        for s in ("and address text of tourist information centers part of which may come from Overture Maps data",
-                  f"places/review/android-text-fixes.csv (`target` and `keys` of its {n} rows for "
-                  "translations/addresses.en.json",
-                  "possibly some address text of tourist information centers",
-                  "some of this address text may come from Overture Maps data, and this notice applies to it",
-                  f"{alone} of the {n} address strings appear nowhere else in this repository"):
-            self.assertIn(s, en)
-        self.assertNotIn("No Overture names, addresses", en)
-        for s in (f"places/review/android-text-fixes.csv 의 번역표 translations/addresses.en.json {n}행 target·keys",
-                  "그 주소 글 일부는 Overture 에서 왔을 수 있어 이 표기를 적용한다",
-                  f"{n}개 중 {alone}개는 이 레포의 다른 곳에 없고"):
-            self.assertIn(s, ko)
-        self.assertNotIn("주소·카테고리 없음", ko)
-        with open(os.path.join(pm.ROOT, "README.md"), encoding="utf-8") as fh:
-            readme = " ".join(fh.read().split())
-        self.assertIn(f"`places/review/android-text-fixes.csv` 의 번역표 `addresses.en.json` {n}행 `target`·`keys`",
-                      readme)
-        self.assertIn("예외는 위 8단계 판정표의 관광안내소 주소 글(Overture 에서 왔을 수 있다)뿐이다", readme)
-        self.assertNotIn("옮긴 것은 위 좌표 값뿐이다", readme)
 
     def test_decision_counts(self):
         self.assertEqual(Counter(r["decision"] for r in self.sheet), DECISIONS)
