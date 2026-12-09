@@ -21,7 +21,7 @@ seed.py 가 이 모듈의 scan_history() 로 '마지막으로 배포된 값' 과
 
 웹 저장소: 웹 앱은 비공개 저장소 yuramit-web 으로 옮겼다(옛 공개 저장소 yuramit-frontend 는 동결). 868ae22 는
 yuramit-frontend 의 커밋이라 --web 은 그 커밋이 든 전체 이력 클론이어야 한다 — 공개 yuramit-frontend 클론이나,
-웹 이관 PR(PR-1)이 머지 커밋으로 들어간 뒤의 yuramit-web 클론. --ref 가 클론에 없으면 웹을 읽기 전에 멈춘다.
+웹 이관 PR yuramit-web #31 이 머지 커밋 d6f5662 로 develop 에 들어간 뒤의 yuramit-web 클론. --ref 가 클론에 없으면 웹을 읽기 전에 멈춘다.
 """
 import argparse
 import csv
@@ -56,11 +56,11 @@ def require_full_history(repo):
 
 def require_ref(repo, ref):
     """ref 가 클론에 없으면 멈춘다. 기본 시작값 868ae22 는 yuramit-frontend 커밋이라 yuramit-web 에는 웹 이관
-    PR(PR-1)의 머지 커밋 뒤에만 있다."""
+    PR yuramit-web #31 의 머지 커밋 d6f5662 뒤에만 있다."""
     if git(repo, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", check=False).strip():
         return
     sys.exit(f"{repo} 에 커밋 {ref} 가 없습니다. 시작값 868ae22 는 yuramit-frontend 의 커밋입니다 — 그 커밋이 든\n"
-             "  전체 이력 클론(공개 yuramit-frontend, 또는 웹 이관 PR-1 머지 뒤의 yuramit-web)을 주세요.")
+             "  전체 이력 클론(공개 yuramit-frontend, 또는 웹 이관 PR #31 머지(d6f5662) 뒤의 yuramit-web)을 주세요.")
 
 
 def show_json(repo, sha, path):
@@ -241,7 +241,7 @@ def main(argv=None):
                                  description="웹 전체 이력으로 장소 id 원장을 다시 만들고 대조한다")
     ap.add_argument("--web", required=True,
                     help="웹 전체 이력 클론(yuramit-web, 비공개. 옛 yuramit-frontend 는 동결). --ref 가 든 클론이어야 "
-                         "한다 — 시작값 868ae22 는 yuramit-frontend 커밋이라 yuramit-web 에는 웹 이관 PR-1 머지 뒤에 있다")
+                         "한다 — 시작값 868ae22 는 yuramit-frontend 커밋이라 yuramit-web 에는 웹 이관 PR #31 머지(d6f5662) 뒤에 있다")
     ap.add_argument("--ref", default="HEAD",
                     help="원장을 만들 커밋(기본 HEAD. make place-ledger 는 시작값 868ae22)")
     ap.add_argument("--also", action="append", default=[],

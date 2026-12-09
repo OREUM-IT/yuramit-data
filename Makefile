@@ -33,8 +33,8 @@ place-audit: ## 불변식·병합 후보 점검. WEB=<웹 클론> REF=<커밋> �
 
 # 웹 장소 표(scripts/data)는 시작값 커밋 868ae22 에 있다. 웹이 그 표를 지운 뒤(11단계)에는 HEAD 로 대조하면
 # 합친 까닭이 비어 틀린 차이가 나므로 기본 REF 를 시작값 커밋으로 둔다. 868ae22 는 동결된 옛 웹 저장소
-# yuramit-frontend 의 커밋이라 WEB 은 그 커밋이 든 클론이어야 한다(공개 yuramit-frontend, 또는 웹 이관 PR-1 이
-# 머지 커밋으로 들어간 뒤의 yuramit-web. 비공개). 없으면 도구가 웹을 읽기 전에 멈춘다
+# yuramit-frontend 의 커밋이라 WEB 은 그 커밋이 든 클론이어야 한다(공개 yuramit-frontend, 또는 웹 이관 PR
+# yuramit-web #31 이 머지 커밋 d6f5662 로 develop 에 들어간 뒤의 yuramit-web. 비공개). 없으면 도구가 웹을 읽기 전에 멈춘다
 place-ledger: ## 웹 전체 이력으로 원장 대조. WEB=<868ae22 가 든 전체 이력 클론> [REF=<커밋>, 기본 시작값 868ae22]
 	$(PY) -m pipeline.place_tools.ledger --web $(WEB) --ref $(or $(REF),868ae228dbd00810be0908ccbe50b2943b77fd96)
 

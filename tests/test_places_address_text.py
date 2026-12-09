@@ -14,7 +14,7 @@ Android 고침이 새 키로 넣은 관광안내소 한국어 주소 글을 적�
 
 시험은 그 글을 담지 않고 글마다 SHA-256 만 둔다: NFC 로 바꾼 글에서 한글·숫자·하이픈 조각(TOKEN)을 뽑아 빈칸
 하나로 이은 꼴의 해시다. 파일은 조각 4~6개(SPAN)를 이은 꼴마다 해시해 견주므로, 조각 사이의 따옴표·쉼표·줄바꿈과
-JSON·CSV 꼴에 상관없이 그 글이 다시 들어오면 잡는다.
+JSON·CSV 꼴에 상관없이 그 글이 다시 들어오면 잡는다. JSON 이 한글을 \\uXXXX 로 적어도(ensure_ascii) 풀어서 본다.
   - ONLY_FROM_FIXES 33개: Android 고침 말고는 이 레포에 출처가 없던 글. 추적 파일 어디에도 없어야 한다
   - ALSO_PUBLIC 3개: 웹 공개 데이터에서 받은 장소 주소(places/details.jsonl)와 같은 글. 그 장소 파일과 산출물에만
     있다(판정표에는 없다). 이 3개가 details.jsonl 에서 잡히는지로 검출기가 도는 것도 본다
@@ -29,6 +29,7 @@ JSON·CSV 꼴에 상관없이 그 글이 다시 들어오면 잡는다.
 import csv
 import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -102,9 +103,18 @@ def digest(text):
     return hashlib.sha256(" ".join(TOKEN.findall(unicodedata.normalize("NFC", text))).encode("utf-8")).hexdigest()
 
 
+JSON_ESCAPE = re.compile(r"\\u([0-9a-fA-F]{4})")
+
+
+def unescape_json(text):
+    """JSON 의 \\uXXXX 이스케이프(ensure_ascii 로 쓴 한글 등)를 글자로 푼다. 이스케이프가 없으면 그대로다."""
+    return JSON_ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text)
+
+
 def removed_text_in(text, digests=REMOVED):
-    """text 에 든 지운 글의 해시 집합(글은 돌려주지 않는다)."""
-    toks = TOKEN.findall(unicodedata.normalize("NFC", text))
+    """text 에 든 지운 글의 해시 집합(글은 돌려주지 않는다). \\uXXXX 로 적은 JSON 도 풀어서 본다."""
+    plain = unescape_json(text)
+    toks = TOKEN.findall(unicodedata.normalize("NFC", text if plain == text else text + "\n" + plain))
     found = set()
     for i in range(len(toks)):
         for n in SPAN:
@@ -151,13 +161,18 @@ class RemovedAddressTextTest(unittest.TestCase):
 
     def test_detector_finds_the_text_in_any_layout(self):
         """검출기가 도는지 본다. 웹 공개 데이터에서 받은 같은 주소 3개는 places/details.jsonl 에서 잡히고, 가짜 글은
-        JSON 따옴표·CSV 칸·줄바꿈 사이에 있어도 잡힌다."""
+        JSON 따옴표·CSV 칸·줄바꿈 사이에 있어도, JSON 이 \\uXXXX 로 적어도(ensure_ascii) 잡힌다."""
         self.assertEqual((len(ONLY_FROM_FIXES), len(ALSO_PUBLIC), len(REMOVED)), (33, 3, ROWS))
         self.assertEqual(removed_text_in(read_text("places", "details.jsonl")), ALSO_PUBLIC)
         fake = digest("가상도 시험시 가상로 12-3")
-        for text in ('{"가상도 시험시 가상로 12-3":"x"}', 'a,"가상도 시험시\n가상로 12-3",b', "가상도 시험시 가상로 12-3"):
+        escaped = json.dumps({"가상도 시험시 가상로 12-3": "x"})       # ensure_ascii: {"\\uac00\\uc0c1\\ub3c4 ..."
+        self.assertNotIn("가상", escaped)
+        for text in ('{"가상도 시험시 가상로 12-3":"x"}', 'a,"가상도 시험시\n가상로 12-3",b', "가상도 시험시 가상로 12-3",
+                     escaped, json.dumps(["가상도 시험시", "가상로 12-3"]), json.dumps({"a": "가상도 시험시 가상로 12-3"})):
             self.assertEqual(removed_text_in(text, {fake}), {fake}, text)
         self.assertEqual(removed_text_in("가상도 시험시 가상로 12-4", {fake}), set())
+        self.assertEqual(removed_text_in(json.dumps("가상도 시험시 가상로 12-4"), {fake}), set())
+        self.assertEqual(unescape_json('"\\ud55c\\uAE00 ok"'), '"한글 ok"')
 
     def test_blanked_cells_are_empty_in_all_sheets(self):
         """번역표 주소 36행의 target·name·keys 가 8단계 글자 판정표와 12단계 판정표 모두 빈칸이다. 좌표 판정표에는
