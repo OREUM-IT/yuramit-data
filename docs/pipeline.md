@@ -188,7 +188,7 @@ git reset -q && git checkout -- places data   # 되돌리기
 | 판정 | 행 | 내용 |
 |---|---|---|
 | `cities-accepted` | 3 | 도시 중심 예산·신안·안산(좌표 판정표 127·467·1422행). Android 값을 `data/mapping/cities.json` 에 넣었다. `make places` 가 `web/planner/regions.core.json` 으로 투영하고 웹이 `pull-places` 로 받는다 |
-| `web-12` | 652 | 관문·출발지(웹 `planner/regions.json` hubs·origins 와 그 사본 `course/hubs.json`)·전철역(`wide.json`)·관광안내소(`tic.json`, 번역표 `addresses.en.json`·`names.en.json`)·숙소 표본(`stays.json`)·배편(`ferry.json`). 웹이 소유하는 레코드라 `yuramit-web` 의 12단계 PR(`claude/locations-step12` 브랜치)이 웹 파일에 넣는다 |
+| `web-12` | 652 | 관문·출발지(웹 `planner/regions.json` hubs·origins 와 그 사본 `course/hubs.json`)·전철역(`wide.json`)·관광안내소(`tic.json`, 번역표 `addresses.en.json`·`names.en.json`)·숙소 표본(`stays.json`)·배편(`ferry.json`). 웹이 소유하는 레코드라 `yuramit-web` 의 12단계 PR 이 웹 파일에 넣는다 |
 | `history` | 1 | 글자 판정표 191행(`names.en.json` 키 하나). 웹 값이 이미 같아 10단계에서 Android 가 지웠다 |
 
 - 열: `sheet`·`row`(8단계 판정표와 그 행 = 1a77e1f 의 고침 번호), `file`·`target`·`name`(8단계 판정표

@@ -159,6 +159,17 @@ class AndroidLocationsSheetTest(unittest.TestCase):
             if r["decision"] != "cities-accepted":
                 self.assertEqual([r[k] for k in VALUES], ["", "", "", ""], (r["sheet"], r["row"]))
 
+    def test_web_pr_pointer_names_no_frozen_repo_branch(self):
+        """[D2] 웹 몫 행은 yuramit-web 의 12단계 PR 이 넣는다. README·docs 는 그 PR 을 동결된 yuramit-frontend 의
+        브랜치 이름(claude/locations-step12. yuramit-web 에는 없고 그 레포의 브랜치 규칙 `<타입>/` 에도 맞지 않는다)으로
+        가리키지 않는다."""
+        for rel in ("README.md", "docs/pipeline.md", "docs/contract.md"):
+            with open(os.path.join(pm.ROOT, *rel.split("/")), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertNotIn("claude/locations-step12", text, rel)
+            if rel != "docs/contract.md":
+                self.assertIn("`yuramit-web` 의 12단계 PR", " ".join(text.split()), rel)
+
     def test_distance_and_overture_labels(self):
         """거리는 좌표를 옮기는 고침에만(새로 넣는 좌표·글자 고침은 빈칸), Overture 구분은 좌표 판정표 행에만."""
         for r in self.sheet:

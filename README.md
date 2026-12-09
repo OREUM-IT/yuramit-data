@@ -136,8 +136,7 @@ python -m pipeline.tourapi    # TourAPI 공식 분류로 재분류 (키 필요, 
 - 좌표가 바뀐 장소의 `signgu` 재계산. 8단계에서 Android 좌표 1,207곳을 받았지만 `signgu`(카카오
   coord2RegionCode 값)는 도시를 바꾼 2곳만 고쳤다. 나머지는 키가 있는 곳에서 다시 계산해야 한다
 - 장소가 아닌 위치 레코드(관문·출발지·전철역·관광안내소·숙소 표본·배편)의 Android 고침 652건을 웹이
-  받는 것. 웹이 소유하는 레코드라(사용자 결정 2026-12-03) `yuramit-web` 의 12단계 PR(`claude/locations-step12`
-  브랜치)이 웹 파일에 넣는다. 판정은
+  받는 것. 웹이 소유하는 레코드라(사용자 결정 2026-12-03) `yuramit-web` 의 12단계 PR 이 웹 파일에 넣는다. 판정은
   `places/review/android-locations.csv`(`web-12`)에 있고, 도시 중심 3곳은 이 레포가 받았다(`cities-accepted`,
   `docs/pipeline.md` '장소가 아닌 위치 레코드')
 
